@@ -1,0 +1,30 @@
+# Configuracion de la ingesta (E1-P1-04).
+# Por cada archivo de data/raw agrega un bloque. "columnas" va de
+# nombre-en-el-archivo : nombre-estandar (puerto, especie, anio, mes, toneladas).
+# Si el archivo trae un mes por columna, usa meses_en_columnas (ver ejemplo 2).
+# Rellena esto cuando ya tengas el archivo descargado y hayas visto sus columnas.
+fuentes:
+  # --- Ejemplo 1: archivo en formato largo (una fila por puerto/especie/mes) ---
+  # - archivo: data/raw/ARCHIVO.csv
+  #   formato: csv            # csv | xlsx
+  #   fuente: "Nombre de la fuente (entidad, dataset)"
+  #   fecha_descarga: "2026-11-28"
+  #   columnas:
+  #     PUERTO: puerto
+  #     ESPECIE: especie
+  #     ANIO: anio
+  #     MES: mes
+  #     TMB: toneladas
+  #
+  # --- Ejemplo 2: un mes por columna (tipico de anuarios) ---
+  # - archivo: data/raw/ARCHIVO.xlsx
+  #   formato: xlsx
+  #   hoja: 0
+  #   fuente: "Anuario ... 2022"
+  #   fecha_descarga: "2026-11-28"
+  #   columnas:
+  #     Puerto: puerto
+  #   constantes:
+  #     especie: "ANCHOVETA"
+  #     anio: 2022
+  #   meses_en_columnas: [Ene, Feb, Mar, Abr, May, Jun, Jul, Ago, Set, Oct, Nov, Dic]

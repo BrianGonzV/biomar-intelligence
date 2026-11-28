@@ -4,8 +4,10 @@ Borrador del Integrante 1 para el capítulo IV. Completar con los resultados de 
 
 ## 4.1 Datos
 Se trabaja con series mensuales de desembarque (en toneladas) por puerto y por especie.
-Las fuentes y su licencia están en el inventario. El periodo y los puertos finales se
-definen en el informe de viabilidad: ____.
+Las fuentes y su licencia están en el inventario. La fuente principal es el archivo de datos
+abiertos de la DIREPRO Piura: de enero de 2022 a julio de 2026 (55 meses), 15 puntos de
+desembarque y 169 especies. Los puertos y especies finales dependen de la decisión de alcance
+del informe de viabilidad.
 Variables adicionales: índice ambiental (ONI u otro índice costero) y calendario de veda.
 
 ## 4.2 Hipótesis
@@ -16,7 +18,9 @@ Variables adicionales: índice ambiental (ONI u otro índice costero) y calendar
 
 ## 4.3 Diseño experimental
 - División temporal: entrenamiento y validación con los meses anteriores; los últimos 6 a
-  12 meses quedan como test que no se toca hasta el final.
+  12 meses quedan como test que no se toca hasta el final. Con solo 55 meses, una propuesta
+  inicial es dejar los últimos 12 como test y usar el resto con ventana creciente; hay que
+  decidirlo en la Etapa 2.
 - Las variables de rezago y medias móviles se calculan solo con información anterior al mes
   que se predice, para evitar fuga de datos.
 - Baseline: promedio estacional por especie y puerto con datos de entrenamiento.

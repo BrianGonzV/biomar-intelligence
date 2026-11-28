@@ -1,0 +1,28 @@
+[project]
+name = "biomar-intelligence"
+version = "0.1.0"
+requires-python = ">=3.12"
+dependencies = [
+    "dvc>=3.67.1",
+    "geopandas>=1.2.0",
+    "matplotlib>=3.11.2",
+    "pandas>=3.1.1",
+    "pandera>=0.36.0",
+    "pyarrow>=26.0.1",
+    "pyproj>=3.8.0",
+    "seaborn>=0.13.2",
+    "shapely>=2.2.0",
+    "statsmodels>=0.15.0",
+]
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.4.0",
+    "jupyter>=1.1.1",
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

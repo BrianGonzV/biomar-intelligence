@@ -87,3 +87,9 @@ del dataset ni del modelo BioMar.
    underwater environments based on deep learning*. Limnology and Oceanography:
    Methods, 14(9), 570–585. [DOI 10.1002/lom3.10113](https://doi.org/10.1002/lom3.10113).
    Sus resultados corresponden a sus propios benchmarks y no se extrapolan a BioMar.
+
+## Registro estructurado y resumen
+
+El archivo [inventario_imagenes.json](../data/inventario_imagenes.json) contiene las cuatro fichas anteriores, sin imágenes. Cada entrada conserva el taxón descrito en la fuente, la vista, el estado y las revisiones pendientes. `excluida` se refiere al conjunto fotográfico de entrenamiento y no impide evaluar una ilustración como referencia documental. Para una decisión `aprobada`, el registro exige revisión taxonómica y de derechos verificadas, un código de revisor y un alcance de uso. Esta validación comprueba que se registraron esos datos; no certifica que las revisiones hayan sucedido ni reemplaza su evidencia.
+
+Desde la raíz, ejecutar `python -m src.vision.inventario` con el entorno del proyecto imprime un resumen por estado, taxón de la fuente y vista. Son recuentos de fichas revisadas, **no** estimaciones del total de imágenes disponibles ni del dataset. El campo de taxón conflictivo se conserva como tal y no se reparte entre especies. Al ampliar el registro, documentar los permisos adicionales, atribuciones, duplicados y evidencia de revisión antes de incorporar archivos; el JSON actual no reemplaza un manifiesto completo del dataset.

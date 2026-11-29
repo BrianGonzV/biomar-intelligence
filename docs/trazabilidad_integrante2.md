@@ -19,7 +19,7 @@ Clave: **Pendiente** = sin entregable verificable; **Parcial** = existe una part
 | E1-P2-09 | ≥2 antecedentes de visión | 2 | Parcial: matriz y BibTeX con tres DOI verificados; falta contrastarlos con el experimento propio | `tests/test_antecedentes_vision.py`; añadir comparación experimental tras contar con fotos y splits (B1/B6) |
 | E1-P2-10 | Datasheet de imágenes v0 | 2 | Parcial: `docs/datasheet_imagenes.md` describe la v0 sin dataset; faltan procedencia, distribución y exclusiones reales | `tests/test_datasheet_imagenes.py`; cotejar con metadatos, licencias y decisiones reales (B1/B2) |
 | E1-P2-11 | Costo de error y métricas | 1 | Parcial: política y evaluador en `configs/criterios_vision.yaml` y `src/vision/metricas.py`; faltan especialista, umbrales y test real | `tests/test_metricas_vision.py`; revisar confusiones y metas justificadas (B1/B6) |
-| E1-P2-12 | Catálogo de visualizaciones | 1 | Pendiente: entradas de visión y mapa en `docs/ux/catalogo_visualizaciones.md`; coordinación por archivo compartido | Revisar pregunta y fuente de cada visual; `docs(vision): catalogar visualizaciones` (C3) |
+| E1-P2-12 | Catálogo de visualizaciones | 1 | Parcial: catálogo en `docs/ux/catalogo_visualizaciones.md`; faltan vistas integradas, datos de visión y revisión de interfaz | `tests/test_catalogo_visualizaciones.py`; revisar pregunta, fuente y estado de cada visual (C3) |
 
 ## Etapa 2 — 24 puntos
 

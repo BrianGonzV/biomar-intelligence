@@ -1,49 +1,116 @@
 # Protocolo de captura de imágenes de recursos hidrobiológicos
 
-**Estado:** instrumento preparado; no acredita que se haya realizado una campaña ni que existan consentimientos.
+**Estado: borrador para revisión institucional y taxonómica.** Responsable
+propuesto: Integrante 2. Relacionado con E1-P2-02 y E1-P2-04 del Plan Maestro
+v3. Este protocolo no acredita una campaña, permisos, consentimientos firmados
+ni etiquetas validadas.
 
-## Objetivo
+## Objetivo y alcance
 
-Recopilar fotografías trazables de ejemplares reales para estudiar la clasificación visual de las clases propuestas en `configs/vision_clases.yaml`. La etiqueta de especie debe provenir de una fuente verificable y su revisión por especialista debe registrarse; una predicción del modelo no valida una etiqueta.
+Obtener imágenes trazables para estudiar y evaluar el clasificador visual. Las
+clases vigentes se enumeran en [`configs/vision_clases.yaml`](../configs/vision_clases.yaml);
+su estado taxonómico sigue propuesto hasta que lo revise una persona especialista.
+No se debe presentar una predicción del modelo como validación de la etiqueta.
 
-## Preparación y seguridad
+Las metas de planificación son al menos 150 fotos en la primera campaña y 350
+acumuladas en la segunda. Si no se alcanzan, se informa el número real y las
+limitaciones; no se duplican imágenes para inflar el conteo.
 
-- Solicitar permiso explícito de la persona responsable del ejemplar/espacio y completar el formato de consentimiento antes de tomar o publicar imágenes identificables.
-- No capturar rostros, documentos, matrículas ni información personal innecesaria. No incluir coordenadas precisas de instalaciones sensibles en EXIF.
-- Asignar un `specimen_id` y un `session_id` opacos antes de la captura; no usar nombres de personas.
-- Registrar procedencia, autorización/licencia, fecha y etiqueta propuesta en `data/raw/images/metadata.csv`.
-- No mezclar imágenes tomadas en una secuencia del mismo ejemplar con divisiones distintas: el split se agrupa por ejemplar y sesión.
+## Preparación, permisos y resguardo
 
-## Tomas recomendadas por ejemplar
+1. Revisar el [formato de consentimiento](formato_consentimiento_imagenes.md)
+   y obtener los permisos aplicables del titular del ejemplar, del lugar y de
+   cualquier persona que pudiera aparecer. No capturar si falta autorización.
+2. Acordar responsables, acceso, conservación y almacenamiento antes de la
+   campaña. El repositorio ignora las fotografías por defecto; no agregar
+   imágenes ni consentimientos firmados al repositorio. Usar almacenamiento
+   privado o DVC solo después de comprobar que está aprobado y configurado.
+3. Preparar cámara, iluminación, escala limpia, identificadores opacos para
+   ejemplar y sesión, y una copia del esquema de metadatos. Mantener separada
+   cualquier clave que relacione esos códigos con personas.
+4. Acordar con el especialista las clases, caracteres diagnósticos, casos
+   ambiguos y criterios de rechazo. Mientras esto siga pendiente, las etiquetas
+   son provisionales y no se usan como referencia validada ni para entrenamiento.
 
-1. **Lateral:** cuerpo completo, cámara perpendicular al eje longitudinal, aletas y cabeza visibles.
-2. **Dorsal:** vista desde arriba, sin recortar los extremos.
-3. **Cabeza y caracteres diagnósticos:** acercamiento nítido a cabeza, boca y estructuras visibles relevantes para la clase; para moluscos, valvas y elementos diagnósticos que el especialista indique.
-4. **Aletas/cola o estructuras equivalentes:** toma cercana enfocada y una toma de contexto.
-5. **Variación real:** si es posible, repetir con condiciones distintas y registrar cada toma con el mismo ejemplar/sesión.
+## Captura en campo
 
-No forzar una vista que dañe o altere el ejemplar. El especialista debe definir caracteres diagnósticos y tomas específicas de cada taxón antes de la anotación final.
+1. Asignar un `specimen_id` estable a cada ejemplar y un `session_id` a cada
+   jornada o visita. Mantener el mismo ID si se vuelve a fotografiar el mismo
+   ejemplar. Si no se puede determinar si dos fotos corresponden al mismo
+   ejemplar, registrar la incertidumbre para revisión; no inventar IDs distintos.
+2. Evitar rostros, voces, documentos, matrículas, nombres y otros datos
+   identificables. Si aparecen, separar la imagen para revisión restringida y
+   no incluirla en el conjunto compartible hasta resolverlo. Recortar o difuminar
+   no garantiza por sí solo que se eliminen todos los datos identificables.
+3. Cuando sea posible y seguro, obtener al menos tres vistas por ejemplar:
+   lateral, dorsal y detalle de cabeza, aletas, valvas u otros caracteres que
+   indique el especialista. Incluir el ejemplar completo y una escala sin tapar
+   rasgos. Registrar las tomas no realizadas y el motivo.
+4. Variar luz, fondo, cámara y sesión entre clases cuando sea posible; registrar
+   las condiciones reales. No asociar sistemáticamente una clase con un único
+   fondo o lugar. No manipular animales vivos ni interferir con actividades sin
+   autorización y supervisión apropiadas.
+5. Conservar, cuando estén autorizados, ejemplos difíciles y fuera del
+   catálogo. Registrar la causa de desenfoque, oclusión, vista parcial o
+   múltiples ejemplares. Usar `NO_IDENTIFICABLE` solo cuando los caracteres
+   visibles no permitan una asignación responsable, según los criterios del
+   especialista; no usarla simplemente porque la etiqueta aún se desconoce.
+6. Antes de dejar el lugar, comprobar que cada archivo se abre y corresponde
+   a su registro. Anotar los archivos defectuosos o excluidos y el motivo; no
+   borrarlos en silencio.
 
-## Condiciones de imagen
+## Metadatos
 
-- Preferir luz uniforme y difusa, sin reflejos que oculten escamas/valvas, sin sombras fuertes ni filtros de color.
-- Usar fondo simple de contraste suficiente; incluir una escala física junto al ejemplar cuando sea seguro y no cubra caracteres.
-- Enfocar el ejemplar, evitar movimiento y mantener resolución suficiente. Capturar el ejemplar completo y luego los detalles.
-- Registrar `angle` como `lateral`, `dorsal`, `head_detail`, `fin_detail` o `other`; `lighting` como `diffuse`, `mixed`, `low` o `glare`; `image_quality` como `pending`, `evaluable` o `noevaluable` con causa.
-- Guardar el original sin edición. Las copias derivadas deben mantener referencia al archivo original y transformaciones aplicadas.
+Usar las columnas existentes en
+[`data/raw/images/metadata_template.csv`](../data/raw/images/metadata_template.csv);
+no sustituir sus nombres por otro esquema en este protocolo.
 
-## Identificadores y metadatos
+| Campo | Qué registrar |
+|---|---|
+| `image_id` | Identificador único, sin nombre de persona, especie o ubicación. |
+| `file_path` | Ruta relativa a `data/raw/images/` dentro del almacenamiento acordado. |
+| `species_label` | ID de clase de `vision_clases.yaml`; no tratarlo como verificado hasta la revisión especialista. |
+| `specimen_id`, `session_id` | Códigos opacos que permitan agrupar fotografías relacionadas. |
+| `angle` | Vista observada; usar una descripción consistente, por ejemplo `lateral`, `dorsal`, `head_detail`, `fin_detail` u `other`. |
+| `lighting` | Condición observada; por ejemplo `diffuse`, `mixed`, `low` o `glare`. |
+| `source`, `license` | Procedencia y licencia exacta; no asumir que la autorización de captura cubre redistribución. |
+| `consent_status` | `pending` hasta verificar permisos; registrar `granted` solo para los usos autorizados y comprobados; usar `restricted` si aplica una limitación. |
+| `capture_date` | Fecha real de captura; no inferirla de EXIF si se desconoce. |
+| `image_quality`, `quality_note` | Estado y causa observada; por ejemplo, `pending`, `evaluable` o `noevaluable` con nota. |
 
-Formato de identificadores recomendado: `IMG-<uuid>`, `SP-<uuid>` y `SES-<uuid>`. No codificar especie, puerto ni nombre de persona en identificadores. La columna `file_path` es relativa a `data/raw/images/` (por ejemplo, `IMG-<uuid>.jpg`). Completar las columnas definidas en `data/raw/images/metadata.csv`; conservar licencia/consentimiento de cada archivo. Registrar fabricante/modelo de cámara en un campo adicional solo si se necesita para el estudio.
+La plantilla autogenerada no equivale a metadatos completados o revisados.
+Mientras el esquema no tenga un campo de verificación taxonómica, registrar las
+revisiones en un acta separada y excluir del entrenamiento las etiquetas sin
+verificar. No incluir nombres, teléfonos, coordenadas personales ni formularios
+firmados en el CSV.
 
-## EXIF y privacidad
+## EXIF, privacidad y originales
 
-Preservar EXIF del original solo cuando exista autorización y sea útil para el estudio. Revisar y retirar GPS, nombre de autor u otros metadatos personales antes de compartir derivados. Nunca asumir que la fecha EXIF sustituye `capture_date` documentada.
+- Revisar EXIF y otros metadatos incrustados: pueden incluir GPS, fecha,
+  dispositivo o autor. Conservar el original bajo acceso restringido según la
+  autorización y crear derivados depurados antes de compartir. Verificar los
+  derivados después del procesamiento.
+- Guardar consentimientos firmados y cualquier tabla que vincule códigos con
+  personas fuera del repositorio y con acceso limitado. Registrar en el dataset
+  solo el estado y una referencia interna no identificable.
+- Registrar responsable, fecha y resultado de la revisión de integridad,
+  permisos, duplicados e identificación. Si se solicita retirar material,
+  documentar el alcance y explicar las limitaciones cuando una copia ya fue
+  publicada o un modelo ya fue entrenado; no prometer una eliminación imposible.
 
-## Rechazo y revisión
+## Calidad, duplicados y particiones
 
-Marcar `noevaluable` si la imagen está corrupta, desenfocada, sobreexpuesta, subexpuesta, obstruida, recortada de forma crítica, contiene varias especies sin ejemplar objetivo distinguible o carece de caracteres suficientes. No borrar automáticamente: conservar el archivo original bajo control de acceso y registrar causa. Casos taxonómicamente ambiguos pasan a revisión humana.
+Revisar duplicados exactos y similares antes de entrenar. Agrupar las fotos del
+mismo ejemplar y de sesiones relacionadas para que no se distribuyan entre
+entrenamiento, validación y test. Resolver los grupos conectados antes de
+generar particiones. Usar validación para seleccionar hiperparámetros y reservar
+el test para la evaluación final. Mantener la lista de exclusiones y sus motivos.
 
-## Consentimiento
+## Cierre de cada sesión
 
-Usar `docs/consentimiento_captura.md`. No recolectar ni publicar hasta que la persona responsable haya leído, aceptado y firmado el formulario aplicable y se hayan comprobado requisitos institucionales. El archivo de consentimiento firmado se guarda fuera del repositorio público; `consent_status` registra solo el estado y una referencia interna no identificable.
+Registrar fecha y lugar general autorizado, responsables mediante códigos,
+número real de ejemplares y fotos por etiqueta propuesta, vistas faltantes,
+permisos, incidentes, archivos retenidos o excluidos y ubicación del
+almacenamiento aprobado. Revisar el acta con las personas responsables. Dejar
+las cifras y etiquetas como pendientes hasta que la sesión y sus revisiones
+ocurran efectivamente.

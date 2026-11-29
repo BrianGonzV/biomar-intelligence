@@ -9,7 +9,7 @@ Clave: **Pendiente** = sin entregable verificable; **Parcial** = existe una part
 | ID | Tarea y entregable | Pts | Estado, archivos y dependencias | Verificación y commit previsto |
 |---|---|---:|---|---|
 | E1-P2-01 | Inventario de fuentes y licencia por imagen | 2 | Pendiente: `docs/inventario_imagenes.md`; fuentes y licencias verificadas | Revisar cada licencia y URL; `docs(vision): inventariar fuentes de imágenes` (B1) |
-| E1-P2-02 | Protocolo de captura y consentimiento | 2 | Pendiente: `docs/protocolo_captura.md` y formato; captura real | Revisión del protocolo y consentimiento; `docs(vision): definir protocolo de captura` (B1) |
+| E1-P2-02 | Protocolo de captura y consentimiento | 2 | Parcial: `docs/protocolo_captura.md` y `docs/formato_consentimiento_imagenes.md` son borradores; falta revisión y aplicación real | Revisión institucional y constancias reales; `docs(vision): definir protocolo de captura` (B1) |
 | E1-P2-03 | Especialista, 3–5 clases y rechazo | 2 | Pendiente: acta y `configs/clases.yaml`; especialista | Acta y criterios firmados; `feat(vision): proponer catálogo de especies` (B1, cierre humano posterior) |
 | E1-P2-04 | Campaña 1, ≥150 fotos y metadatos | 3 | Bloqueada: `data/raw/images/`, `metadata.csv`; captura, licencias y consentimiento | Conteo y validación de metadatos reales; commit de documentación y punteros según almacenamiento acordado (B2) |
 | E1-P2-05 | Herramienta y guía de anotación | 2 | Pendiente: guía y proyecto Label Studio/CVAT; instalación autorizada | Comprobar proyecto y guía con datos reales; `docs(vision): preparar guía de anotación` (B1/B2) |

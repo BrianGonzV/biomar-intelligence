@@ -583,6 +583,51 @@ def html_mapa_offline(figura: go.Figure) -> str:
     )
 
 
+def figura_mapa_informe(
+    datos: pd.DataFrame,
+    filtros: Filtros,
+    geografia: gpd.GeoDataFrame,
+    *,
+    limite: gpd.GeoDataFrame | None = None,
+    fuente: str,
+) -> go.Figure:
+    """Prepara el mapa del periodo con fuente y cobertura visibles."""
+    _meses(filtros)
+    if not fuente.strip():
+        raise ValueError("La fuente debe indicarse en el mapa del informe.")
+    volumen = volumen_por_puerto(datos, filtros)
+    cobertura = resumen_cobertura(tabla_puertos(volumen, geografia))
+    porcentaje = (
+        "no disponible"
+        if cobertura.porcentaje_ubicado is None
+        else f"{cobertura.porcentaje_ubicado:.1f} %"
+    )
+    sin_ubicacion = (
+        "sin datos"
+        if cobertura.toneladas_sin_ubicacion is None
+        else f"{cobertura.toneladas_sin_ubicacion:,.1f} TMB"
+    )
+    especie = filtros.especie or "Todas las especies"
+    titulo = f"Desembarques por puerto · {especie} · {filtros.inicio} a {filtros.fin}"
+    aviso = (
+        f"{fuente}<br>Volumen ubicado: {porcentaje} · "
+        f"Sin coordenadas: {sin_ubicacion}"
+    )
+    return figura_puertos(geografia, volumen, limite=limite, fuente=aviso, titulo=titulo)
+
+
+def png_mapa_informe(figura: go.Figure) -> bytes:
+    """Genera un PNG de 2400 × 1600 píxeles con Kaleido y un navegador local.
+
+    Acepta figuras estáticas: para otro periodo se debe preparar una figura nueva.
+    """
+    if not isinstance(figura, go.Figure):
+        raise TypeError("figura debe ser una figura Plotly.")
+    if figura.frames:
+        raise ValueError("Se requiere una figura estática, sin cuadros de animación.")
+    return pio.to_image(figura, format="png", width=1200, height=800, scale=2)
+
+
 def mapa_columnas_3d(
     geografia: gpd.GeoDataFrame,
     volumen: pd.Series,

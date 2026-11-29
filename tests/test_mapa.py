@@ -9,10 +9,12 @@ from shapely.geometry import Point
 from src.data.monitoreo import Filtros
 from src.ui.maps import (
     figura_comparacion,
+    figura_mapa_informe,
     figura_puertos,
     figura_puertos_mensual,
     html_mapa_offline,
     mapa_columnas_3d,
+    png_mapa_informe,
     resumen_cobertura,
     series_mensuales,
     tabla_puertos,
@@ -245,3 +247,34 @@ def test_columnas_rechazan_coordenadas_ausentes(geografia):
     geografia.loc[0, "latitud"] = float("nan")
     with pytest.raises(ValueError, match="Coordenadas inválidas"):
         mapa_columnas_3d(geografia, pd.Series(dtype="float64"))
+
+
+def test_mapa_informe_muestra_filtros_y_cobertura(datos_mensuales, geografia):
+    filtros = Filtros(inicio="2025-01", fin="2025-01", especie="POTA")
+    figura = figura_mapa_informe(datos_mensuales, filtros, geografia, fuente="DIREPRO")
+    assert "POTA" in figura.layout.title.text
+    assert "2025-01" in figura.layout.title.text
+    texto = figura.layout.annotations[0].text
+    assert "DIREPRO" in texto and "40.0 %" in texto and "60.0 TMB" in texto
+    with pytest.raises(ValueError, match="fuente"):
+        figura_mapa_informe(datos_mensuales, filtros, geografia, fuente=" ")
+
+
+def test_png_de_informe_rechaza_animacion_y_usa_dimensiones_fijas(
+    datos_mensuales, geografia, monkeypatch
+):
+    filtros = Filtros(inicio="2025-01", fin="2025-03")
+    animada = figura_puertos_mensual(datos_mensuales, filtros, geografia)
+    with pytest.raises(ValueError, match="estática"):
+        png_mapa_informe(animada)
+    figura = figura_mapa_informe(datos_mensuales, filtros, geografia, fuente="DIREPRO")
+    recibido = {}
+
+    def exportar(entrada, **opciones):
+        recibido.update(opciones)
+        assert entrada is figura
+        return b"png"
+
+    monkeypatch.setattr("src.ui.maps.pio.to_image", exportar)
+    assert png_mapa_informe(figura) == b"png"
+    assert recibido == {"format": "png", "width": 1200, "height": 800, "scale": 2}

@@ -20,16 +20,40 @@ usa el agregado mensual de DIREPRO, con unidad TMB y fecha de corte visible.
 | 13 | Anomalía Niño 1+2 de NOAA junto al desembarque | ¿Qué asociación se observa en entrenamiento? | NOAA + agregado regional | Notebook EDA |
 | 14 | Mapa con marcadores de volumen observado | ¿Dónde se ubican los puntos con referencias geográficas? | agregado mensual, puntos DHN/INEI y ANA, límite IGN | Mapa |
 
-## Visión artificial y ampliaciones cartográficas (Integrante 2)
+## Extensión de Integrante 2: visión y mapas
 
-| Visualización | Pregunta que responde | Variables | Estado |
+**Estado: catálogo de diseño y trazabilidad; no inventario de pantallas integradas.** Relacionado con E1-P2-12. Cada entrada identifica la pregunta que pretende responder, el artefacto disponible y su límite actual. La implementación en `app.py` y la navegación final requieren coordinación con el Integrante 4.
+
+### Mapas
+
+| ID | Pregunta que responde | Artefacto o fuente | Estado y límite actual |
 |---|---|---|---|
-| Vista previa y ficha de identificación | ¿Qué clase y top-k propone el modelo para esta foto? | especie, confianza calibrada, estado y advertencias | Pendiente de modelo y panel CV |
-| Superposición Grad-CAM con opacidad | ¿Qué regiones influyeron en el score del modelo? | imagen, heatmap y clase objetivo | Pendiente de checkpoint; no es explicación taxonómica |
-| Galería filtrable de errores | ¿Qué confusiones aparecen por ángulo o luz? | verdad adjudicada, predicción, confianza, ángulo e iluminación | Pendiente de test visual autorizado |
-| Matriz de confusión, fiabilidad y cobertura-riesgo | ¿Cómo se distribuyen errores y rechazos? | etiquetas, probabilidades calibradas y umbral | Funciones de cálculo en preparación; panel requiere resultados reales |
-| Comparación temporal de puertos | ¿Cómo cambian los volúmenes mensuales de dos puertos? | mes, puerto y TMB | Extensión del mapa existente |
-| Mapa local de volumen/serie | ¿Qué puntos tienen datos y cómo varía su volumen? | coordenadas con fuente, periodo, especie y TMB | Marcadores existentes; animación y vista 3D en desarrollo |
-| Coropleta | ¿Qué diferencia regional muestra la variable elegida? | total regional asociado a polígonos oficiales | Solo Piura tiene polígono en la capa actual; no permite comparar puertos como áreas |
+| MAP-01 | ¿Qué puertos tienen volumen geolocalizable en el periodo/especie filtrados y qué parte queda sin coordenadas? | `src/ui/maps.py:figura_puertos`, `tabla_puertos`, `resumen_cobertura`; agregado mensual y geografía local | Implementado como figura y tabla. Distingue cero observado de ausencia; no está integrado en la vista final ni sustituye coordenadas faltantes. |
+| MAP-02 | ¿Cómo cambia mensualmente el volumen por puerto y la cobertura geográfica? | `figura_puertos_mensual`, `series_mensuales` | Implementado con cuadros, botones y deslizador. La escala es fija para comparación; faltan controles de la aplicación y prueba offline de la vista completa. |
+| MAP-03 | ¿Cómo se comparan dos puertos seleccionados sin ocultar meses ausentes? | `figura_comparacion` | Implementado como series temporales. La elección de puertos debe ser visible y accesible en la interfaz final. |
+| MAP-04 | ¿Qué contraste espacial ofrece una columna 3D sin mapa base externo? | `mapa_columnas_3d` y resumen de cobertura | Implementado como especificación pydeck sin tiles. La altura es visual, no física; la capa necesita integración y revisión de legibilidad. |
+| MAP-05 | ¿Qué figura estática reproducible puede incorporarse al informe? | `figura_mapa_informe`, `png_mapa_informe` | Implementado y exportado con Kaleido. El PNG debe acompañarse de fuente, periodo, especie y cobertura; no reemplaza la tabla de puertos sin ubicación. |
 
-Todas las visualizaciones futuras deben conservar filtros, unidad, fecha de corte y procedencia; no asignar valor de desembarque a polígonos de puerto inexistentes.
+### Visión artificial
+
+| ID | Pregunta que responde | Artefacto o fuente | Estado y límite actual |
+|---|---|---|---|
+| VIS-01 | ¿Qué debe informar una identificación: propuesta, rechazo, estado del modelo o necesidad de revisión? | Contrato y criterios en `src/vision/metadatos.py`, `configs/criterios_vision.yaml` | Diseñado; no existe modelo ni vista de identificación. No se mostrará una especie como certeza taxonómica. |
+| VIS-02 | ¿Qué clases se confunden y qué errores generan mayor riesgo? | `src/vision/metricas.py`: matriz de confusión, Macro-F1, recall y riesgos | Preparado con datos sintéticos. Requiere test visual real, catálogo validado y umbrales aprobados. |
+| VIS-03 | ¿Cómo cambian las métricas por ángulo y luz? | Metadatos de imagen y política de métricas | Planeado. No hay fotos ni estratos reales, por lo que no existe gráfica ni conclusión. |
+| VIS-04 | ¿Qué ejemplos explican fallos, rechazos o activaciones del modelo? | Futuro mosaico de errores y Grad-CAM | Bloqueado por fotos autorizadas, modelo y evaluación real. No se generan explicaciones visuales sintéticas. |
+| VIS-05 | ¿Cuánta cobertura se pierde al rechazar casos difíciles y qué riesgo queda? | Futura curva cobertura-riesgo, confianza y casos fuera de catálogo | Planeado. El evaluador actual no calcula confianza porque todavía no hay modelo. |
+
+### Reglas de presentación
+
+1. Toda visualización debe mostrar o enlazar su fuente, periodo, filtros y unidades; una cifra sin contexto no entra al dashboard ni al informe.
+2. Mapas deben mostrar cobertura, datos sin coordenadas y el significado de cero/ausencia. No se debe inferir una ubicación para mejorar la apariencia.
+3. Las visualizaciones de visión deben declarar versión de catálogo, split y modelo; si faltan, deben mostrar un estado vacío o pendiente, no una métrica ficticia.
+4. Color, texto alternativo, tabla equivalente y descarga deben revisarse en la interfaz final. La exportación PNG actual no acredita por sí misma accesibilidad ni calidad de impresión.
+5. Las figuras de informe se regeneran desde artefactos versionados. Las capturas manuales no son fuente de cifras.
+
+### Pendientes de integración
+
+- Integrante 2 entrega funciones, contratos y este catálogo; Integrante 4 integra vistas, navegación y AppTest de estados reales/vacíos.
+- La coropleta queda fuera de esta v0 hasta contar con polígonos y soporte adecuados.
+- La galería de errores, Grad-CAM y la curva cobertura-riesgo requieren evidencia visual y resultados de evaluación reales.

@@ -5,8 +5,11 @@ from shapely.geometry import Point
 
 from src.data.monitoreo import Filtros
 from src.ui.maps import (
+    figura_comparacion,
     figura_puertos,
+    figura_puertos_mensual,
     resumen_cobertura,
+    series_mensuales,
     tabla_puertos,
     volumen_por_puerto,
 )
@@ -47,9 +50,7 @@ def test_volumen_por_puerto_conserva_ceros_y_omite_filtro_de_puerto():
 
 
 def test_tabla_y_cobertura_distinguen_cero_de_ausencia(geografia):
-    volumen = pd.Series(
-        {"DPA PAITA": 0.0, "PDP PRIVADO 1": 10.0}, dtype="float64"
-    )
+    volumen = pd.Series({"DPA PAITA": 0.0, "PDP PRIVADO 1": 10.0}, dtype="float64")
 
     tabla = tabla_puertos(volumen, geografia)
     cero = tabla.set_index("puerto").loc["DPA PAITA"]
@@ -132,3 +133,66 @@ def test_figura_separa_volumen_positivo_cero_y_sin_datos(geografia):
     assert {traza.name for traza in figura_sin_datos.data} == {
         "Sin datos para estos filtros"
     }
+
+
+@pytest.fixture
+def datos_mensuales():
+    return pd.DataFrame(
+        {
+            "puerto": [
+                "DPA PAITA",
+                "DPA PAITA",
+                "DPA YACILA",
+                "PDP PRIVADO 1",
+                "DPA PAITA",
+            ],
+            "especie": ["POTA", "POTA", "POTA", "POTA", "MERLUZA"],
+            "fecha": pd.to_datetime(
+                ["2025-01-01", "2025-03-01", "2025-01-01", "2025-01-01", "2025-01-01"]
+            ),
+            "toneladas": [10.0, 0.0, 30.0, 60.0, 1000.0],
+        }
+    )
+
+
+def test_series_comparan_sin_perder_huecos_y_sin_exigir_coordenadas(datos_mensuales):
+    filtros = Filtros(
+        inicio="2025-01", fin="2025-03", especie="POTA", puerto="DPA YACILA"
+    )
+    tabla = series_mensuales(datos_mensuales, filtros, ["DPA PAITA", "PDP PRIVADO 1"])
+    paita = tabla.loc[tabla.puerto.eq("DPA PAITA"), "toneladas"].tolist()
+    privado = tabla.loc[tabla.puerto.eq("PDP PRIVADO 1"), "toneladas"].tolist()
+    assert paita[0] == 10 and pd.isna(paita[1]) and paita[2] == 0
+    assert privado[0] == 60 and pd.isna(privado[1]) and pd.isna(privado[2])
+    figura = figura_comparacion(datos_mensuales, filtros, "DPA PAITA", "PDP PRIVADO 1")
+    assert [traza.name for traza in figura.data] == ["DPA PAITA", "PDP PRIVADO 1"]
+    assert all(not traza.connectgaps for traza in figura.data)
+    assert pd.isna(figura.data[0].y[1])
+
+
+def test_animacion_con_cobertura_por_mes_y_escala_fija(datos_mensuales, geografia):
+    filtros = Filtros(inicio="2025-01", fin="2025-03", especie="POTA")
+    figura = figura_puertos_mensual(
+        datos_mensuales, filtros, geografia, fuente="Fuente"
+    )
+    enero, febrero, marzo = figura.frames
+    assert [f.name for f in figura.frames] == ["2025-01", "2025-02", "2025-03"]
+    assert list(enero.data[0].text) == ["DPA PAITA", "DPA YACILA"]
+    assert "40.0 %" in enero.layout.annotations[0].text
+    assert "60.0 TMB" in enero.layout.annotations[0].text
+    assert "no disponible" in febrero.layout.annotations[0].text
+    assert list(febrero.data[2].text) == ["DPA PAITA", "DPA YACILA"]
+    assert list(marzo.data[1].text) == ["DPA PAITA"]
+    assert enero.data[0].marker.sizeref == marzo.data[0].marker.sizeref
+    assert len(figura.layout.sliders[0].steps) == 3
+
+
+def test_comparacion_y_animacion_rechazan_periodos_o_puertos_invalidos(
+    datos_mensuales, geografia
+):
+    filtros = Filtros(inicio="2025-01", fin="2025-03")
+    with pytest.raises(ValueError, match="distintos"):
+        figura_comparacion(datos_mensuales, filtros, "DPA PAITA", "DPA PAITA")
+    inverso = Filtros(inicio="2025-03", fin="2025-01")
+    with pytest.raises(ValueError, match="periodo"):
+        figura_puertos_mensual(datos_mensuales, inverso, geografia)

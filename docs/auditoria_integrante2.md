@@ -7,14 +7,14 @@
 | Fecha de la auditoría | 2026-11-29 |
 | Rama y commit auditados | `main` @ `406f819` |
 | Modo | Solo lectura. No se modificó ningún archivo del repositorio, no se instalaron dependencias, no se crearon ramas, no se hizo merge ni push. |
-| Estado | Guardado en la rama `Celeste2` con autorización expresa. Las siete decisiones del final siguen abiertas, salvo la creación de la rama y el guardado del informe. |
+| Estado | Guardado en la rama `Celeste2` con autorización expresa. Decisiones 2 a 7 resueltas (ver el final); la 1 sigue abierta. |
 
 ## Hallazgos clave
 
 1. **No existe una rama `etapa1` distinta de `main`.** El remoto solo tiene `main` y `data/etapa1`, y ambas apuntan al mismo commit `406f819`. No hay nada que fusionar: `Celeste2` se crea directamente desde `main`.
 2. **El repositorio contiene solo el trabajo del Integrante 1.** No hay nada de visión, RAG, LLM, agentes, CI, Docker ni `pages/`. No existe ninguna imagen del dataset ni ningún entregable de la Etapa 1 del Integrante 2.
 3. **El mapa actual (v1) funciona, pero solo cubre el 29,5 % del volumen.** Los 6 puertos sin coordenadas concentran 459 887 de 652 620 TMB (70,5 %). Para POTA, el 79,8 % queda fuera del mapa.
-4. **Las 40 pruebas existentes pasan y la app arranca**, pero se verificó en un entorno que **no es el del `uv.lock`** (no existe `.venv`, y no se instaló nada).
+4. **Las 40 pruebas existentes pasan y la app arranca**, tanto en un primer entorno de prueba no equivalente como, después, en el entorno bloqueado creado con `uv sync --locked` (pandas 3.1.1, plotly 7.2.0, streamlit 1.67.0, numpy 2.5.5).
 5. **Ninguna librería de visión está en `uv.lock`** (torch, torchvision, timm, albumentations, imagehash, Grad-CAM, ONNX). Agregarlas cambiará `uv.lock`, que es dependencia de una etapa DVC del Integrante 1.
 
 ---
@@ -94,14 +94,14 @@ Verificado por mí:
 | Integridad de los datos | MD5 del CSV y del Parquet procesado coinciden con sus punteros DVC; el agregado coincide con `dvc.lock` (`559ecf13…`) |
 | Agregado mensual | 4 653 filas · 15 puertos · 169 especies · 55 meses (2022-01 a 2026-07) · columnas `puerto, especie, fecha, toneladas` · 0 duplicados por clave · 1 valor nulo (BACALAO, PDP PRIVADO 4, 2022-04) |
 | Capa geo | 15 puertos en `puertos.csv`: **9 con coordenadas, 6 sin ellas**; todos los nombres del agregado existen en el CSV y viceversa |
-| Pruebas | **40 aprobadas** en 16,6 s (ver §7 sobre el entorno) |
-| Aplicación | `AppTest` ejecutó `app.py` y las 5 vistas sin excepciones |
+| Pruebas | **40 aprobadas** en el entorno bloqueado (42,1 s) y en el primer entorno de prueba (16,6 s); ver §7 |
+| Aplicación | `AppTest` ejecutó `app.py` y las 5 vistas sin excepciones, en ambos entornos |
 
 No verificado (se toma de la documentación del Integrante 1):
 
 - Métricas de `eval/ml/resultados.json`, registro MLflow, tiempos y cobertura de código (100 / 96 / 93 / 83 %). No se reentrenó ni se corrió `pytest --cov`.
 - `dvc status` / `dvc repro` (podrían escribir en `.dvc/tmp`).
-- Lint con `ruff` (no está instalado).
+- Lint con `ruff`: ya ejecutado en el entorno bloqueado. Encontró **9 observaciones, todas en código del Integrante 1** (3 en `src/data/` y 6 en `notebooks/`: orden de imports, un `dict()` evitable, un `zip()` que admite `pairwise()` y un `int()` redundante). No se corrigieron: son archivos ajenos. El código nuevo del Integrante 2 deberá pasar `ruff check` limpio.
 - La documentación del propio Integrante 1 declara resultados modestos: RF mejora el MAE en 4,73 % con IC 95 % que incluye el cero, y la cobertura de los intervalos queda en 69,4 % y 77,8 % frente a 80 % y 90 % nominal. Hay que respetarlo al citar el módulo ML.
 
 ## 7. Estado funcional del proyecto
@@ -118,7 +118,7 @@ No verificado (se toma de la documentación del Integrante 1):
 | Visión (todo el módulo) | **Pendiente** | No existe código, datos, documentos ni contrato |
 | RAG, LLM, agente completo, CI, Docker, Makefile | **Pendiente** | Fuera de mi alcance |
 
-**Entorno de prueba.** No existe `.venv`. Para no instalar nada, copié el árbol de trabajo (sin `.git`) a la carpeta temporal y ejecuté ahí con el Python global (3.13.5). Sus versiones difieren de las bloqueadas:
+**Entorno de prueba (primera pasada).** Al inicio no existía `.venv`. Para no instalar nada, copié el árbol de trabajo (sin `.git`) a la carpeta temporal y ejecuté ahí con el Python global (3.13.5). Sus versiones diferían de las bloqueadas:
 
 | Paquete | Global | `uv.lock` |
 |---|---|---|
@@ -128,7 +128,9 @@ No verificado (se toma de la documentación del Integrante 1):
 | numpy | 2.1.3 | 2.5.5 |
 | pytest | 9.0.2 | 9.2.0 |
 
-Por eso el resultado es **indicativo, no definitivo**. Una validación fiel requiere `uv sync --locked`, que crea `.venv` (ignorado por Git) y necesita tu autorización. Las 10 advertencias de scikit-learn sobre `bandera_veda` están documentadas por el Integrante 1.
+Por eso ese primer resultado era **indicativo, no definitivo**.
+
+**Verificación en el entorno bloqueado (con tu autorización, decisión 5).** Se ejecutó `uv sync --locked` en la raíz del repositorio: crea `.venv` (ignorado por Git) y **no modifica `pyproject.toml` ni `uv.lock`**. Resultado: pandas 3.1.1, plotly 7.2.0, streamlit 1.67.0 y numpy 2.5.5, tal como fija el lock; **40 pruebas aprobadas en 42,1 s**; `AppTest` ejecutó las 5 vistas sin excepciones; `git status` siguió limpio. Las 10 advertencias de scikit-learn sobre `bandera_veda` están documentadas por el Integrante 1.
 
 ## 8. Dependencias instaladas y faltantes
 
@@ -173,8 +175,8 @@ Recursos locales: 172 GB libres, GPU NVIDIA RTX 4050 Laptop, rutas largas habili
 **Ramas y flujo**
 
 1. La premisa "`main` y `etapa1` difieren" no se cumple en el remoto. Confirmar con el Integrante 1 que no tiene trabajo sin publicar.
-2. Eres `celeste1005` y el propietario es `BrianGonzV`. **No he comprobado si tienes permiso de escritura**; hacerlo implicaría un push. Si no lo tienes, el camino es fork + Pull Request.
-3. La carpeta de trabajo está dentro de un paquete de sandbox (`AppData\Local\Packages\sandbox.{…}\AC\`). No encontré otro clon de biomar en `Documents\GitHub`. Hay que confirmar que **GitHub Desktop apunta a esta misma carpeta**.
+2. Eres `celeste1005` y el propietario es `BrianGonzV`. La integrante declara tener permiso de escritura (decisión 4); **no se verificó técnicamente**, porque hacerlo implicaría un push. Si al publicar falla, el camino es fork + Pull Request.
+3. La carpeta de trabajo está dentro de un paquete de sandbox (`AppData\Local\Packages\sandbox.{…}\AC\`). No encontré otro clon de biomar en `Documents\GitHub`. La integrante confirmó que **GitHub Desktop apunta a esta misma carpeta** (decisión 4).
 4. Puntos calientes de conflicto si el Integrante 1 o 4 siguen publicando: `app.py`, `src/ui/dashboard_ml.py`, `pyproject.toml`, **`uv.lock`**, `docs/ux/catalogo_visualizaciones.md`, `docs/metricas_aceptacion.md`.
 
 **Mapas**
@@ -198,7 +200,7 @@ Recursos locales: 172 GB libres, GPU NVIDIA RTX 4050 Laptop, rutas largas habili
 
 16. **`uv.lock` es dependencia de la etapa DVC `evaluacion_ml`** (`dvc.yaml`, etapa congelada). Al añadir librerías de visión, la huella de `uv.lock` en `dvc.lock` dejará de coincidir. Hay que coordinarlo con el Integrante 1 y comprobar `dvc status` después.
 17. `torch` y compañía aumentarán mucho el tamaño del entorno y del lock (hoy 1,1 MB).
-18. Entorno de verificación no equivalente al bloqueado (ver §7).
+18. ~~Entorno de verificación no equivalente al bloqueado~~. **Resuelto:** las pruebas y la app se repitieron en el entorno de `uv sync --locked` (ver §7).
 19. No hay CI, por lo que nada garantiza que las pruebas pasen en un clon limpio.
 
 **Integración**
@@ -280,12 +282,18 @@ Mensajes en estilo Conventional Commits (Plan §3.4). Cada uno es pequeño y rev
 | 7 | `build(deps): agregar imagehash, pillow y pydeck` | Separado de la lógica, con justificación |
 | 8 | `feat(vision): deduplicación y splits sin fuga` | B2 + prueba de no fuga |
 
-## Decisiones que necesito de ti antes de continuar
+## Registro de decisiones
 
-1. ¿Confirmas que `etapa1` equivale a `data/etapa1` (idéntica a `main`) y que Brian no tiene una rama sin publicar?
-2. ¿Autorizas crear `Celeste2` en local desde `main` (sin push)?
-3. ¿Autorizas guardar este informe como `docs/auditoria_integrante2.md` en `Celeste2` (primer commit)?
-4. ¿Esta carpeta es la que usa GitHub Desktop, y tienes permiso de escritura en el repositorio de BrianGonzV?
-5. ¿Autorizas `uv sync --locked` para validar con el entorno bloqueado (crea `.venv`, ignorado por Git)?
-6. Mapa: ¿dejo la v1 y añado la v2 como vista nueva (recomendado), o la reemplazo?
-7. Coropleta: ¿se omite, o se busca un polígono provincial/distrital oficial?
+| # | Decisión | Estado | Resultado |
+|---|---|---|---|
+| 1 | `etapa1` equivale a `data/etapa1` (idéntica a `main`) y Brian no tiene una rama sin publicar | **Abierta** | Falta que se confirme con el Integrante 1 |
+| 2 | Crear `Celeste2` en local desde `main`, sin push | **Resuelta** | Creada en `406f819`; sin publicar |
+| 3 | Guardar este informe como `docs/auditoria_integrante2.md` en `Celeste2` | **Resuelta** | Commit `7f8a476` |
+| 4 | Esta carpeta es la de GitHub Desktop y hay permiso de escritura en BrianGonzV/biomar-intelligence | **Resuelta por declaración** | Afirmado por la integrante; **no verificado técnicamente**. Se comprobará al publicar `Celeste2`, que requiere autorización expresa |
+| 5 | `uv sync --locked` | **Resuelta** | Ejecutado; ver §7 |
+| 6 | Mapa v1 y v2 | **Resuelta** | La v2 se añade **junto a la v1** como vista nueva (`src/ui/maps.py`); no se edita `mapa()` de `dashboard_ml.py`. Reemplazar la v1 se decidirá después, con acuerdo del Integrante 1 |
+| 7 | Coropleta regional | **Resuelta** | **Se omite por ahora** y se documenta como limitación: un solo departamento no permite comparar regiones. Se retoma solo con polígonos oficiales de licencia verificada |
+
+Consecuencia sobre el plan: el bloque **A4 (coropleta)** queda fuera del alcance inmediato, y **A1** se implementa sin tocar `src/ui/dashboard_ml.py`; solo requerirá registrar la vista nueva en `app.py` (archivo compartido, a coordinar con el Integrante 4).
+
+Herramienta añadida al equipo local: GitHub CLI 2.106.0 (`gh`), instalada con `winget` para tu usuario. **Aún no ha iniciado sesión**; hará falta `gh auth login` por tu parte antes de usarla.

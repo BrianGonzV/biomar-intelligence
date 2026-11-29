@@ -1,0 +1,7 @@
+id,tipo,especie,puerto,mes,esperado,observado,traza,fragmentos,pasa
+ML01,normal,POTA,DPA PAITA,2025-10,estimado o revision,revision,pronostico → monitoreo → recuperacion → sintesis,1,True
+ML02,normal,MERLUZA,,2026-07,estimado o revision,revision,pronostico → monitoreo → recuperacion → sintesis,2,True
+ML03,difícil,CONCHA DE ABANICO,DPA YACILA,2025-11,estimado o revision,revision,pronostico → monitoreo → recuperacion → sintesis,0,True
+ML04,error,ANCHOVETA,DPA PAITA,2025-10,sin_historial,sin_historial,pronostico,0,True
+ML05,error,POTA,DPA PAITA,2025-13,entrada_invalida,entrada_invalida,pronostico,0,True
+ML06,error,POTA,DPA PAITA,2027-01,fuera_de_rango,fuera_de_rango,pronostico,0,True

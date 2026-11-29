@@ -1,8 +1,8 @@
-# EDA: conclusiones preliminares (E1-P1-06)
+# Conclusiones del EDA (E1-P1-06)
 
-Borrador con cifras calculadas del archivo de Piura (4 653 filas, enero 2022 a julio 2026).
-Las figuras están en `docs/figuras/`. Antes de entregarlo, mira tus gráficos del notebook
-`01_eda.ipynb` y reescribe esto con tus palabras.
+Cifras descriptivas del archivo de Piura (4 653 filas, enero 2022 a julio 2026).
+El [notebook](../notebooks/01_eda.ipynb) genera las figuras de cobertura, volumen,
+estacionalidad y tendencia. La comparación ambiental se limitó a entrenamiento.
 
 ## 1. Qué pesa más
 - La pota es el 62 % de las toneladas del archivo. Le siguen concha de abanico (13 %) y anchoveta (13 %). Bonito es 2,6 %.
@@ -26,6 +26,11 @@ Las figuras están en `docs/figuras/`. Antes de entregarlo, mira tus gráficos d
 - Anchoveta tiene dato en 45 de los 55 meses y bonito en 50.
 - Dato de la fuente a corregir: PDP Privado 4 aparece 3 veces (abril de 2026) con ubigeo 200501 (que es de Paita) aunque su provincia y distrito son Sechura; el resto de sus filas usan 200801.
 
-## 5. Qué se queda para modelar (propuesta)
-- Nivel región (suma de Piura) para pota y concha de abanico, que tienen los 55 meses y más volumen. Se podrían sumar otras con 36 o más meses seguidos (por ejemplo merluza).
-- Riesgo para el test: si se usan los últimos 12 meses como test, incluyen el salto de la pota de 2026. Habrá que reportar bien la incertidumbre y comparar con el baseline.
+## 5. Pilotaje y ambiente
+
+El piloto usa pota, concha de abanico y merluza. Las tres series tienen 55 meses
+regionales consecutivos. El STL de pota usa el periodo mensual 12 sobre la serie
+completa observada. Las correlaciones lineales entre volumen y anomalía Niño 1+2
+de dos meses antes fueron 0,042 para pota, −0,373 para concha de abanico y −0,401
+para merluza, con 37 pares por especie. Describen asociación bajo el corte disponible.
+[NOAA/CPC](https://www.cpc.ncep.noaa.gov/data/indices/index.shtml)

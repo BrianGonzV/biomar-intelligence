@@ -1,0 +1,74 @@
+{
+  "especie": "POTA",
+  "puerto": "DPA PAITA",
+  "mes": "2025-10",
+  "pronostico": {
+    "especie": "POTA",
+    "mes": "2025-10",
+    "ubicacion": "Piura regional",
+    "puerto_consultado": "DPA PAITA",
+    "estado": "estimado",
+    "modelo": "RF",
+    "valor": 7815.938127229864,
+    "intervalo_80": [
+      500.4278754070849,
+      10453.011737791743
+    ],
+    "intervalo_90": [
+      48.28358357087803,
+      10453.011737791743
+    ],
+    "baseline": 1977.4966666666667,
+    "referencia_historica": {
+      "ubicacion": "Piura regional",
+      "observaciones": 3,
+      "promedio": 1977.4966666666667
+    },
+    "referencia_puerto": {
+      "ubicacion": "DPA PAITA",
+      "observaciones": 3,
+      "promedio": 252.71333333333337
+    },
+    "advertencias": [
+      "Proyección experimental de un paso a escala regional; corte de datos 2026-07. Las consultas usan un archivo retrospectivo.",
+      "La mejora frente al baseline no quedó demostrada en el test.",
+      "Estado regulatorio mensual sin confirmar.",
+      "El desembarque del mes previo supera el máximo del entrenamiento de la especie.",
+      "El puerto aporta una referencia histórica. La proyección corresponde a Piura."
+    ]
+  },
+  "monitoreo": {
+    "filtros": {
+      "inicio": "2024-10",
+      "fin": "2024-10",
+      "puerto": "DPA PAITA",
+      "especie": "POTA"
+    },
+    "toneladas": 4.7,
+    "referencia_anual": 447.04,
+    "variacion_pct": -98.94863994273443,
+    "observaciones": [
+      {
+        "mes": "2024-10",
+        "toneladas": 4.7,
+        "referencia_anual": 447.04
+      }
+    ],
+    "advertencias": []
+  },
+  "fragmentos": [
+    {
+      "texto": "POTA · Suspension extractiva · inicio 2025-09-10 · ámbito Nacional · RD 00162-2025-PRODUCE/DGSFS-PA",
+      "url": "https://www.gob.pe/institucion/produce/normas-legales/7133366-00162-2025-produce-dgsfs-pa",
+      "relevancia": 0.44960939932271593
+    }
+  ],
+  "traza": [
+    "pronostico",
+    "monitoreo",
+    "recuperacion",
+    "sintesis"
+  ],
+  "estado": "revision",
+  "mensaje": "Proyección regional de 7,815.9 TMB. Intervalo nominal 90 % [48.3, 10,453.0] TMB. Intervalo amplio. Requiere revisión humana antes de usarlo."
+}

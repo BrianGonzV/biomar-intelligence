@@ -1,0 +1,22 @@
+{
+  "leer_agregado_parquet": {
+    "mediana_ms": 2.561299999797484,
+    "p95_ms": 3.5492600005454724,
+    "n": 30
+  },
+  "filtrar_y_resumir_datos": {
+    "mediana_ms": 4.355650000434252,
+    "p95_ms": 4.894764999698964,
+    "n": 30
+  },
+  "acceso_modelo_cache": {
+    "mediana_ms": 0.029749999157502316,
+    "p95_ms": 0.055805000920372536,
+    "n": 30
+  },
+  "escenario_2_grafo": {
+    "mediana_ms": 66.553350000504,
+    "p95_ms": 107.73952000035922,
+    "n": 30
+  }
+}

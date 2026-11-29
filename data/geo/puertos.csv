@@ -1,13 +1,13 @@
 puerto,tipo_puerto,provincia,distrito,ubigeo,latitud,longitud,fuente_coordenadas,url_fuente,fecha_consulta
-DPA EL NURO,Publico,Talara,Los organos,200705,,,,,
-DPA LAS DELICIAS,Publico,Sechura,Sechura,200801,,,,,
-DPA LOBITOS,Publico,Talara,Lobitos,200704,,,,,
-DPA LOS ORGANOS,Publico,Talara,Los organos,200705,,,,,
-DPA MANCORA,Publico,Talara,Mancora,200706,,,,,
-DPA PAITA,Publico,Paita,Paita,200501,,,,,
-DPA PARACHIQUE,Publico,Sechura,Sechura,200801,,,,,
-DPA TALARA,Publico,Talara,Parinas,200701,,,,,
-DPA YACILA,Publico,Paita,Paita,200501,,,,,
+DPA EL NURO,Publico,Talara,Los organos,200705,-4.21830556,-81.18122222,DHN / INEI Piura 2017 cuadro 1.7 (ubicacion referencial de caleta o puerto),https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1505/libro.pdf,2026-11-28
+DPA LAS DELICIAS,Publico,Sechura,Sechura,200801,-5.72447222,-80.85522222,DHN / INEI Piura 2017 cuadro 1.7 (ubicacion referencial de caleta o puerto),https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1505/libro.pdf,2026-11-28
+DPA LOBITOS,Publico,Talara,Lobitos,200704,-4.45058333,-81.27844444,DHN / INEI Piura 2017 cuadro 1.7 (ubicacion referencial de caleta o puerto),https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1505/libro.pdf,2026-11-28
+DPA LOS ORGANOS,Publico,Talara,Los organos,200705,-4.17844444,-81.13422222,DHN / INEI Piura 2017 cuadro 1.7 (ubicacion referencial de caleta o puerto),https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1505/libro.pdf,2026-11-28
+DPA MANCORA,Publico,Talara,Mancora,200706,-4.11086111,-81.06736111,DHN / INEI Piura 2017 cuadro 1.7 (ubicacion referencial de caleta o puerto),https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1505/libro.pdf,2026-11-28
+DPA PAITA,Publico,Paita,Paita,200501,-5.08463889,-81.10694444,DHN / INEI Piura 2017 cuadro 1.7 (ubicacion referencial de caleta o puerto),https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1505/libro.pdf,2026-11-28
+DPA PARACHIQUE,Publico,Sechura,Sechura,200801,-5.77061111,-80.86752778,DHN / INEI Piura 2017 cuadro 1.7 (ubicacion referencial de caleta o puerto),https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1505/libro.pdf,2026-11-28
+DPA TALARA,Publico,Talara,Parinas,200701,-4.57305556,-81.29838889,DHN / INEI Piura 2017 cuadro 1.7 (ubicacion referencial de caleta o puerto),https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1505/libro.pdf,2026-11-28
+DPA YACILA,Publico,Paita,Paita,200501,-5.13082425,-81.17205285,ANA RD 0893-2020 punto de almacenamiento del DPA (WGS84 UTM 17S),https://www.ana.gob.pe/sites/default/files/normatividad/files/RD-0893-2020.pdf,2026-11-28
 PDP PRIVADO 1,Privado,Paita,Paita,200501,,,,,
 PDP PRIVADO 2,Privado,Paita,Paita,200501,,,,,
 PDP PRIVADO 3,Privado,Paita,Paita,200501,,,,,

@@ -1,14 +1,13 @@
 # Inventario de fuentes tabulares (E1-P1-01)
 
-Fecha de la búsqueda: 28/11/2026. Estado: las fuentes de abajo salieron de una búsqueda
-en internet; las que dicen "por verificar" todavía hay que abrirlas y revisar a mano
-(periodo real, columnas y licencia) antes de usarlas.
+Consulta del 28/11/2026. El piloto usa desembarques DIREPRO Piura y una anomalía
+mensual NOAA. Las demás fuentes aportan contexto o quedan como candidatas.
 
 ## Desembarques
 
 | # | Fuente | URL | Qué trae | Periodo | Granularidad | Formato | Licencia | Estado |
 |---|--------|-----|----------|---------|--------------|---------|----------|--------|
-| 1 | DIREPRO Piura (Gobierno Regional de Piura), datos abiertos: volumen de desembarque mensual por punto de desembarque y especie. Archivo `Dataset_DIREPRO_Piura_Volumen_de_desembarque_de_recursos_hidrobiológicos_07-2026.csv` | https://www.datosabiertos.gob.pe/dataset/volumen-de-desembarque-mensual-de-recursos-hidrobiol%C3%B3gicos-por-puerto-y-por-especie-en-la-2 | TMB por punto de desembarque y especie, con provincia, distrito, ubigeo y tipo de puerto (público o privado) | ene 2022 a jul 2026 (55 meses, revisado) | mensual (la fecha viene como `FECHA_CORTE`, fin de mes) | CSV, 4 703 filas, 15 puntos, 169 especies (revisado) | ODbL según la ficha (confirmar en la página) | **descargado y revisado el 28/11/2026**; ver `docs/informe_viabilidad.md` |
+| 1 | DIREPRO Piura (Gobierno Regional de Piura), volumen mensual por punto de desembarque y especie | [Ficha y licencia](https://www.datosabiertos.gob.pe/dataset/volumen-de-desembarque-mensual-de-recursos-hidrobiol%C3%B3gicos-por-puerto-y-por-especie-en-la), [CSV corte 07-2026](https://www.datosabiertos.gob.pe/dataset/volumen-de-desembarque-mensual-de-recursos-hidrobiol%C3%B3gicos-por-puerto-y-por-especie-en-la-2) | TMB, provincia, distrito, ubigeo y tipo de puerto | ene 2022 a jul 2026 | mensual, `FECHA_CORTE` fin de mes | CSV, 4 703 filas, 15 puntos, 169 especies | Open Data Commons Attribution License (ODC-BY) | Descarga local registrada el 28/11/2026 |
 | 2 | PRODUCE, Tablero BI Pesca | https://www.gob.pe/institucion/produce/informes-publicaciones/1942650-tablero-bi-pesca | Desembarque por departamento, puerto o localidad, ámbito, destino, utilización y especie; permite descarga resumida | 2016 a 2020 (según la página) | por verificar si es mensual | por verificar | por verificar | por verificar |
 | 3 | PRODUCE, Anuario Estadístico Pesquero y Acuícola (2022 y otros años) | https://www.producempresarial.pe/wp-content/uploads/2024/01/Anuario_Estadistico_Pesquero_y_Acuicola_2022.pdf | Tablas de desembarque por puerto y por especie, algunas con detalle mensual (por ejemplo anchoveta para harina y aceite) | 2013 a 2022 en los cuadros de serie | anual y mensual según el cuadro | PDF (hay que extraer las tablas) | por verificar | por verificar; buscar la versión en el sitio oficial de PRODUCE |
 | 4 | INEI, Compendio Estadístico (capítulo Pesca) | https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/Lib1758/cap14/cap14.pdf | Desembarque de recursos marítimos según puerto (fuente original PRODUCE) | 2013 a 2019 | anual | PDF | por verificar | sirve de contexto y para contrastar totales, no para modelar mensual |
@@ -21,6 +20,7 @@ en internet; las que dicen "por verificar" todavía hay que abrirlas y revisar a
 |---|--------|-----|----------|-------|--------|
 | 7 | NOAA / CPC, Oceanic Niño Index (ONI) | https://www.cpc.ncep.noaa.gov/products/analysis_monitoring/enso/oni/v6/index.php | Índice ONI mensual trimestral (Niño 3.4) | La página dice que desde 2026 el monitoreo oficial usa el RONI (índice relativo), aunque la página del ONI se sigue actualizando. Hay que decidir cuál usamos y anotarlo. | por verificar la descarga |
 | 8 | ENFEN (Perú) | enfen.gob.pe | Comunicados oficiales e Índice Costero El Niño | Más cercano a la costa peruana que el ONI | sin revisar |
+| 9 | NOAA/CPC, OISST v2.1 Niño 1+2 | [Índices mensuales](https://www.cpc.ncep.noaa.gov/data/indices/index.shtml), [tabla TXT](https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices), [actualización](https://cpc.ncep.noaa.gov/data/indices/Readme.index.shtml) | Anomalía mensual en °C, climatología 1991–2020, 0–10°S y 90–80°O | Serie desde 1982. Extracto local nov 2021–jun 2026 para el piloto | Datos públicos NOAA. Se conserva el extracto y la atribución |
 
 ## Lo que se ve en la fuente 1 (revisada con el archivo real)
 - Solo cubre Piura. No hay datos de La Libertad ni de Áncash.

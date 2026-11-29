@@ -1,0 +1,26 @@
+{
+  "nivel": "regional",
+  "ubicacion": "Piura",
+  "frecuencia": "mensual",
+  "fecha_inicio": "2022-01-01",
+  "fecha_fin": "2026-07-01",
+  "entrenamiento": {
+    "inicio": "2022-01-01",
+    "fin": "2025-01-01"
+  },
+  "validacion": {
+    "inicio": "2025-02-01",
+    "fin": "2025-07-01"
+  },
+  "test": {
+    "inicio": "2025-08-01",
+    "fin": "2026-07-01"
+  },
+  "cv": {"n_splits": 3, "meses_validacion": 4, "gap_meses": 1},
+  "unidad_temporal": "mes",
+  "observaciones": [
+    "El test se reserva para la evaluacion final.",
+    "La validacion cruzada con ventana expansiva se limita al entrenamiento.",
+    "No se deben convertir meses ausentes en desembarques iguales a cero."
+  ]
+}

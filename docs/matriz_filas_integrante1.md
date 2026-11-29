@@ -3,6 +3,8 @@
 Separo lo que dicen los artículos ("encontrado") de lo que yo propongo para nuestro proyecto
 ("propuesto"). Fecha de consulta: 28/11/2026.
 
+Las dos fichas verificadas están en [BibTeX para importar a Zotero](antecedentes_ml.bib).
+
 ## Antecedente 1: Yáñez et al. (2017)
 - **Referencia (APA 7):** Yáñez, E., Plaza, F., Sánchez, F., Silva, C., Barbieri, M., & Bohm, G. (2017). Modelling climate change impacts on anchovy and sardine landings in northern Chile using ANNs. *Latin American Journal of Aquatic Research, 45*(4), 675-689. https://doi.org/10.3856/vol45-issue4-fulltext-4
 - **Problema (encontrado):** predecir los desembarques mensuales de anchoveta y sardina en el norte de Chile y ver cómo cambiarían con el cambio climático.

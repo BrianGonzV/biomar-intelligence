@@ -1,0 +1,74 @@
+{
+  "semilla": 42,
+  "modelo_elegido": "RF",
+  "validacion": {
+    "baseline": {
+      "mae": 1325.938074074074,
+      "rmse": 2462.7061815675575,
+      "n": 18
+    },
+    "RF": {
+      "mae": 1685.9335861269838,
+      "rmse": 3049.618804469283,
+      "n": 18
+    },
+    "GBR": {
+      "mae": 1776.3494190804959,
+      "rmse": 3346.0232564148173,
+      "n": 18
+    }
+  },
+  "criterio": "Menor MAE de validación entre RF y GBR. Baseline como referencia.",
+  "hashes_sha256": {
+    "data/splits/ml_split.json": "d095086e4f56b316adfd53b5affd009786a53e30783153d335bead8298cae93e",
+    "data/processed/desembarques.parquet": "cb6414a5a089b9d61d080b676dc7b1d9fdfd0b17fb556b82e247b0e3a74666cc",
+    "data/raw/noaa_nino12.csv": "d595773191a7c597dd7ad136bcbf44396133a9f7bcab34335bf397da1cc6d8d8",
+    "data/raw/vedas.csv": "0478a15af50f9bead8d95400c3f6d3f83d10bebcde310b0f2d1ee2b7c624b027"
+  },
+  "versiones": {
+    "scikit-learn": "1.9.1",
+    "optuna": "5.1.0",
+    "shap": "0.54.1",
+    "pandas": "3.1.1",
+    "joblib": "1.6.0",
+    "mlflow-skinny": "3.18.0"
+  },
+  "cv": [
+    {
+      "entrenamiento_fin": "2023-12",
+      "validacion_inicio": "2024-02",
+      "validacion_fin": "2024-05"
+    },
+    {
+      "entrenamiento_fin": "2024-04",
+      "validacion_inicio": "2024-06",
+      "validacion_fin": "2024-09"
+    },
+    {
+      "entrenamiento_fin": "2024-08",
+      "validacion_inicio": "2024-10",
+      "validacion_fin": "2025-01"
+    }
+  ],
+  "estudios": {
+    "RF": {
+      "parametros": {
+        "n_estimators": 125,
+        "max_depth": 2,
+        "min_samples_leaf": 7
+      },
+      "mae_cv": 1658.049203765949,
+      "n_trials": 16
+    },
+    "GBR": {
+      "parametros": {
+        "n_estimators": 50,
+        "max_depth": 1,
+        "min_samples_leaf": 6,
+        "learning_rate": 0.07131205384299623
+      },
+      "mae_cv": 1688.6458826803755,
+      "n_trials": 16
+    }
+  }
+}

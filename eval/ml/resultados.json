@@ -1,0 +1,5852 @@
+{
+  "semilla": 42,
+  "modelo_elegido": "RF",
+  "validacion": {
+    "baseline": {
+      "mae": 1325.938074074074,
+      "rmse": 2462.7061815675575,
+      "n": 18
+    },
+    "RF": {
+      "mae": 1685.9335861269838,
+      "rmse": 3049.618804469283,
+      "n": 18
+    },
+    "GBR": {
+      "mae": 1776.3494190804959,
+      "rmse": 3346.0232564148173,
+      "n": 18
+    }
+  },
+  "criterio": "Menor MAE de validación entre RF y GBR. Baseline como referencia.",
+  "hashes_sha256": {
+    "data/splits/ml_split.json": "d095086e4f56b316adfd53b5affd009786a53e30783153d335bead8298cae93e",
+    "data/processed/desembarques.parquet": "cb6414a5a089b9d61d080b676dc7b1d9fdfd0b17fb556b82e247b0e3a74666cc",
+    "data/raw/noaa_nino12.csv": "d595773191a7c597dd7ad136bcbf44396133a9f7bcab34335bf397da1cc6d8d8",
+    "data/raw/vedas.csv": "0478a15af50f9bead8d95400c3f6d3f83d10bebcde310b0f2d1ee2b7c624b027"
+  },
+  "versiones": {
+    "scikit-learn": "1.9.1",
+    "optuna": "5.1.0",
+    "shap": "0.54.1",
+    "pandas": "3.1.1",
+    "joblib": "1.6.0",
+    "mlflow-skinny": "3.18.0"
+  },
+  "cv": [
+    {
+      "entrenamiento_fin": "2023-12",
+      "validacion_inicio": "2024-02",
+      "validacion_fin": "2024-05"
+    },
+    {
+      "entrenamiento_fin": "2024-04",
+      "validacion_inicio": "2024-06",
+      "validacion_fin": "2024-09"
+    },
+    {
+      "entrenamiento_fin": "2024-08",
+      "validacion_inicio": "2024-10",
+      "validacion_fin": "2025-01"
+    }
+  ],
+  "estudios": {
+    "RF": {
+      "parametros": {
+        "n_estimators": 125,
+        "max_depth": 2,
+        "min_samples_leaf": 7
+      },
+      "mae_cv": 1658.049203765949,
+      "n_trials": 16
+    },
+    "GBR": {
+      "parametros": {
+        "n_estimators": 50,
+        "max_depth": 1,
+        "min_samples_leaf": 6,
+        "learning_rate": 0.07131205384299623
+      },
+      "mae_cv": 1688.6458826803755,
+      "n_trials": 16
+    }
+  },
+  "unidad": "TMB",
+  "nivel": "Piura regional",
+  "protocolo": "Un paso retrospectivo con observaciones previas al objetivo.",
+  "por_puerto": null,
+  "modelos": {
+    "baseline": {
+      "metricas": {
+        "entrenamiento": {
+          "mae": 1208.6881486486488,
+          "rmse": 1925.4246145027892,
+          "n": 111,
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 940.3033783783785,
+              "rmse": 1259.275827663083,
+              "n": 37
+            },
+            "MERLUZA": {
+              "mae": 138.93856306306307,
+              "rmse": 174.8197296482595,
+              "n": 37
+            },
+            "POTA": {
+              "mae": 2546.822504504504,
+              "rmse": 3083.0897311607414,
+              "n": 37
+            }
+          },
+          "por_mes": {
+            "2022-01": {
+              "mae": 1300.4813333333332,
+              "rmse": 1614.148439887022,
+              "n": 3
+            },
+            "2022-02": {
+              "mae": 1368.1897777777776,
+              "rmse": 1731.9759455009973,
+              "n": 3
+            },
+            "2022-03": {
+              "mae": 779.6851111111113,
+              "rmse": 940.1750630086577,
+              "n": 3
+            },
+            "2022-04": {
+              "mae": 871.9082222222222,
+              "rmse": 1332.2842666277816,
+              "n": 3
+            },
+            "2022-05": {
+              "mae": 135.85333333333338,
+              "rmse": 198.31370784320112,
+              "n": 3
+            },
+            "2022-06": {
+              "mae": 1169.1577777777782,
+              "rmse": 1766.4529395968345,
+              "n": 3
+            },
+            "2022-07": {
+              "mae": 635.9609999999998,
+              "rmse": 978.8954764885095,
+              "n": 3
+            },
+            "2022-08": {
+              "mae": 441.5945555555556,
+              "rmse": 557.5499988661705,
+              "n": 3
+            },
+            "2022-09": {
+              "mae": 582.2165555555557,
+              "rmse": 771.2498905071055,
+              "n": 3
+            },
+            "2022-10": {
+              "mae": 826.1015555555556,
+              "rmse": 1035.1559238559541,
+              "n": 3
+            },
+            "2022-11": {
+              "mae": 2001.0115555555556,
+              "rmse": 2951.7543199830993,
+              "n": 3
+            },
+            "2022-12": {
+              "mae": 1180.2973333333332,
+              "rmse": 1908.2406281428937,
+              "n": 3
+            },
+            "2023-01": {
+              "mae": 1444.7866666666669,
+              "rmse": 1932.5608632837098,
+              "n": 3
+            },
+            "2023-02": {
+              "mae": 1287.2388888888888,
+              "rmse": 2135.7260537859943,
+              "n": 3
+            },
+            "2023-03": {
+              "mae": 2569.721222222222,
+              "rmse": 4269.069179423425,
+              "n": 3
+            },
+            "2023-04": {
+              "mae": 1269.9224444444446,
+              "rmse": 1857.679557496614,
+              "n": 3
+            },
+            "2023-05": {
+              "mae": 792.8405555555555,
+              "rmse": 975.7443451772067,
+              "n": 3
+            },
+            "2023-06": {
+              "mae": 1078.3083333333332,
+              "rmse": 1385.5263391472756,
+              "n": 3
+            },
+            "2023-07": {
+              "mae": 983.3806666666668,
+              "rmse": 1270.4546093544627,
+              "n": 3
+            },
+            "2023-08": {
+              "mae": 1396.751222222222,
+              "rmse": 1895.3386613152627,
+              "n": 3
+            },
+            "2023-09": {
+              "mae": 1509.8118888888887,
+              "rmse": 1793.822235816365,
+              "n": 3
+            },
+            "2023-10": {
+              "mae": 1097.0092222222222,
+              "rmse": 1323.9214555504614,
+              "n": 3
+            },
+            "2023-11": {
+              "mae": 526.403,
+              "rmse": 839.9098204806804,
+              "n": 3
+            },
+            "2023-12": {
+              "mae": 1052.9845555555557,
+              "rmse": 1310.7512396476927,
+              "n": 3
+            },
+            "2024-01": {
+              "mae": 621.6306666666668,
+              "rmse": 806.3474784355533,
+              "n": 3
+            },
+            "2024-02": {
+              "mae": 670.4100000000002,
+              "rmse": 750.9617371012149,
+              "n": 3
+            },
+            "2024-03": {
+              "mae": 2210.176777777778,
+              "rmse": 3482.2968083348387,
+              "n": 3
+            },
+            "2024-04": {
+              "mae": 1929.0162222222218,
+              "rmse": 3168.1302583026495,
+              "n": 3
+            },
+            "2024-05": {
+              "mae": 703.6827777777777,
+              "rmse": 981.0640960976824,
+              "n": 3
+            },
+            "2024-06": {
+              "mae": 513.9465555555553,
+              "rmse": 541.6863324403056,
+              "n": 3
+            },
+            "2024-07": {
+              "mae": 347.4196666666664,
+              "rmse": 384.3391890830283,
+              "n": 3
+            },
+            "2024-08": {
+              "mae": 1231.4177777777777,
+              "rmse": 1523.5725875150592,
+              "n": 3
+            },
+            "2024-09": {
+              "mae": 2092.028444444444,
+              "rmse": 2520.0344452717745,
+              "n": 3
+            },
+            "2024-10": {
+              "mae": 1923.1107777777777,
+              "rmse": 2347.9449723333632,
+              "n": 3
+            },
+            "2024-11": {
+              "mae": 2481.9087777777777,
+              "rmse": 3177.308161945877,
+              "n": 3
+            },
+            "2024-12": {
+              "mae": 2163.220777777778,
+              "rmse": 3134.8401702358974,
+              "n": 3
+            },
+            "2025-01": {
+              "mae": 1531.8755,
+              "rmse": 2474.356273534501,
+              "n": 3
+            }
+          }
+        },
+        "validacion": {
+          "mae": 1325.938074074074,
+          "rmse": 2462.7061815675575,
+          "n": 18,
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 377.1694444444445,
+              "rmse": 401.0709201163342,
+              "n": 6
+            },
+            "MERLUZA": {
+              "mae": 81.73800000000001,
+              "rmse": 98.13275839580977,
+              "n": 6
+            },
+            "POTA": {
+              "mae": 3518.9067777777777,
+              "rmse": 4245.500828990597,
+              "n": 6
+            }
+          },
+          "por_mes": {
+            "2025-02": {
+              "mae": 800.6729999999999,
+              "rmse": 1056.427750925609,
+              "n": 3
+            },
+            "2025-03": {
+              "mae": 1064.1361111111112,
+              "rmse": 1626.9503875430732,
+              "n": 3
+            },
+            "2025-04": {
+              "mae": 283.1367777777777,
+              "rmse": 362.5021763548971,
+              "n": 3
+            },
+            "2025-05": {
+              "mae": 1470.2068888888887,
+              "rmse": 2331.607910069898,
+              "n": 3
+            },
+            "2025-06": {
+              "mae": 2909.6059999999998,
+              "rmse": 4699.426794965159,
+              "n": 3
+            },
+            "2025-07": {
+              "mae": 1427.8696666666665,
+              "rmse": 2230.270788163401,
+              "n": 3
+            }
+          }
+        },
+        "test": {
+          "mae": 3882.092560185185,
+          "rmse": 7506.993535111183,
+          "n": 36,
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 1657.915493055555,
+              "rmse": 2357.6707893240077,
+              "n": 12
+            },
+            "MERLUZA": {
+              "mae": 76.21743750000002,
+              "rmse": 96.81982468284232,
+              "n": 12
+            },
+            "POTA": {
+              "mae": 9912.144750000001,
+              "rmse": 12786.58946628537,
+              "n": 12
+            }
+          },
+          "por_mes": {
+            "2025-08": {
+              "mae": 632.0210000000001,
+              "rmse": 769.2343647475428,
+              "n": 3
+            },
+            "2025-09": {
+              "mae": 5591.481111111111,
+              "rmse": 9616.38449020877,
+              "n": 3
+            },
+            "2025-10": {
+              "mae": 8695.354555555556,
+              "rmse": 13639.56741119011,
+              "n": 3
+            },
+            "2025-11": {
+              "mae": 2106.8995555555553,
+              "rmse": 2580.023138783018,
+              "n": 3
+            },
+            "2025-12": {
+              "mae": 992.0526666666666,
+              "rmse": 1541.9988080171445,
+              "n": 3
+            },
+            "2026-01": {
+              "mae": 3702.8075000000003,
+              "rmse": 4527.788672267664,
+              "n": 3
+            },
+            "2026-02": {
+              "mae": 3198.382444444445,
+              "rmse": 4329.600212969587,
+              "n": 3
+            },
+            "2026-03": {
+              "mae": 583.428444444444,
+              "rmse": 810.2385849202414,
+              "n": 3
+            },
+            "2026-04": {
+              "mae": 7577.42788888889,
+              "rmse": 12928.920818405768,
+              "n": 3
+            },
+            "2026-05": {
+              "mae": 3833.2255555555553,
+              "rmse": 6502.127923211845,
+              "n": 3
+            },
+            "2026-06": {
+              "mae": 3910.3626666666664,
+              "rmse": 6459.8697382728205,
+              "n": 3
+            },
+            "2026-07": {
+              "mae": 5761.667333333334,
+              "rmse": 9851.568365228453,
+              "n": 3
+            }
+          }
+        }
+      },
+      "predicciones": [
+        {
+          "fecha": "2022-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2578.9750000000004,
+          "prediccion": 1169.21875,
+          "residuo": 1409.7562500000004,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2765.25,
+          "prediccion": 1764.7333333333333,
+          "residuo": 1000.5166666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1571.175,
+          "prediccion": 729.3666666666667,
+          "residuo": 841.8083333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 571.125,
+          "prediccion": 405.7333333333333,
+          "residuo": 165.3916666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 820.625,
+          "prediccion": 483.1083333333333,
+          "residuo": 337.5166666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 992.425,
+          "prediccion": 680.475,
+          "residuo": 311.94999999999993,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1050.3,
+          "prediccion": 837.0749999999999,
+          "residuo": 213.22500000000002,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 680.2249999999999,
+          "prediccion": 1094.6166666666666,
+          "residuo": -414.39166666666665,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1099.35,
+          "prediccion": 2336.241666666667,
+          "residuo": -1236.8916666666669,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1064.425,
+          "prediccion": 2712.125,
+          "residuo": -1647.7,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 908.225,
+          "prediccion": 1842.1666666666667,
+          "residuo": -933.9416666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1626.5,
+          "prediccion": 1521.4083333333335,
+          "residuo": 105.09166666666647,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 13.325,
+          "prediccion": 1169.21875,
+          "residuo": -1155.89375,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1698.5,
+          "prediccion": 1764.7333333333333,
+          "residuo": -66.23333333333335,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 499.95,
+          "prediccion": 729.3666666666667,
+          "residuo": -229.41666666666669,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 33.8,
+          "prediccion": 405.7333333333333,
+          "residuo": -371.9333333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 47.9,
+          "prediccion": 483.1083333333333,
+          "residuo": -435.2083333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 14.075,
+          "prediccion": 680.475,
+          "residuo": -666.4,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 96.775,
+          "prediccion": 837.0749999999999,
+          "residuo": -740.3,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 182.6,
+          "prediccion": 1094.6166666666666,
+          "residuo": -912.0166666666665,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 162.9,
+          "prediccion": 2336.241666666667,
+          "residuo": -2173.3416666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 812.35,
+          "prediccion": 2712.125,
+          "residuo": -1899.775,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 390.2,
+          "prediccion": 1842.1666666666667,
+          "residuo": -1451.9666666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 567.3,
+          "prediccion": 1521.4083333333335,
+          "residuo": -954.1083333333336,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 609.8,
+          "prediccion": 1169.21875,
+          "residuo": -559.41875,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 830.4499999999999,
+          "prediccion": 1764.7333333333333,
+          "residuo": -934.2833333333334,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 116.975,
+          "prediccion": 729.3666666666667,
+          "residuo": -612.3916666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 612.275,
+          "prediccion": 405.7333333333333,
+          "residuo": 206.54166666666669,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 580.8,
+          "prediccion": 483.1083333333333,
+          "residuo": 97.69166666666666,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1034.925,
+          "prediccion": 680.475,
+          "residuo": 354.44999999999993,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1364.1499999999999,
+          "prediccion": 837.0749999999999,
+          "residuo": 527.0749999999999,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2421.0249999999996,
+          "prediccion": 1094.6166666666666,
+          "residuo": 1326.408333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5746.475,
+          "prediccion": 2336.241666666667,
+          "residuo": 3410.2333333333336,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 6259.599999999999,
+          "prediccion": 2712.125,
+          "residuo": 3547.4749999999995,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4228.075,
+          "prediccion": 1842.1666666666667,
+          "residuo": 2385.908333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2370.425,
+          "prediccion": 1521.4083333333335,
+          "residuo": 849.0166666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1474.775,
+          "prediccion": 1169.21875,
+          "residuo": 305.5562500000001,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-01",
+          "especie": "MERLUZA",
+          "toneladas": 235.08100000000002,
+          "prediccion": 156.44725,
+          "residuo": 78.63375000000002,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "MERLUZA",
+          "toneladas": 519.422,
+          "prediccion": 228.47000000000003,
+          "residuo": 290.952,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "MERLUZA",
+          "toneladas": 329.613,
+          "prediccion": 222.18833333333336,
+          "residuo": 107.42466666666664,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "MERLUZA",
+          "toneladas": 439.19100000000003,
+          "prediccion": 285.36100000000005,
+          "residuo": 153.82999999999998,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "MERLUZA",
+          "toneladas": 342.629,
+          "prediccion": 349.23900000000003,
+          "residuo": -6.610000000000014,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "MERLUZA",
+          "toneladas": 134.328,
+          "prediccion": 290.20366666666666,
+          "residuo": -155.87566666666666,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "MERLUZA",
+          "toneladas": 160.277,
+          "prediccion": 147.607,
+          "residuo": 12.669999999999987,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "MERLUZA",
+          "toneladas": 168.88400000000001,
+          "prediccion": 129.89633333333336,
+          "residuo": 38.987666666666655,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "MERLUZA",
+          "toneladas": 138.091,
+          "prediccion": 143.31866666666667,
+          "residuo": -5.227666666666664,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "MERLUZA",
+          "toneladas": 11.895,
+          "prediccion": 149.0103333333333,
+          "residuo": -137.1153333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "MERLUZA",
+          "toneladas": 90.066,
+          "prediccion": 132.77966666666666,
+          "residuo": -42.713666666666654,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "MERLUZA",
+          "toneladas": 130.187,
+          "prediccion": 265.25100000000003,
+          "residuo": -135.06400000000002,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "MERLUZA",
+          "toneladas": 119.142,
+          "prediccion": 156.44725,
+          "residuo": -37.30525,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "MERLUZA",
+          "toneladas": 130.276,
+          "prediccion": 228.47000000000003,
+          "residuo": -98.19400000000002,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "MERLUZA",
+          "toneladas": 132.583,
+          "prediccion": 222.18833333333336,
+          "residuo": -89.60533333333336,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "MERLUZA",
+          "toneladas": 33.624,
+          "prediccion": 285.36100000000005,
+          "residuo": -251.73700000000005,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "MERLUZA",
+          "toneladas": 1.518,
+          "prediccion": 349.23900000000003,
+          "residuo": -347.72100000000006,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "MERLUZA",
+          "toneladas": 10.008,
+          "prediccion": 290.20366666666666,
+          "residuo": -280.1956666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "MERLUZA",
+          "toneladas": 5.084,
+          "prediccion": 147.607,
+          "residuo": -142.523,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "MERLUZA",
+          "toneladas": 2.686,
+          "prediccion": 129.89633333333336,
+          "residuo": -127.21033333333335,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "MERLUZA",
+          "toneladas": 3.152,
+          "prediccion": 143.31866666666667,
+          "residuo": -140.16666666666669,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "MERLUZA",
+          "toneladas": 37.065,
+          "prediccion": 149.0103333333333,
+          "residuo": -111.94533333333331,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "MERLUZA",
+          "toneladas": 73.79599999999999,
+          "prediccion": 132.77966666666666,
+          "residuo": -58.983666666666664,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "MERLUZA",
+          "toneladas": 114.987,
+          "prediccion": 265.25100000000003,
+          "residuo": -150.26400000000004,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "MERLUZA",
+          "toneladas": 130.412,
+          "prediccion": 156.44725,
+          "residuo": -26.03524999999999,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "MERLUZA",
+          "toneladas": 35.711999999999996,
+          "prediccion": 228.47000000000003,
+          "residuo": -192.75800000000004,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "MERLUZA",
+          "toneladas": 204.369,
+          "prediccion": 222.18833333333336,
+          "residuo": -17.81933333333336,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "MERLUZA",
+          "toneladas": 383.268,
+          "prediccion": 285.36100000000005,
+          "residuo": 97.90699999999993,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "MERLUZA",
+          "toneladas": 703.57,
+          "prediccion": 349.23900000000003,
+          "residuo": 354.331,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "MERLUZA",
+          "toneladas": 726.275,
+          "prediccion": 290.20366666666666,
+          "residuo": 436.0713333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "MERLUZA",
+          "toneladas": 277.46000000000004,
+          "prediccion": 147.607,
+          "residuo": 129.85300000000004,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "MERLUZA",
+          "toneladas": 218.11900000000003,
+          "prediccion": 129.89633333333336,
+          "residuo": 88.22266666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "MERLUZA",
+          "toneladas": 288.713,
+          "prediccion": 143.31866666666667,
+          "residuo": 145.39433333333335,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "MERLUZA",
+          "toneladas": 398.07099999999997,
+          "prediccion": 149.0103333333333,
+          "residuo": 249.06066666666666,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "MERLUZA",
+          "toneladas": 234.477,
+          "prediccion": 132.77966666666666,
+          "residuo": 101.69733333333335,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "MERLUZA",
+          "toneladas": 550.5790000000001,
+          "prediccion": 265.25100000000003,
+          "residuo": 285.32800000000003,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "MERLUZA",
+          "toneladas": 141.154,
+          "prediccion": 156.44725,
+          "residuo": -15.29325,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-01",
+          "especie": "POTA",
+          "toneladas": 8619.182999999999,
+          "prediccion": 6206.129,
+          "residuo": 2413.053999999999,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "POTA",
+          "toneladas": 5046.6,
+          "prediccion": 7859.700666666667,
+          "residuo": -2813.1006666666663,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "POTA",
+          "toneladas": 6056.8060000000005,
+          "prediccion": 7446.628333333334,
+          "residuo": -1389.8223333333335,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "POTA",
+          "toneladas": 8764.676,
+          "prediccion": 6468.173,
+          "residuo": 2296.5029999999997,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "POTA",
+          "toneladas": 7135.901,
+          "prediccion": 7072.467666666666,
+          "residuo": 63.433333333333394,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "POTA",
+          "toneladas": 5481.573,
+          "prediccion": 8521.220666666668,
+          "residuo": -3039.6476666666676,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "POTA",
+          "toneladas": 3904.112,
+          "prediccion": 5586.099999999999,
+          "residuo": -1681.9879999999994,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "POTA",
+          "toneladas": 1799.259,
+          "prediccion": 2670.6633333333334,
+          "residuo": -871.4043333333334,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "POTA",
+          "toneladas": 3251.098,
+          "prediccion": 2746.5676666666664,
+          "residuo": 504.5303333333336,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "POTA",
+          "toneladas": 2670.986,
+          "prediccion": 1977.4966666666667,
+          "residuo": 693.4893333333332,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "POTA",
+          "toneladas": 9984.67,
+          "prediccion": 4958.290666666667,
+          "residuo": 5026.379333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "POTA",
+          "toneladas": 8673.5,
+          "prediccion": 5372.763666666667,
+          "residuo": 3300.7363333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "POTA",
+          "toneladas": 9347.29,
+          "prediccion": 6206.129,
+          "residuo": 3141.161000000001,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "POTA",
+          "toneladas": 11556.99,
+          "prediccion": 7859.700666666667,
+          "residuo": 3697.289333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "POTA",
+          "toneladas": 14836.77,
+          "prediccion": 7446.628333333334,
+          "residuo": 7390.141666666666,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "POTA",
+          "toneladas": 9654.27,
+          "prediccion": 6468.173,
+          "residuo": 3186.0970000000007,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "POTA",
+          "toneladas": 8668.06,
+          "prediccion": 7072.467666666666,
+          "residuo": 1595.592333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "POTA",
+          "toneladas": 10809.550000000001,
+          "prediccion": 8521.220666666668,
+          "residuo": 2288.329333333333,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "POTA",
+          "toneladas": 7653.419,
+          "prediccion": 5586.099999999999,
+          "residuo": 2067.3190000000004,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "POTA",
+          "toneladas": 5821.69,
+          "prediccion": 2670.6633333333334,
+          "residuo": 3151.026666666666,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "POTA",
+          "toneladas": 4962.495,
+          "prediccion": 2746.5676666666664,
+          "residuo": 2215.9273333333335,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "POTA",
+          "toneladas": 3256.804,
+          "prediccion": 1977.4966666666667,
+          "residuo": 1279.3073333333334,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "POTA",
+          "toneladas": 4890.032,
+          "prediccion": 4958.290666666667,
+          "residuo": -68.25866666666661,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "POTA",
+          "toneladas": 7427.345,
+          "prediccion": 5372.763666666667,
+          "residuo": 2054.5813333333335,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "POTA",
+          "toneladas": 4926.691,
+          "prediccion": 6206.129,
+          "residuo": -1279.438,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "POTA",
+          "toneladas": 6975.512,
+          "prediccion": 7859.700666666667,
+          "residuo": -884.1886666666669,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "POTA",
+          "toneladas": 1446.3090000000002,
+          "prediccion": 7446.628333333334,
+          "residuo": -6000.319333333334,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "POTA",
+          "toneladas": 985.573,
+          "prediccion": 6468.173,
+          "residuo": -5482.599999999999,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "POTA",
+          "toneladas": 5413.442,
+          "prediccion": 7072.467666666666,
+          "residuo": -1659.0256666666664,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "POTA",
+          "toneladas": 9272.539,
+          "prediccion": 8521.220666666668,
+          "residuo": 751.3183333333327,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "POTA",
+          "toneladas": 5200.769,
+          "prediccion": 5586.099999999999,
+          "residuo": -385.3309999999992,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "POTA",
+          "toneladas": 391.041,
+          "prediccion": 2670.6633333333334,
+          "residuo": -2279.6223333333332,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "POTA",
+          "toneladas": 26.11,
+          "prediccion": 2746.5676666666664,
+          "residuo": -2720.4576666666662,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "POTA",
+          "toneladas": 4.7,
+          "prediccion": 1977.4966666666667,
+          "residuo": -1972.7966666666666,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "POTA",
+          "toneladas": 0.17,
+          "prediccion": 4958.290666666667,
+          "residuo": -4958.120666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "POTA",
+          "toneladas": 17.445999999999998,
+          "prediccion": 5372.763666666667,
+          "residuo": -5355.317666666667,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "POTA",
+          "toneladas": 1931.352,
+          "prediccion": 6206.129,
+          "residuo": -4274.777,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1158.625,
+          "prediccion": 1764.7333333333333,
+          "residuo": -606.1083333333333,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 366.65000000000003,
+          "prediccion": 729.3666666666667,
+          "residuo": -362.71666666666664,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 251.575,
+          "prediccion": 405.7333333333333,
+          "residuo": -154.1583333333333,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 181.25,
+          "prediccion": 483.1083333333333,
+          "residuo": -301.8583333333333,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 267.075,
+          "prediccion": 680.475,
+          "residuo": -413.40000000000003,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 412.3,
+          "prediccion": 837.0749999999999,
+          "residuo": -424.7749999999999,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "MERLUZA",
+          "toneladas": 157.589,
+          "prediccion": 228.47000000000003,
+          "residuo": -70.88100000000003,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "MERLUZA",
+          "toneladas": 186.792,
+          "prediccion": 222.18833333333336,
+          "residuo": -35.39633333333336,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "MERLUZA",
+          "toneladas": 191.478,
+          "prediccion": 285.36100000000005,
+          "residuo": -93.88300000000004,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "MERLUZA",
+          "toneladas": 266.799,
+          "prediccion": 349.23900000000003,
+          "residuo": -82.44000000000005,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "MERLUZA",
+          "toneladas": 101.742,
+          "prediccion": 290.20366666666666,
+          "residuo": -188.46166666666664,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "MERLUZA",
+          "toneladas": 128.241,
+          "prediccion": 147.607,
+          "residuo": -19.365999999999985,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "POTA",
+          "toneladas": 6134.671,
+          "prediccion": 7859.700666666667,
+          "residuo": -1725.0296666666663,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "POTA",
+          "toneladas": 4652.3330000000005,
+          "prediccion": 7446.628333333334,
+          "residuo": -2794.2953333333335,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "POTA",
+          "toneladas": 5866.804,
+          "prediccion": 6468.173,
+          "residuo": -601.3689999999997,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "POTA",
+          "toneladas": 11098.789999999999,
+          "prediccion": 7072.467666666666,
+          "residuo": 4026.3223333333326,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "POTA",
+          "toneladas": 16648.177,
+          "prediccion": 8521.220666666668,
+          "residuo": 8126.956333333332,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "POTA",
+          "toneladas": 1746.632,
+          "prediccion": 5586.099999999999,
+          "residuo": -3839.4679999999994,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1881.625,
+          "prediccion": 1094.6166666666666,
+          "residuo": 787.0083333333334,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2401.4500000000003,
+          "prediccion": 2336.241666666667,
+          "residuo": 65.20833333333348,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5204.063,
+          "prediccion": 2712.125,
+          "residuo": 2491.938,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5191.724999999999,
+          "prediccion": 1842.1666666666667,
+          "residuo": 3349.5583333333325,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4182.65,
+          "prediccion": 1521.4083333333335,
+          "residuo": 2661.241666666666,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 6981.525,
+          "prediccion": 1169.21875,
+          "residuo": 5812.30625,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4136.475,
+          "prediccion": 1764.7333333333333,
+          "residuo": 2371.741666666667,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2084.725,
+          "prediccion": 729.3666666666667,
+          "residuo": 1355.3583333333331,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 728.725,
+          "prediccion": 405.7333333333333,
+          "residuo": 322.99166666666673,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 421.52500000000003,
+          "prediccion": 483.1083333333333,
+          "residuo": -61.58333333333326,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 260.04999999999995,
+          "prediccion": 680.475,
+          "residuo": -420.42500000000007,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1032.7,
+          "prediccion": 837.0749999999999,
+          "residuo": 195.6250000000001,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "MERLUZA",
+          "toneladas": 95.36,
+          "prediccion": 129.89633333333336,
+          "residuo": -34.53633333333336,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "MERLUZA",
+          "toneladas": 89.937,
+          "prediccion": 143.31866666666667,
+          "residuo": -53.381666666666675,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "MERLUZA",
+          "toneladas": 47.294000000000004,
+          "prediccion": 149.0103333333333,
+          "residuo": -101.7163333333333,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "MERLUZA",
+          "toneladas": 119.653,
+          "prediccion": 132.77966666666666,
+          "residuo": -13.126666666666651,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "MERLUZA",
+          "toneladas": 80.52,
+          "prediccion": 265.25100000000003,
+          "residuo": -184.73100000000005,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "MERLUZA",
+          "toneladas": 125.18900000000001,
+          "prediccion": 156.44725,
+          "residuo": -31.25824999999999,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "MERLUZA",
+          "toneladas": 118.36399999999999,
+          "prediccion": 228.47000000000003,
+          "residuo": -110.10600000000004,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "MERLUZA",
+          "toneladas": 189.76999999999998,
+          "prediccion": 222.18833333333336,
+          "residuo": -32.41833333333338,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "MERLUZA",
+          "toneladas": 267.28,
+          "prediccion": 285.36100000000005,
+          "residuo": -18.081000000000074,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "MERLUZA",
+          "toneladas": 171.59199999999998,
+          "prediccion": 349.23900000000003,
+          "residuo": -177.64700000000005,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "MERLUZA",
+          "toneladas": 159.7,
+          "prediccion": 290.20366666666666,
+          "residuo": -130.50366666666667,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "MERLUZA",
+          "toneladas": 120.50399999999999,
+          "prediccion": 147.607,
+          "residuo": -27.10300000000001,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "POTA",
+          "toneladas": 1596.145,
+          "prediccion": 2670.6633333333334,
+          "residuo": -1074.5183333333334,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "POTA",
+          "toneladas": 19402.421,
+          "prediccion": 2746.5676666666664,
+          "residuo": 16655.853333333333,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "POTA",
+          "toneladas": 25469.906,
+          "prediccion": 1977.4966666666667,
+          "residuo": 23492.409333333333,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "POTA",
+          "toneladas": 2000.277,
+          "prediccion": 4958.290666666667,
+          "residuo": -2958.0136666666667,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "POTA",
+          "toneladas": 5502.9490000000005,
+          "prediccion": 5372.763666666667,
+          "residuo": 130.1853333333338,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "POTA",
+          "toneladas": 941.271,
+          "prediccion": 6206.129,
+          "residuo": -5264.858,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "POTA",
+          "toneladas": 746.4010000000001,
+          "prediccion": 7859.700666666667,
+          "residuo": -7113.299666666667,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "POTA",
+          "toneladas": 7809.137,
+          "prediccion": 7446.628333333334,
+          "residuo": 362.5086666666657,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "POTA",
+          "toneladas": 28859.384000000002,
+          "prediccion": 6468.173,
+          "residuo": 22391.211000000003,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "POTA",
+          "toneladas": 18332.914,
+          "prediccion": 7072.467666666666,
+          "residuo": 11260.446333333333,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "POTA",
+          "toneladas": 19701.38,
+          "prediccion": 8521.220666666668,
+          "residuo": 11180.159333333333,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "POTA",
+          "toneladas": 22648.374,
+          "prediccion": 5586.099999999999,
+          "residuo": 17062.274,
+          "particion": "test"
+        }
+      ]
+    },
+    "RF": {
+      "metricas": {
+        "entrenamiento": {
+          "mae": 975.2789724760523,
+          "rmse": 1610.1127103279762,
+          "n": 111,
+          "cobertura": {
+            "80": {
+              "nominal": 0.8,
+              "empirica": 0.8288288288288288,
+              "aciertos": 92,
+              "ancho_medio": 3761.4477912187367
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirica": 0.9009009009009009,
+              "aciertos": 100,
+              "ancho_medio": 5077.143761848957
+            }
+          },
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 627.6806921119526,
+              "rmse": 859.8843831812811,
+              "n": 37
+            },
+            "MERLUZA": {
+              "mae": 247.86889737146845,
+              "rmse": 296.51629559449253,
+              "n": 37
+            },
+            "POTA": {
+              "mae": 2050.287327944736,
+              "rmse": 2636.2977361988105,
+              "n": 37
+            }
+          },
+          "por_mes": {
+            "2022-01": {
+              "mae": 3082.6992805996256,
+              "rmse": 4118.418449965121,
+              "n": 3
+            },
+            "2022-02": {
+              "mae": 678.4472298211837,
+              "rmse": 960.7287165596042,
+              "n": 3
+            },
+            "2022-03": {
+              "mae": 1077.0802256288914,
+              "rmse": 1309.5375855054713,
+              "n": 3
+            },
+            "2022-04": {
+              "mae": 1288.4549073765118,
+              "rmse": 1709.2140075297552,
+              "n": 3
+            },
+            "2022-05": {
+              "mae": 370.87397308979274,
+              "rmse": 558.3896365536851,
+              "n": 3
+            },
+            "2022-06": {
+              "mae": 309.6381642200831,
+              "rmse": 402.55312366661957,
+              "n": 3
+            },
+            "2022-07": {
+              "mae": 711.4066271751221,
+              "rmse": 1023.8259724515121,
+              "n": 3
+            },
+            "2022-08": {
+              "mae": 1000.6338433294083,
+              "rmse": 1335.358890783356,
+              "n": 3
+            },
+            "2022-09": {
+              "mae": 392.6974530009517,
+              "rmse": 500.7294460523769,
+              "n": 3
+            },
+            "2022-10": {
+              "mae": 622.5826655395467,
+              "rmse": 793.8773998658163,
+              "n": 3
+            },
+            "2022-11": {
+              "mae": 2214.366225278157,
+              "rmse": 3456.2682595482393,
+              "n": 3
+            },
+            "2022-12": {
+              "mae": 446.00983732240365,
+              "rmse": 517.0302606944695,
+              "n": 3
+            },
+            "2023-01": {
+              "mae": 879.61916004374,
+              "rmse": 996.2339090138198,
+              "n": 3
+            },
+            "2023-02": {
+              "mae": 1325.1917989006208,
+              "rmse": 1766.5123398571066,
+              "n": 3
+            },
+            "2023-03": {
+              "mae": 2369.7536193739184,
+              "rmse": 3595.0627101621726,
+              "n": 3
+            },
+            "2023-04": {
+              "mae": 664.9238378611657,
+              "rmse": 718.7708463996948,
+              "n": 3
+            },
+            "2023-05": {
+              "mae": 289.85717932335353,
+              "rmse": 336.1243947330996,
+              "n": 3
+            },
+            "2023-06": {
+              "mae": 981.7720956466607,
+              "rmse": 1325.402516728261,
+              "n": 3
+            },
+            "2023-07": {
+              "mae": 468.32851349785574,
+              "rmse": 519.2317655619853,
+              "n": 3
+            },
+            "2023-08": {
+              "mae": 388.7903397558451,
+              "rmse": 428.6100518759838,
+              "n": 3
+            },
+            "2023-09": {
+              "mae": 468.8606074820147,
+              "rmse": 543.1726234236395,
+              "n": 3
+            },
+            "2023-10": {
+              "mae": 752.2661558303171,
+              "rmse": 923.944715174892,
+              "n": 3
+            },
+            "2023-11": {
+              "mae": 473.1166653864102,
+              "rmse": 507.048986170991,
+              "n": 3
+            },
+            "2023-12": {
+              "mae": 890.106575245636,
+              "rmse": 1410.1183486231923,
+              "n": 3
+            },
+            "2024-01": {
+              "mae": 503.8315714413703,
+              "rmse": 650.8987723274611,
+              "n": 3
+            },
+            "2024-02": {
+              "mae": 857.3894948550542,
+              "rmse": 1147.948664993553,
+              "n": 3
+            },
+            "2024-03": {
+              "mae": 1722.3782614934728,
+              "rmse": 2502.4039700173407,
+              "n": 3
+            },
+            "2024-04": {
+              "mae": 425.22513370507505,
+              "rmse": 688.573506076892,
+              "n": 3
+            },
+            "2024-05": {
+              "mae": 1237.651293393484,
+              "rmse": 1883.8426100577528,
+              "n": 3
+            },
+            "2024-06": {
+              "mae": 1494.432868791457,
+              "rmse": 2268.5817084457663,
+              "n": 3
+            },
+            "2024-07": {
+              "mae": 1197.9987794115775,
+              "rmse": 1567.5156176038026,
+              "n": 3
+            },
+            "2024-08": {
+              "mae": 1986.156096261796,
+              "rmse": 2731.9689523010693,
+              "n": 3
+            },
+            "2024-09": {
+              "mae": 1502.0020647572267,
+              "rmse": 1881.6200860558774,
+              "n": 3
+            },
+            "2024-10": {
+              "mae": 778.4046429051874,
+              "rmse": 933.933419099186,
+              "n": 3
+            },
+            "2024-11": {
+              "mae": 714.7873977918271,
+              "rmse": 832.4368586410258,
+              "n": 3
+            },
+            "2024-12": {
+              "mae": 859.0015335299919,
+              "rmse": 996.4917395049193,
+              "n": 3
+            },
+            "2025-01": {
+              "mae": 658.5858625471923,
+              "rmse": 733.0580925764061,
+              "n": 3
+            }
+          }
+        },
+        "validacion": {
+          "mae": 1685.9335861269838,
+          "rmse": 3049.618804469283,
+          "n": 18,
+          "cobertura": {
+            "80": {
+              "nominal": 0.8,
+              "empirica": 0.8333333333333334,
+              "aciertos": 15,
+              "ancho_medio": 3657.2078722631068
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirica": 0.8888888888888888,
+              "aciertos": 16,
+              "ancho_medio": 4744.984944873216
+            }
+          },
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 412.56577557613633,
+              "rmse": 543.5457635550569,
+              "n": 6
+            },
+            "MERLUZA": {
+              "mae": 182.7064372652815,
+              "rmse": 191.05513449330917,
+              "n": 6
+            },
+            "POTA": {
+              "mae": 4462.528545539533,
+              "rmse": 5250.5790629437315,
+              "n": 6
+            }
+          },
+          "por_mes": {
+            "2025-02": {
+              "mae": 1673.5727112593092,
+              "rmse": 2502.9309852317515,
+              "n": 3
+            },
+            "2025-03": {
+              "mae": 744.6312298680105,
+              "rmse": 851.6563848350149,
+              "n": 3
+            },
+            "2025-04": {
+              "mae": 563.713259302859,
+              "rmse": 654.6220609382174,
+              "n": 3
+            },
+            "2025-05": {
+              "mae": 1911.9586988615283,
+              "rmse": 3152.1271643742243,
+              "n": 3
+            },
+            "2025-06": {
+              "mae": 2956.2884598693067,
+              "rmse": 4915.278470586138,
+              "n": 3
+            },
+            "2025-07": {
+              "mae": 2265.4371576008884,
+              "rmse": 3779.771005538832,
+              "n": 3
+            }
+          }
+        },
+        "test": {
+          "mae": 3698.336323482227,
+          "rmse": 6842.979629107386,
+          "n": 36,
+          "cobertura": {
+            "80": {
+              "nominal": 0.8,
+              "empirica": 0.6944444444444444,
+              "aciertos": 25,
+              "ancho_medio": 4348.818797924279
+            },
+            "90": {
+              "nominal": 0.9,
+              "empirica": 0.7777777777777778,
+              "aciertos": 28,
+              "ancho_medio": 5857.234566988993
+            }
+          },
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 1288.3625139419203,
+              "rmse": 1503.3841993170847,
+              "n": 12
+            },
+            "MERLUZA": {
+              "mae": 216.80371783456482,
+              "rmse": 223.8811066354178,
+              "n": 12
+            },
+            "POTA": {
+              "mae": 9589.842738670193,
+              "rmse": 11754.523546808327,
+              "n": 12
+            }
+          },
+          "por_mes": {
+            "2025-08": {
+              "mae": 862.6832221412991,
+              "rmse": 1003.3015600198593,
+              "n": 3
+            },
+            "2025-09": {
+              "mae": 6133.843383111139,
+              "rmse": 9938.693972525103,
+              "n": 3
+            },
+            "2025-10": {
+              "mae": 6738.72454136961,
+              "rmse": 10277.221683279671,
+              "n": 3
+            },
+            "2025-11": {
+              "mae": 2302.5608005990125,
+              "rmse": 3554.0208162262666,
+              "n": 3
+            },
+            "2025-12": {
+              "mae": 1223.5113275989281,
+              "rmse": 1693.7186019052076,
+              "n": 3
+            },
+            "2026-01": {
+              "mae": 2784.0827552091014,
+              "rmse": 3394.9432418038796,
+              "n": 3
+            },
+            "2026-02": {
+              "mae": 993.6268490448209,
+              "rmse": 1130.7119232498983,
+              "n": 3
+            },
+            "2026-03": {
+              "mae": 2600.6677952586015,
+              "rmse": 3571.605370125116,
+              "n": 3
+            },
+            "2026-04": {
+              "mae": 8006.9807534034335,
+              "rmse": 13115.11372865155,
+              "n": 3
+            },
+            "2026-05": {
+              "mae": 3726.610369288497,
+              "rmse": 5798.510846938197,
+              "n": 3
+            },
+            "2026-06": {
+              "mae": 3988.066450997043,
+              "rmse": 6533.730017141912,
+              "n": 3
+            },
+            "2026-07": {
+              "mae": 5018.677633765232,
+              "rmse": 8193.41688662515,
+              "n": 3
+            }
+          }
+        }
+      },
+      "predicciones": [
+        {
+          "fecha": "2022-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2578.9750000000004,
+          "prediccion": 1127.5532011853252,
+          "residuo": 1451.4217988146752,
+          "inferior_80": 236.22033763991757,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2765.25,
+          "prediccion": 3024.9071801543714,
+          "residuo": -259.6571801543714,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 5193.612851216088,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1571.175,
+          "prediccion": 3533.9046010463353,
+          "residuo": -1962.7296010463353,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 5628.210139735486,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6468.685000454926,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 571.125,
+          "prediccion": 1562.929455113471,
+          "residuo": -991.804455113471,
+          "inferior_80": 267.9644705358043,
+          "superior_80": 3097.6198456430398,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 820.625,
+          "prediccion": 966.098045712258,
+          "residuo": -145.473045712258,
+          "inferior_80": 236.22033763991757,
+          "superior_80": 2178.1581370086215,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 2178.1581370086215,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 992.425,
+          "prediccion": 1042.0036222857127,
+          "residuo": -49.578622285712754,
+          "inferior_80": 236.22033763991757,
+          "superior_80": 1945.238162790517,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5486.039025210026,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1050.3,
+          "prediccion": 1243.2238990728954,
+          "residuo": -192.92389907289544,
+          "inferior_80": 267.9644705358043,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 680.2249999999999,
+          "prediccion": 1273.9689005114012,
+          "residuo": -593.7439005114013,
+          "inferior_80": 267.9644705358043,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1099.35,
+          "prediccion": 1236.6307857748106,
+          "residuo": -137.28078577481074,
+          "inferior_80": 236.22033763991757,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1064.425,
+          "prediccion": 1279.5393815654324,
+          "residuo": -215.1143815654325,
+          "inferior_80": 233.78869764176625,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 908.225,
+          "prediccion": 1326.2840400896714,
+          "residuo": -418.0590400896714,
+          "inferior_80": 267.9644705358043,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1626.5,
+          "prediccion": 1319.5189307376024,
+          "residuo": 306.98106926239757,
+          "inferior_80": 267.9644705358043,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 13.325,
+          "prediccion": 1324.5945012237119,
+          "residuo": -1311.2695012237118,
+          "inferior_80": 258.7160368377728,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1698.5,
+          "prediccion": 882.2301769230692,
+          "residuo": 816.2698230769308,
+          "inferior_80": 4.6523434448436465,
+          "superior_80": 1681.9647875176072,
+          "inferior_90": 4.289848977012389,
+          "superior_90": 1681.9647875176072,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 499.95,
+          "prediccion": 1210.5212838586458,
+          "residuo": -710.5712838586458,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 1945.238162790517,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5486.039025210026,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 33.8,
+          "prediccion": 731.8722684485917,
+          "residuo": -698.0722684485918,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1681.9647875176072,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1681.9647875176072,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 47.9,
+          "prediccion": 511.38455277454995,
+          "residuo": -463.48455277454997,
+          "inferior_80": 13.900777142875118,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 13.900777142875118,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 14.075,
+          "prediccion": 379.6021381889163,
+          "residuo": -365.5271381889163,
+          "inferior_80": 13.900777142875118,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 13.900777142875118,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 96.775,
+          "prediccion": 374.8171026629904,
+          "residuo": -278.0421026629904,
+          "inferior_80": 13.900777142875118,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 1.7108278129545353,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 182.6,
+          "prediccion": 374.8171026629904,
+          "residuo": -192.2171026629904,
+          "inferior_80": 26.33802875903007,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 26.33802875903007,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 162.9,
+          "prediccion": 374.8171026629904,
+          "residuo": -211.9171026629904,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 812.35,
+          "prediccion": 374.8171026629904,
+          "residuo": 437.5328973370096,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 390.2,
+          "prediccion": 819.2060511713831,
+          "residuo": -429.00605117138315,
+          "inferior_80": 202.04456474587954,
+          "superior_80": 1945.238162790517,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5486.039025210026,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 567.3,
+          "prediccion": 562.0578693049524,
+          "residuo": 5.2421306950475355,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1681.9647875176072,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1681.9647875176072,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 609.8,
+          "prediccion": 403.3753569774044,
+          "residuo": 206.42464302259555,
+          "inferior_80": 211.7600526148278,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 830.4499999999999,
+          "prediccion": 508.3559846998294,
+          "residuo": 322.09401530017055,
+          "inferior_80": 202.04456474587954,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 116.975,
+          "prediccion": 874.4356054296942,
+          "residuo": -757.4606054296942,
+          "inferior_80": 202.04456474587954,
+          "superior_80": 1945.238162790517,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5486.039025210026,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 612.275,
+          "prediccion": 562.0578693049524,
+          "residuo": 50.21713069504756,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1681.9647875176072,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1681.9647875176072,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 580.8,
+          "prediccion": 463.98951581249906,
+          "residuo": 116.81048418750089,
+          "inferior_80": 211.7600526148278,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1034.925,
+          "prediccion": 512.4750808770626,
+          "residuo": 522.4499191229373,
+          "inferior_80": 211.7600526148278,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1364.1499999999999,
+          "prediccion": 1080.2121199447847,
+          "residuo": 283.93788005521515,
+          "inferior_80": 277.67995840475254,
+          "superior_80": 1945.238162790517,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5486.039025210026,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2421.0249999999996,
+          "prediccion": 1387.2104523291578,
+          "residuo": 1033.8145476708419,
+          "inferior_80": 243.5041855107145,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5746.475,
+          "prediccion": 2917.2619347892046,
+          "residuo": 2829.213065210796,
+          "inferior_80": 500.4278754070849,
+          "superior_80": 5689.806200707102,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 6259.599999999999,
+          "prediccion": 5091.284121994047,
+          "residuo": 1168.315878005952,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 6446.564357403959,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6468.685000454926,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4228.075,
+          "prediccion": 5295.175490518937,
+          "residuo": -1067.1004905189375,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 6446.564357403959,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6468.685000454926,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2370.425,
+          "prediccion": 3800.1891667358955,
+          "residuo": -1429.7641667358953,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 6124.403489226501,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6468.685000454926,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1474.775,
+          "prediccion": 2267.4380480194673,
+          "residuo": -792.6630480194672,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 3097.6198456430398,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-01",
+          "especie": "MERLUZA",
+          "toneladas": 235.08100000000002,
+          "prediccion": 1101.6367330235657,
+          "residuo": -866.5557330235657,
+          "inferior_80": 236.22033763991757,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "MERLUZA",
+          "toneladas": 519.422,
+          "prediccion": 657.247784515173,
+          "residuo": -137.82578451517293,
+          "inferior_80": 123.26241653126611,
+          "superior_80": 1681.9647875176072,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1681.9647875176072,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "MERLUZA",
+          "toneladas": 329.613,
+          "prediccion": 470.0070178732109,
+          "residuo": -140.39401787321088,
+          "inferior_80": 169.58354131446166,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "MERLUZA",
+          "toneladas": 439.19100000000003,
+          "prediccion": 353.6856700271574,
+          "residuo": 85.50532997284262,
+          "inferior_80": 123.26241653126611,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "MERLUZA",
+          "toneladas": 342.629,
+          "prediccion": 353.6856700271574,
+          "residuo": -11.056670027157395,
+          "inferior_80": 123.26241653126611,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "MERLUZA",
+          "toneladas": 134.328,
+          "prediccion": 353.6856700271574,
+          "residuo": -219.3576700271574,
+          "inferior_80": 123.26241653126611,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "MERLUZA",
+          "toneladas": 160.277,
+          "prediccion": 348.9006345012315,
+          "residuo": -188.6236345012315,
+          "inferior_80": 60.513801653068064,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "MERLUZA",
+          "toneladas": 168.88400000000001,
+          "prediccion": 348.9006345012315,
+          "residuo": -180.01663450123147,
+          "inferior_80": 123.26241653126611,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "MERLUZA",
+          "toneladas": 138.091,
+          "prediccion": 348.9006345012315,
+          "residuo": -210.80963450123147,
+          "inferior_80": 123.26241653126611,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "MERLUZA",
+          "toneladas": 11.895,
+          "prediccion": 348.9006345012315,
+          "residuo": -337.0056345012315,
+          "inferior_80": 26.33802875903007,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 26.33802875903007,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "MERLUZA",
+          "toneladas": 90.066,
+          "prediccion": 348.9006345012315,
+          "residuo": -258.83463450123145,
+          "inferior_80": 48.07655003691311,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 1.7108278129545353,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "MERLUZA",
+          "toneladas": 130.187,
+          "prediccion": 348.9006345012315,
+          "residuo": -218.71363450123147,
+          "inferior_80": 60.513801653068064,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "MERLUZA",
+          "toneladas": 119.142,
+          "prediccion": 348.9006345012315,
+          "residuo": -229.75863450123148,
+          "inferior_80": 70.22928952201626,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "MERLUZA",
+          "toneladas": 130.276,
+          "prediccion": 348.9006345012315,
+          "residuo": -218.62463450123147,
+          "inferior_80": 26.33802875903007,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 26.33802875903007,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "MERLUZA",
+          "toneladas": 132.583,
+          "prediccion": 348.9006345012315,
+          "residuo": -216.31763450123148,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "MERLUZA",
+          "toneladas": 33.624,
+          "prediccion": 348.9006345012315,
+          "residuo": -315.27663450123146,
+          "inferior_80": 26.33802875903007,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 26.33802875903007,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "MERLUZA",
+          "toneladas": 1.518,
+          "prediccion": 348.9006345012315,
+          "residuo": -347.3826345012315,
+          "inferior_80": 13.900777142875118,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 1.7108278129545353,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "MERLUZA",
+          "toneladas": 10.008,
+          "prediccion": 348.9006345012315,
+          "residuo": -338.8926345012315,
+          "inferior_80": 0.0,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 0.0,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "MERLUZA",
+          "toneladas": 5.084,
+          "prediccion": 348.9006345012315,
+          "residuo": -343.8166345012315,
+          "inferior_80": 0.0,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 0.0,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "MERLUZA",
+          "toneladas": 2.686,
+          "prediccion": 348.9006345012315,
+          "residuo": -346.2146345012315,
+          "inferior_80": 0.0,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 0.0,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "MERLUZA",
+          "toneladas": 3.152,
+          "prediccion": 348.9006345012315,
+          "residuo": -345.7486345012315,
+          "inferior_80": 0.0,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 0.0,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "MERLUZA",
+          "toneladas": 37.065,
+          "prediccion": 348.9006345012315,
+          "residuo": -311.8356345012315,
+          "inferior_80": 0.0,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 0.0,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "MERLUZA",
+          "toneladas": 73.79599999999999,
+          "prediccion": 348.9006345012315,
+          "residuo": -275.1046345012315,
+          "inferior_80": 23.61626501182333,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 14.046203825797459,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "MERLUZA",
+          "toneladas": 114.987,
+          "prediccion": 348.9006345012315,
+          "residuo": -233.91363450123148,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "MERLUZA",
+          "toneladas": 130.412,
+          "prediccion": 348.9006345012315,
+          "residuo": -218.48863450123147,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "MERLUZA",
+          "toneladas": 35.711999999999996,
+          "prediccion": 348.9006345012315,
+          "residuo": -313.1886345012315,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "MERLUZA",
+          "toneladas": 204.369,
+          "prediccion": 348.9006345012315,
+          "residuo": -144.53163450123148,
+          "inferior_80": 23.61626501182333,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 14.046203825797459,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "MERLUZA",
+          "toneladas": 383.268,
+          "prediccion": 348.9006345012315,
+          "residuo": 34.36736549876849,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "MERLUZA",
+          "toneladas": 703.57,
+          "prediccion": 348.9006345012315,
+          "residuo": 354.66936549876857,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "MERLUZA",
+          "toneladas": 726.275,
+          "prediccion": 793.2895830096244,
+          "residuo": -67.0145830096244,
+          "inferior_80": 211.7600526148278,
+          "superior_80": 1945.238162790517,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5486.039025210026,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "MERLUZA",
+          "toneladas": 277.46000000000004,
+          "prediccion": 980.5303496515863,
+          "residuo": -703.0703496515863,
+          "inferior_80": 245.93582550886583,
+          "superior_80": 2601.4264961520253,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "MERLUZA",
+          "toneladas": 218.11900000000003,
+          "prediccion": 536.1414011431935,
+          "residuo": -318.0224011431935,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1681.9647875176072,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1681.9647875176072,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "MERLUZA",
+          "toneladas": 288.713,
+          "prediccion": 348.9006345012315,
+          "residuo": -60.18763450123146,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "MERLUZA",
+          "toneladas": 398.07099999999997,
+          "prediccion": 348.9006345012315,
+          "residuo": 49.17036549876849,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "MERLUZA",
+          "toneladas": 234.477,
+          "prediccion": 348.9006345012315,
+          "residuo": -114.42363450123148,
+          "inferior_80": 132.97790440021433,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "MERLUZA",
+          "toneladas": 550.5790000000001,
+          "prediccion": 348.9006345012315,
+          "residuo": 201.67836549876858,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "MERLUZA",
+          "toneladas": 141.154,
+          "prediccion": 355.90460797742196,
+          "residuo": -214.75060797742196,
+          "inferior_80": 145.12325628937185,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 1419.4257202120818,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-01",
+          "especie": "POTA",
+          "toneladas": 8619.182999999999,
+          "prediccion": 1689.062690039364,
+          "residuo": 6930.1203099606355,
+          "inferior_80": 236.22033763991757,
+          "superior_80": 4729.323190578268,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 8605.672089392156,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "POTA",
+          "toneladas": 5046.6,
+          "prediccion": 6684.458724794007,
+          "residuo": -1637.8587247940068,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 8078.267702339185,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9353.996973392861,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "POTA",
+          "toneladas": 6056.8060000000005,
+          "prediccion": 4928.688942032873,
+          "residuo": 1128.117057967128,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 7756.106834161727,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9353.996973392861,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "POTA",
+          "toneladas": 8764.676,
+          "prediccion": 5976.621062956778,
+          "residuo": 2788.054937043222,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 8574.461051830203,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9353.996973392861,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "POTA",
+          "toneladas": 7135.901,
+          "prediccion": 8091.993203529963,
+          "residuo": -956.0922035299627,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 10453.011737791743,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 10453.011737791743,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "POTA",
+          "toneladas": 5481.573,
+          "prediccion": 6141.55120034738,
+          "residuo": -659.9782003473792,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 9088.745350654835,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9866.256486678001,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "POTA",
+          "toneladas": 3904.112,
+          "prediccion": 5656.784347951239,
+          "residuo": -1752.6723479512393,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 8574.461051830203,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "POTA",
+          "toneladas": 1799.259,
+          "prediccion": 4027.399994975592,
+          "residuo": -2228.140994975592,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 8252.300183652746,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "POTA",
+          "toneladas": 3251.098,
+          "prediccion": 2421.096061273187,
+          "residuo": 830.001938726813,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 5225.516540069282,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 8885.776138448122,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "POTA",
+          "toneladas": 2670.986,
+          "prediccion": 3986.613980551976,
+          "residuo": -1315.6279805519762,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 8252.300183652746,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "POTA",
+          "toneladas": 9984.67,
+          "prediccion": 4018.4649987564326,
+          "residuo": 5966.2050012435675,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 8252.300183652746,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "POTA",
+          "toneladas": 8673.5,
+          "prediccion": 7861.165191796418,
+          "residuo": 812.3348082035818,
+          "inferior_80": 524.8881604321748,
+          "superior_80": 10453.011737791743,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 10453.011737791743,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "POTA",
+          "toneladas": 9347.29,
+          "prediccion": 8249.460655593724,
+          "residuo": 1097.8293444062765,
+          "inferior_80": 515.6397267341433,
+          "superior_80": 11253.627388379455,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 11253.627388379455,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "POTA",
+          "toneladas": 11556.99,
+          "prediccion": 8616.3090608763,
+          "residuo": 2940.6809391237,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 12113.275340728365,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 12861.447735045944,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "POTA",
+          "toneladas": 14836.77,
+          "prediccion": 8654.398060238123,
+          "residuo": 6182.371939761877,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 12113.275340728365,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 13057.3089423576,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "POTA",
+          "toneladas": 9654.27,
+          "prediccion": 8672.847389366327,
+          "residuo": 981.4226106336737,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 12113.275340728365,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 13057.3089423576,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "POTA",
+          "toneladas": 8668.06,
+          "prediccion": 8609.35564930572,
+          "residuo": 58.70435069427913,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 12113.275340728365,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 13057.3089423576,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "POTA",
+          "toneladas": 10809.550000000001,
+          "prediccion": 8568.653485750167,
+          "residuo": 2240.8965142498346,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 12113.275340728365,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 12875.415000007506,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "POTA",
+          "toneladas": 7653.419,
+          "prediccion": 8436.545803329345,
+          "residuo": -783.1268033293454,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 11312.659690140654,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 12349.188221760804,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "POTA",
+          "toneladas": 5821.69,
+          "prediccion": 6449.629282103313,
+          "residuo": -627.9392821033134,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 9088.745350654835,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 10342.221743045624,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "POTA",
+          "toneladas": 4962.495,
+          "prediccion": 5811.411085281822,
+          "residuo": -848.9160852818222,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8574.461051830203,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "POTA",
+          "toneladas": 3256.804,
+          "prediccion": 4764.23393565271,
+          "residuo": -1507.42993565271,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8252.300183652746,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "POTA",
+          "toneladas": 4890.032,
+          "prediccion": 4174.792689513384,
+          "residuo": 715.239310486616,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8538.631535415825,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "POTA",
+          "toneladas": 7427.345,
+          "prediccion": 4996.181039459371,
+          "residuo": 2431.163960540629,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8538.631535415825,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "POTA",
+          "toneladas": 4926.691,
+          "prediccion": 6013.272436800284,
+          "residuo": -1086.5814368002839,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8860.792403593281,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "POTA",
+          "toneladas": 6975.512,
+          "prediccion": 5038.626165236239,
+          "residuo": 1936.8858347637606,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8538.631535415825,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "POTA",
+          "toneladas": 1446.3090000000002,
+          "prediccion": 5711.4515445494935,
+          "residuo": -4265.142544549493,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8860.792403593281,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "POTA",
+          "toneladas": 985.573,
+          "prediccion": 2176.663904921409,
+          "residuo": -1191.0909049214092,
+          "inferior_80": 224.54026394373474,
+          "superior_80": 5511.847891832361,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 8885.776138448122,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "POTA",
+          "toneladas": 5413.442,
+          "prediccion": 2171.9679695058176,
+          "residuo": 3241.4740304941824,
+          "inferior_80": 224.54026394373474,
+          "superior_80": 5511.847891832361,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 8885.776138448122,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "POTA",
+          "toneladas": 9272.539,
+          "prediccion": 5378.704895758191,
+          "residuo": 3893.8341042418097,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8860.792403593281,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "POTA",
+          "toneladas": 5200.769,
+          "prediccion": 7807.757108527931,
+          "residuo": -2606.988108527931,
+          "inferior_80": 515.6397267341433,
+          "superior_80": 10739.343089554823,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 10739.343089554823,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "POTA",
+          "toneladas": 391.041,
+          "prediccion": 4997.672339971353,
+          "residuo": -4606.631339971353,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 9052.915834240455,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 10146.360535733967,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "POTA",
+          "toneladas": 26.11,
+          "prediccion": 1642.715494559653,
+          "residuo": -1616.6054945596532,
+          "inferior_80": 79.83820993919663,
+          "superior_80": 4306.0548314348625,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 4539.0587843942085,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "POTA",
+          "toneladas": 4.7,
+          "prediccion": 1122.427685210842,
+          "residuo": -1117.7276852108419,
+          "inferior_80": 4.6523434448436465,
+          "superior_80": 3649.866498073354,
+          "inferior_90": 4.289848977012389,
+          "superior_90": 4304.737693150016,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "POTA",
+          "toneladas": 0.17,
+          "prediccion": 963.0080683553123,
+          "residuo": -962.8380683553123,
+          "inferior_80": 0.33625357752948287,
+          "superior_80": 3153.673148582341,
+          "inferior_90": 0.19139333284971377,
+          "superior_90": 4304.737693150016,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "POTA",
+          "toneladas": 17.445999999999998,
+          "prediccion": 963.0080683553123,
+          "residuo": -945.5620683553122,
+          "inferior_80": 0.0,
+          "superior_80": 3440.004500345419,
+          "inferior_90": 0.0,
+          "superior_90": 4304.737693150016,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "POTA",
+          "toneladas": 1931.352,
+          "prediccion": 963.0080683553123,
+          "residuo": 968.3439316446878,
+          "inferior_80": 4.6523434448436465,
+          "superior_80": 3153.673148582341,
+          "inferior_90": 1.7108278129545353,
+          "superior_90": 4304.737693150016,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1158.625,
+          "prediccion": 1651.4274928350872,
+          "residuo": -492.80249283508715,
+          "inferior_80": 233.78869764176625,
+          "superior_80": 3097.6198456430398,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 366.65000000000003,
+          "prediccion": 1444.5539952550675,
+          "residuo": -1077.9039952550675,
+          "inferior_80": 243.5041855107145,
+          "superior_80": 3097.6198456430398,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 251.575,
+          "prediccion": 812.6860271777473,
+          "residuo": -561.1110271777472,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1681.9647875176072,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1681.9647875176072,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 181.25,
+          "prediccion": 379.6021381889163,
+          "residuo": -198.35213818891629,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 267.075,
+          "prediccion": 379.6021381889163,
+          "residuo": -112.5271381889163,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 412.3,
+          "prediccion": 379.6021381889163,
+          "residuo": 32.697861811083726,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "MERLUZA",
+          "toneladas": 157.589,
+          "prediccion": 384.3764510855315,
+          "residuo": -226.78745108553153,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "MERLUZA",
+          "toneladas": 186.792,
+          "prediccion": 348.9006345012315,
+          "residuo": -162.10863450123148,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "MERLUZA",
+          "toneladas": 191.478,
+          "prediccion": 348.9006345012315,
+          "residuo": -157.42263450123147,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "MERLUZA",
+          "toneladas": 266.799,
+          "prediccion": 348.9006345012315,
+          "residuo": -82.1016345012315,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "MERLUZA",
+          "toneladas": 101.742,
+          "prediccion": 348.9006345012315,
+          "residuo": -247.15863450123146,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "MERLUZA",
+          "toneladas": 128.241,
+          "prediccion": 348.9006345012315,
+          "residuo": -220.65963450123147,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "POTA",
+          "toneladas": 6134.671,
+          "prediccion": 1833.5428101426912,
+          "residuo": 4301.128189857309,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 4359.466208979839,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 8371.35099814796,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "POTA",
+          "toneladas": 4652.3330000000005,
+          "prediccion": 5646.214059847733,
+          "residuo": -993.8810598477321,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 8574.461051830203,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9353.996973392861,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "POTA",
+          "toneladas": 5866.804,
+          "prediccion": 4894.197883770402,
+          "residuo": 972.6061162295982,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 8252.300183652746,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9353.996973392861,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "POTA",
+          "toneladas": 11098.789999999999,
+          "prediccion": 5643.367676105562,
+          "residuo": 5455.422323894437,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8860.792403593281,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9353.996973392861,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "POTA",
+          "toneladas": 16648.177,
+          "prediccion": 8138.997393082227,
+          "residuo": 8509.179606917773,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 10739.343089554823,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 10739.343089554823,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "POTA",
+          "toneladas": 1746.632,
+          "prediccion": 8289.585976490349,
+          "residuo": -6542.953976490349,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 12113.275340728365,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 13057.3089423576,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1881.625,
+          "prediccion": 374.8171026629904,
+          "residuo": 1506.8078973370095,
+          "inferior_80": 79.83820993919663,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2401.4500000000003,
+          "prediccion": 1444.644285900281,
+          "residuo": 956.8057140997194,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 2231.5695145535965,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5486.039025210026,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5204.063,
+          "prediccion": 2943.4638831625375,
+          "residuo": 2260.5991168374626,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 5976.137552470181,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5976.137552470181,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5191.724999999999,
+          "prediccion": 4639.969897538316,
+          "residuo": 551.7551024616832,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 6124.403489226501,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6468.685000454926,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4182.65,
+          "prediccion": 4711.827309935006,
+          "residuo": -529.1773099350066,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 6124.403489226501,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6468.685000454926,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 6981.525,
+          "prediccion": 3780.482630530767,
+          "residuo": 3201.0423694692327,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 6124.403489226501,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6468.685000454926,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4136.475,
+          "prediccion": 5502.018835732542,
+          "residuo": -1365.543835732542,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 6446.564357403959,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6748.789049510892,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2084.725,
+          "prediccion": 3780.482630530767,
+          "residuo": -1695.757630530767,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 6124.403489226501,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6748.789049510892,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 728.725,
+          "prediccion": 1987.0272979684407,
+          "residuo": -1258.3022979684406,
+          "inferior_80": 500.4278754070849,
+          "superior_80": 3097.6198456430398,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 6000.464165510186,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 421.52500000000003,
+          "prediccion": 1433.4101449591237,
+          "residuo": -1011.8851449591236,
+          "inferior_80": 211.7600526148278,
+          "superior_80": 3097.6198456430398,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 5720.360116454219,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 260.04999999999995,
+          "prediccion": 729.6258861609715,
+          "residuo": -469.57588616097155,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1681.9647875176072,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1681.9647875176072,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1032.7,
+          "prediccion": 379.6021381889163,
+          "residuo": 653.0978618110837,
+          "inferior_80": 89.08664363722811,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "MERLUZA",
+          "toneladas": 95.36,
+          "prediccion": 348.9006345012315,
+          "residuo": -253.54063450123147,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "MERLUZA",
+          "toneladas": 89.937,
+          "prediccion": 348.9006345012315,
+          "residuo": -258.96363450123147,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "MERLUZA",
+          "toneladas": 47.294000000000004,
+          "prediccion": 348.9006345012315,
+          "residuo": -301.6066345012315,
+          "inferior_80": 26.33802875903007,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 26.33802875903007,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "MERLUZA",
+          "toneladas": 119.653,
+          "prediccion": 348.9006345012315,
+          "residuo": -229.24763450123146,
+          "inferior_80": 23.61626501182333,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 14.046203825797459,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "MERLUZA",
+          "toneladas": 80.52,
+          "prediccion": 348.9006345012315,
+          "residuo": -268.3806345012315,
+          "inferior_80": 26.33802875903007,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 26.33802875903007,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "MERLUZA",
+          "toneladas": 125.18900000000001,
+          "prediccion": 348.9006345012315,
+          "residuo": -223.71163450123146,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "MERLUZA",
+          "toneladas": 118.36399999999999,
+          "prediccion": 348.9006345012315,
+          "residuo": -230.5366345012315,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "MERLUZA",
+          "toneladas": 189.76999999999998,
+          "prediccion": 348.9006345012315,
+          "residuo": -159.1306345012315,
+          "inferior_80": 36.053516627978276,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "MERLUZA",
+          "toneladas": 267.28,
+          "prediccion": 348.9006345012315,
+          "residuo": -81.6206345012315,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "MERLUZA",
+          "toneladas": 171.59199999999998,
+          "prediccion": 348.9006345012315,
+          "residuo": -177.3086345012315,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "MERLUZA",
+          "toneladas": 159.7,
+          "prediccion": 348.9006345012315,
+          "residuo": -189.2006345012315,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 33.924983978101984,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "MERLUZA",
+          "toneladas": 120.50399999999999,
+          "prediccion": 348.9006345012315,
+          "residuo": -228.3966345012315,
+          "inferior_80": 98.80213150617631,
+          "superior_80": 1025.7764541560982,
+          "inferior_90": 31.345962814044107,
+          "superior_90": 1419.4257202120818,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "POTA",
+          "toneladas": 1596.145,
+          "prediccion": 2423.8461345856563,
+          "residuo": -827.7011345856563,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 6599.448791242826,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 12127.0901160068,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "POTA",
+          "toneladas": 19402.421,
+          "prediccion": 2216.6601992675355,
+          "residuo": 17185.760800732463,
+          "inferior_80": 243.5041855107145,
+          "superior_80": 5225.516540069282,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 8885.776138448122,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "POTA",
+          "toneladas": 25469.906,
+          "prediccion": 7815.938127229864,
+          "residuo": 17653.967872770136,
+          "inferior_80": 500.4278754070849,
+          "superior_80": 10453.011737791743,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 10453.011737791743,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "POTA",
+          "toneladas": 2000.277,
+          "prediccion": 8126.956664834122,
+          "residuo": -6126.679664834122,
+          "inferior_80": 500.4278754070849,
+          "superior_80": 11826.943988965286,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 13057.3089423576,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "POTA",
+          "toneladas": 5502.9490000000005,
+          "prediccion": 2629.972961639454,
+          "residuo": 2872.9760383605467,
+          "inferior_80": 500.4278754070849,
+          "superior_80": 6599.448791242826,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 12127.0901160068,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "POTA",
+          "toneladas": 941.271,
+          "prediccion": 5868.76526165684,
+          "residuo": -4927.4942616568405,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 9434.10900417911,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 12167.29427941071,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "POTA",
+          "toneladas": 746.4010000000001,
+          "prediccion": 2131.2010769006893,
+          "residuo": -1384.8000769006892,
+          "inferior_80": 224.54026394373474,
+          "superior_80": 5511.847891832361,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 8885.776138448122,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "POTA",
+          "toneladas": 7809.137,
+          "prediccion": 1862.0218792561934,
+          "residuo": 5947.115120743806,
+          "inferior_80": 192.79613104784804,
+          "superior_80": 5225.516540069282,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 8885.776138448122,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "POTA",
+          "toneladas": 28859.384000000002,
+          "prediccion": 6178.364672259374,
+          "residuo": 22681.01932774063,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 8860.792403593281,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 9634.101022448827,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "POTA",
+          "toneladas": 18332.914,
+          "prediccion": 8342.276671594864,
+          "residuo": 9990.637328405137,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 11598.991041903733,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 12349.188221760804,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "POTA",
+          "toneladas": 19701.38,
+          "prediccion": 8395.957167671075,
+          "residuo": 11305.422832328926,
+          "inferior_80": 481.46395384010526,
+          "superior_80": 12113.275340728365,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 13057.3089423576,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "POTA",
+          "toneladas": 22648.374,
+          "prediccion": 8473.835595016619,
+          "residuo": 14174.538404983381,
+          "inferior_80": 490.71238753813674,
+          "superior_80": 11826.943988965286,
+          "inferior_90": 48.28358357087803,
+          "superior_90": 13057.3089423576,
+          "particion": "test"
+        }
+      ]
+    },
+    "GBR": {
+      "metricas": {
+        "entrenamiento": {
+          "mae": 936.9899842845697,
+          "rmse": 1525.356381937357,
+          "n": 111,
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 578.4070945848036,
+              "rmse": 802.6276049111499,
+              "n": 37
+            },
+            "MERLUZA": {
+              "mae": 322.6432573418739,
+              "rmse": 387.73049625327826,
+              "n": 37
+            },
+            "POTA": {
+              "mae": 1909.9196009270315,
+              "rmse": 2487.0846921367292,
+              "n": 37
+            }
+          },
+          "por_mes": {
+            "2022-01": {
+              "mae": 2870.049173751091,
+              "rmse": 3742.505182710439,
+              "n": 3
+            },
+            "2022-02": {
+              "mae": 318.80318871718936,
+              "rmse": 338.9338229842091,
+              "n": 3
+            },
+            "2022-03": {
+              "mae": 977.3259029822366,
+              "rmse": 1165.6851921443856,
+              "n": 3
+            },
+            "2022-04": {
+              "mae": 1415.8844775389437,
+              "rmse": 2043.7095686357677,
+              "n": 3
+            },
+            "2022-05": {
+              "mae": 116.99855957505805,
+              "rmse": 124.95455595924516,
+              "n": 3
+            },
+            "2022-06": {
+              "mae": 184.49375322985705,
+              "rmse": 201.46379465473652,
+              "n": 3
+            },
+            "2022-07": {
+              "mae": 657.7528342052561,
+              "rmse": 845.1014801086384,
+              "n": 3
+            },
+            "2022-08": {
+              "mae": 1124.3302434157042,
+              "rmse": 1471.8930414920071,
+              "n": 3
+            },
+            "2022-09": {
+              "mae": 341.4774424881894,
+              "rmse": 356.69674702590373,
+              "n": 3
+            },
+            "2022-10": {
+              "mae": 758.0175767490376,
+              "rmse": 954.1805891790658,
+              "n": 3
+            },
+            "2022-11": {
+              "mae": 2172.3229782367885,
+              "rmse": 3329.049190341388,
+              "n": 3
+            },
+            "2022-12": {
+              "mae": 686.5504062939366,
+              "rmse": 891.2677129639568,
+              "n": 3
+            },
+            "2023-01": {
+              "mae": 1103.488971689498,
+              "rmse": 1246.6687245226371,
+              "n": 3
+            },
+            "2023-02": {
+              "mae": 1308.759253917181,
+              "rmse": 1645.7071567057856,
+              "n": 3
+            },
+            "2023-03": {
+              "mae": 2033.3079304895946,
+              "rmse": 3038.433263854728,
+              "n": 3
+            },
+            "2023-04": {
+              "mae": 362.1093313397336,
+              "rmse": 441.51730538925796,
+              "n": 3
+            },
+            "2023-05": {
+              "mae": 596.1662033149038,
+              "rmse": 645.693576054075,
+              "n": 3
+            },
+            "2023-06": {
+              "mae": 748.6154656482187,
+              "rmse": 886.7753722026373,
+              "n": 3
+            },
+            "2023-07": {
+              "mae": 661.8229411530602,
+              "rmse": 778.1632387097723,
+              "n": 3
+            },
+            "2023-08": {
+              "mae": 292.4591481618063,
+              "rmse": 306.657219673121,
+              "n": 3
+            },
+            "2023-09": {
+              "mae": 344.1719666206359,
+              "rmse": 350.31651082422803,
+              "n": 3
+            },
+            "2023-10": {
+              "mae": 817.6299281385636,
+              "rmse": 1018.9686421749025,
+              "n": 3
+            },
+            "2023-11": {
+              "mae": 549.782263398737,
+              "rmse": 567.5227814372081,
+              "n": 3
+            },
+            "2023-12": {
+              "mae": 975.0262826537754,
+              "rmse": 1452.0771411896606,
+              "n": 3
+            },
+            "2024-01": {
+              "mae": 251.32369917310822,
+              "rmse": 283.1460749484557,
+              "n": 3
+            },
+            "2024-02": {
+              "mae": 858.0629634316994,
+              "rmse": 1202.511567042757,
+              "n": 3
+            },
+            "2024-03": {
+              "mae": 1671.0051193672045,
+              "rmse": 2298.658374466774,
+              "n": 3
+            },
+            "2024-04": {
+              "mae": 495.4143703745811,
+              "rmse": 791.0732784340494,
+              "n": 3
+            },
+            "2024-05": {
+              "mae": 1148.3116155141613,
+              "rmse": 1775.359164270568,
+              "n": 3
+            },
+            "2024-06": {
+              "mae": 1453.9430200537763,
+              "rmse": 2294.4919522472383,
+              "n": 3
+            },
+            "2024-07": {
+              "mae": 1022.120511192286,
+              "rmse": 1186.9978055303836,
+              "n": 3
+            },
+            "2024-08": {
+              "mae": 2028.2430281046563,
+              "rmse": 2708.5536341228403,
+              "n": 3
+            },
+            "2024-09": {
+              "mae": 1448.5454995771713,
+              "rmse": 1750.8083642911556,
+              "n": 3
+            },
+            "2024-10": {
+              "mae": 1146.2949412369055,
+              "rmse": 1407.242779026655,
+              "n": 3
+            },
+            "2024-11": {
+              "mae": 566.1136332873026,
+              "rmse": 831.8722682096318,
+              "n": 3
+            },
+            "2024-12": {
+              "mae": 802.6974659227907,
+              "rmse": 959.6816654103194,
+              "n": 3
+            },
+            "2025-01": {
+              "mae": 359.2073275844396,
+              "rmse": 373.77477447502946,
+              "n": 3
+            }
+          }
+        },
+        "validacion": {
+          "mae": 1776.3494190804959,
+          "rmse": 3346.0232564148173,
+          "n": 18,
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 345.1404231994184,
+              "rmse": 469.3510342132659,
+              "n": 6
+            },
+            "MERLUZA": {
+              "mae": 252.43803152910587,
+              "rmse": 257.8738224431257,
+              "n": 6
+            },
+            "POTA": {
+              "mae": 4731.469802512963,
+              "rmse": 5770.68675252677,
+              "n": 6
+            }
+          },
+          "por_mes": {
+            "2025-02": {
+              "mae": 1378.8371573262411,
+              "rmse": 2131.270195472776,
+              "n": 3
+            },
+            "2025-03": {
+              "mae": 627.3908342052558,
+              "rmse": 697.9594493109535,
+              "n": 3
+            },
+            "2025-04": {
+              "mae": 548.5703632744472,
+              "rmse": 620.3010324427207,
+              "n": 3
+            },
+            "2025-05": {
+              "mae": 2062.6191865292826,
+              "rmse": 3345.211760687951,
+              "n": 3
+            },
+            "2025-06": {
+              "mae": 3315.057517120183,
+              "rmse": 5468.49543846392,
+              "n": 3
+            },
+            "2025-07": {
+              "mae": 2725.6214560275653,
+              "rmse": 4545.999593117525,
+              "n": 3
+            }
+          }
+        },
+        "test": {
+          "mae": 3698.5988403879705,
+          "rmse": 6882.392101091955,
+          "n": 36,
+          "por_especie": {
+            "CONCHA DE ABANICO": {
+              "mae": 1162.0427396431905,
+              "rmse": 1480.4319456328674,
+              "n": 12
+            },
+            "MERLUZA": {
+              "mae": 292.4479481957725,
+              "rmse": 297.7325985600619,
+              "n": 12
+            },
+            "POTA": {
+              "mae": 9641.305833324948,
+              "rmse": 11824.620063816983,
+              "n": 12
+            }
+          },
+          "por_mes": {
+            "2025-08": {
+              "mae": 1658.2399795800727,
+              "rmse": 2032.8707199298142,
+              "n": 3
+            },
+            "2025-09": {
+              "mae": 6095.730098294702,
+              "rmse": 9859.220671466468,
+              "n": 3
+            },
+            "2025-10": {
+              "mae": 6874.686099953388,
+              "rmse": 10620.505513260621,
+              "n": 3
+            },
+            "2025-11": {
+              "mae": 3059.4595766449984,
+              "rmse": 4459.476287359622,
+              "n": 3
+            },
+            "2025-12": {
+              "mae": 299.94854218983875,
+              "rmse": 302.4392334038515,
+              "n": 3
+            },
+            "2026-01": {
+              "mae": 3372.0261879104996,
+              "rmse": 4123.704252684036,
+              "n": 3
+            },
+            "2026-02": {
+              "mae": 695.5691675385893,
+              "rmse": 949.5535502487239,
+              "n": 3
+            },
+            "2026-03": {
+              "mae": 2283.3805909178864,
+              "rmse": 3223.299046824688,
+              "n": 3
+            },
+            "2026-04": {
+              "mae": 8246.549896203052,
+              "rmse": 13608.53237489975,
+              "n": 3
+            },
+            "2026-05": {
+              "mae": 3541.3714129148125,
+              "rmse": 5479.234722746252,
+              "n": 3
+            },
+            "2026-06": {
+              "mae": 3607.6837452937393,
+              "rmse": 5831.7759246033565,
+              "n": 3
+            },
+            "2026-07": {
+              "mae": 4648.540787214061,
+              "rmse": 7535.084521539886,
+              "n": 3
+            }
+          }
+        }
+      },
+      "predicciones": [
+        {
+          "fecha": "2022-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2578.9750000000004,
+          "prediccion": 1351.4294676163,
+          "residuo": 1227.5455323837004,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2765.25,
+          "prediccion": 3243.8843866379457,
+          "residuo": -478.6343866379457,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1571.175,
+          "prediccion": 3243.8843866379457,
+          "residuo": -1672.7093866379457,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 571.125,
+          "prediccion": 1351.4294676163,
+          "residuo": -780.3044676162999,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 820.625,
+          "prediccion": 910.8436866494702,
+          "residuo": -90.21868664947021,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 992.425,
+          "prediccion": 1086.089564964161,
+          "residuo": -93.66456496416095,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1050.3,
+          "prediccion": 1351.4294676163,
+          "residuo": -301.12946761629996,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 680.2249999999999,
+          "prediccion": 1351.4294676163,
+          "residuo": -671.2044676163,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1099.35,
+          "prediccion": 1351.4294676163,
+          "residuo": -252.0794676163,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1064.425,
+          "prediccion": 1351.4294676163,
+          "residuo": -287.00446761629996,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 908.225,
+          "prediccion": 1351.4294676163,
+          "residuo": -443.2044676162999,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1626.5,
+          "prediccion": 1351.4294676163,
+          "residuo": 275.0705323837001,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 13.325,
+          "prediccion": 1351.4294676163,
+          "residuo": -1338.1044676162999,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1698.5,
+          "prediccion": 731.8240093765935,
+          "residuo": 966.6759906234065,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 499.95,
+          "prediccion": 1086.089564964161,
+          "residuo": -586.1395649641609,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 33.8,
+          "prediccion": 689.8847675145778,
+          "residuo": -656.0847675145778,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 47.9,
+          "prediccion": 466.48410672445476,
+          "residuo": -418.5841067244548,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 14.075,
+          "prediccion": 424.54486486243917,
+          "residuo": -410.4698648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 96.775,
+          "prediccion": 424.54486486243917,
+          "residuo": -327.76986486243914,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 182.6,
+          "prediccion": 424.54486486243917,
+          "residuo": -241.94486486243918,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 162.9,
+          "prediccion": 424.54486486243917,
+          "residuo": -261.64486486243914,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 812.35,
+          "prediccion": 424.54486486243917,
+          "residuo": 387.80513513756085,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 390.2,
+          "prediccion": 1044.1503231021454,
+          "residuo": -653.9503231021454,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 567.3,
+          "prediccion": 689.8847675145778,
+          "residuo": -122.58476751457783,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 609.8,
+          "prediccion": 535.2439374801439,
+          "residuo": 74.55606251985603,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 830.4499999999999,
+          "prediccion": 686.1971901516495,
+          "residuo": 144.25280984835047,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 116.975,
+          "prediccion": 1044.1503231021454,
+          "residuo": -927.1753231021454,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 612.275,
+          "prediccion": 689.8847675145778,
+          "residuo": -77.60976751457781,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 580.8,
+          "prediccion": 686.1971901516495,
+          "residuo": -105.39719015164951,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1034.925,
+          "prediccion": 951.5370928037881,
+          "residuo": 83.38790719621181,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1364.1499999999999,
+          "prediccion": 1086.089564964161,
+          "residuo": 278.06043503583896,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2421.0249999999996,
+          "prediccion": 1351.4294676163,
+          "residuo": 1069.5955323836997,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5746.475,
+          "prediccion": 3243.8843866379457,
+          "residuo": 2502.5906133620547,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 6259.599999999999,
+          "prediccion": 4310.473159006603,
+          "residuo": 1949.1268409933964,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4228.075,
+          "prediccion": 4310.473159006603,
+          "residuo": -82.39815900660324,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2370.425,
+          "prediccion": 3243.8843866379457,
+          "residuo": -873.4593866379455,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1474.775,
+          "prediccion": 1763.698993883745,
+          "residuo": -288.92399388374497,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-01",
+          "especie": "MERLUZA",
+          "toneladas": 235.08100000000002,
+          "prediccion": 1351.4294676163,
+          "residuo": -1116.3484676162998,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "MERLUZA",
+          "toneladas": 519.422,
+          "prediccion": 731.8240093765935,
+          "residuo": -212.40200937659347,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "MERLUZA",
+          "toneladas": 329.613,
+          "prediccion": 466.48410672445476,
+          "residuo": -136.87110672445476,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "MERLUZA",
+          "toneladas": 439.19100000000003,
+          "prediccion": 424.54486486243917,
+          "residuo": 14.646135137560861,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "MERLUZA",
+          "toneladas": 342.629,
+          "prediccion": 424.54486486243917,
+          "residuo": -81.91586486243915,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "MERLUZA",
+          "toneladas": 134.328,
+          "prediccion": 424.54486486243917,
+          "residuo": -290.21686486243914,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "MERLUZA",
+          "toneladas": 160.277,
+          "prediccion": 424.54486486243917,
+          "residuo": -264.2678648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "MERLUZA",
+          "toneladas": 168.88400000000001,
+          "prediccion": 424.54486486243917,
+          "residuo": -255.66086486243915,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "MERLUZA",
+          "toneladas": 138.091,
+          "prediccion": 424.54486486243917,
+          "residuo": -286.45386486243916,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "MERLUZA",
+          "toneladas": 11.895,
+          "prediccion": 424.54486486243917,
+          "residuo": -412.6498648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "MERLUZA",
+          "toneladas": 90.066,
+          "prediccion": 424.54486486243917,
+          "residuo": -334.4788648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "MERLUZA",
+          "toneladas": 130.187,
+          "prediccion": 424.54486486243917,
+          "residuo": -294.35786486243916,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "MERLUZA",
+          "toneladas": 119.142,
+          "prediccion": 424.54486486243917,
+          "residuo": -305.4028648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "MERLUZA",
+          "toneladas": 130.276,
+          "prediccion": 424.54486486243917,
+          "residuo": -294.26886486243916,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "MERLUZA",
+          "toneladas": 132.583,
+          "prediccion": 424.54486486243917,
+          "residuo": -291.96186486243914,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "MERLUZA",
+          "toneladas": 33.624,
+          "prediccion": 424.54486486243917,
+          "residuo": -390.92086486243915,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "MERLUZA",
+          "toneladas": 1.518,
+          "prediccion": 424.54486486243917,
+          "residuo": -423.0268648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "MERLUZA",
+          "toneladas": 10.008,
+          "prediccion": 424.54486486243917,
+          "residuo": -414.5368648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "MERLUZA",
+          "toneladas": 5.084,
+          "prediccion": 424.54486486243917,
+          "residuo": -419.46086486243917,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "MERLUZA",
+          "toneladas": 2.686,
+          "prediccion": 424.54486486243917,
+          "residuo": -421.8588648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "MERLUZA",
+          "toneladas": 3.152,
+          "prediccion": 424.54486486243917,
+          "residuo": -421.3928648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "MERLUZA",
+          "toneladas": 37.065,
+          "prediccion": 424.54486486243917,
+          "residuo": -387.4798648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "MERLUZA",
+          "toneladas": 73.79599999999999,
+          "prediccion": 424.54486486243917,
+          "residuo": -350.7488648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "MERLUZA",
+          "toneladas": 114.987,
+          "prediccion": 424.54486486243917,
+          "residuo": -309.55786486243915,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "MERLUZA",
+          "toneladas": 130.412,
+          "prediccion": 424.54486486243917,
+          "residuo": -294.1328648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "MERLUZA",
+          "toneladas": 35.711999999999996,
+          "prediccion": 424.54486486243917,
+          "residuo": -388.8328648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "MERLUZA",
+          "toneladas": 204.369,
+          "prediccion": 424.54486486243917,
+          "residuo": -220.17586486243917,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "MERLUZA",
+          "toneladas": 383.268,
+          "prediccion": 424.54486486243917,
+          "residuo": -41.2768648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "MERLUZA",
+          "toneladas": 703.57,
+          "prediccion": 424.54486486243917,
+          "residuo": 279.0251351375609,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "MERLUZA",
+          "toneladas": 726.275,
+          "prediccion": 1044.1503231021454,
+          "residuo": -317.87532310214544,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "MERLUZA",
+          "toneladas": 277.46000000000004,
+          "prediccion": 1309.4902257542844,
+          "residuo": -1032.0302257542844,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "MERLUZA",
+          "toneladas": 218.11900000000003,
+          "prediccion": 689.8847675145778,
+          "residuo": -471.76576751457776,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "MERLUZA",
+          "toneladas": 288.713,
+          "prediccion": 424.54486486243917,
+          "residuo": -135.83186486243915,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "MERLUZA",
+          "toneladas": 398.07099999999997,
+          "prediccion": 424.54486486243917,
+          "residuo": -26.4738648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "MERLUZA",
+          "toneladas": 234.477,
+          "prediccion": 424.54486486243917,
+          "residuo": -190.06786486243917,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "MERLUZA",
+          "toneladas": 550.5790000000001,
+          "prediccion": 424.54486486243917,
+          "residuo": 126.0341351375609,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "MERLUZA",
+          "toneladas": 141.154,
+          "prediccion": 424.54486486243917,
+          "residuo": -283.3908648624392,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-01",
+          "especie": "POTA",
+          "toneladas": 8619.182999999999,
+          "prediccion": 2352.929478746726,
+          "residuo": 6266.253521253273,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-02",
+          "especie": "POTA",
+          "toneladas": 5046.6,
+          "prediccion": 5311.973170137029,
+          "residuo": -265.37317013702886,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-03",
+          "especie": "POTA",
+          "toneladas": 6056.8060000000005,
+          "prediccion": 4934.408784415691,
+          "residuo": 1122.3972155843094,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-04",
+          "especie": "POTA",
+          "toneladas": 8764.676,
+          "prediccion": 5311.973170137029,
+          "residuo": 3452.7028298629702,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-05",
+          "especie": "POTA",
+          "toneladas": 7135.901,
+          "prediccion": 6957.039872786735,
+          "residuo": 178.8611272132648,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-06",
+          "especie": "POTA",
+          "toneladas": 5481.573,
+          "prediccion": 5311.973170137029,
+          "residuo": 169.5998298629711,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-07",
+          "especie": "POTA",
+          "toneladas": 3904.112,
+          "prediccion": 5311.973170137029,
+          "residuo": -1407.8611701370291,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-08",
+          "especie": "POTA",
+          "toneladas": 1799.259,
+          "prediccion": 4245.384397768374,
+          "residuo": -2446.1253977683737,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-09",
+          "especie": "POTA",
+          "toneladas": 3251.098,
+          "prediccion": 2765.199005014171,
+          "residuo": 485.8989949858292,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-10",
+          "especie": "POTA",
+          "toneladas": 2670.986,
+          "prediccion": 4245.384397768374,
+          "residuo": -1574.3983977683738,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-11",
+          "especie": "POTA",
+          "toneladas": 9984.67,
+          "prediccion": 4245.384397768374,
+          "residuo": 5739.285602231626,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2022-12",
+          "especie": "POTA",
+          "toneladas": 8673.5,
+          "prediccion": 7183.277178364329,
+          "residuo": 1490.2228216356707,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-01",
+          "especie": "POTA",
+          "toneladas": 9347.29,
+          "prediccion": 7680.330417410246,
+          "residuo": 1666.959582589755,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-02",
+          "especie": "POTA",
+          "toneladas": 11556.99,
+          "prediccion": 8891.657093734302,
+          "residuo": 2665.3329062656976,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-03",
+          "especie": "POTA",
+          "toneladas": 14836.77,
+          "prediccion": 9614.947638357817,
+          "residuo": 5221.822361642184,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-04",
+          "especie": "POTA",
+          "toneladas": 9654.27,
+          "prediccion": 9614.947638357817,
+          "residuo": 39.32236164218375,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-05",
+          "especie": "POTA",
+          "toneladas": 8668.06,
+          "prediccion": 9614.947638357817,
+          "residuo": -946.8876383578172,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-06",
+          "especie": "POTA",
+          "toneladas": 10809.550000000001,
+          "prediccion": 9388.710332780223,
+          "residuo": 1420.8396672197778,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-07",
+          "especie": "POTA",
+          "toneladas": 7653.419,
+          "prediccion": 8891.657093734302,
+          "residuo": -1238.2380937343023,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-08",
+          "especie": "POTA",
+          "toneladas": 5821.69,
+          "prediccion": 6035.26371476054,
+          "residuo": -213.5737147605405,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-09",
+          "especie": "POTA",
+          "toneladas": 4962.495,
+          "prediccion": 5311.973170137029,
+          "residuo": -349.47817013702934,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-10",
+          "especie": "POTA",
+          "toneladas": 3256.804,
+          "prediccion": 4934.408784415691,
+          "residuo": -1677.604784415691,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-11",
+          "especie": "POTA",
+          "toneladas": 4890.032,
+          "prediccion": 4245.384397768374,
+          "residuo": 644.6476022316265,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2023-12",
+          "especie": "POTA",
+          "toneladas": 7427.345,
+          "prediccion": 4934.408784415691,
+          "residuo": 2492.936215584309,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-01",
+          "especie": "POTA",
+          "toneladas": 4926.691,
+          "prediccion": 5311.973170137029,
+          "residuo": -385.2821701370294,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-02",
+          "especie": "POTA",
+          "toneladas": 6975.512,
+          "prediccion": 4934.408784415691,
+          "residuo": 2041.1032155843086,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-03",
+          "especie": "POTA",
+          "toneladas": 1446.3090000000002,
+          "prediccion": 5311.973170137029,
+          "residuo": -3865.664170137029,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-04",
+          "especie": "POTA",
+          "toneladas": 985.573,
+          "prediccion": 2352.929478746726,
+          "residuo": -1367.3564787467262,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-05",
+          "especie": "POTA",
+          "toneladas": 5413.442,
+          "prediccion": 2352.929478746726,
+          "residuo": 3060.512521253274,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-06",
+          "especie": "POTA",
+          "toneladas": 9272.539,
+          "prediccion": 5311.973170137029,
+          "residuo": 3960.5658298629714,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-07",
+          "especie": "POTA",
+          "toneladas": 5200.769,
+          "prediccion": 6957.039872786735,
+          "residuo": -1756.2708727867348,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-08",
+          "especie": "POTA",
+          "toneladas": 391.041,
+          "prediccion": 4934.408784415691,
+          "residuo": -4543.367784415691,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-09",
+          "especie": "POTA",
+          "toneladas": 26.11,
+          "prediccion": 1733.32402050702,
+          "residuo": -1707.21402050702,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-10",
+          "especie": "POTA",
+          "toneladas": 4.7,
+          "prediccion": 1467.9841178548809,
+          "residuo": -1463.2841178548808,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-11",
+          "especie": "POTA",
+          "toneladas": 0.17,
+          "prediccion": 1426.0448759928654,
+          "residuo": -1425.8748759928653,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2024-12",
+          "especie": "POTA",
+          "toneladas": 17.445999999999998,
+          "prediccion": 1426.0448759928654,
+          "residuo": -1408.5988759928655,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-01",
+          "especie": "POTA",
+          "toneladas": 1931.352,
+          "prediccion": 1426.0448759928654,
+          "residuo": 505.3071240071347,
+          "particion": "entrenamiento"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1158.625,
+          "prediccion": 1351.4294676163,
+          "residuo": -192.80446761629992,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 366.65000000000003,
+          "prediccion": 1351.4294676163,
+          "residuo": -984.7794676162998,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 251.575,
+          "prediccion": 731.8240093765935,
+          "residuo": -480.2490093765935,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 181.25,
+          "prediccion": 424.54486486243917,
+          "residuo": -243.29486486243917,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 267.075,
+          "prediccion": 424.54486486243917,
+          "residuo": -157.46986486243918,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 412.3,
+          "prediccion": 424.54486486243917,
+          "residuo": -12.244864862439158,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "MERLUZA",
+          "toneladas": 157.589,
+          "prediccion": 424.54486486243917,
+          "residuo": -266.95586486243917,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "MERLUZA",
+          "toneladas": 186.792,
+          "prediccion": 424.54486486243917,
+          "residuo": -237.75286486243917,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "MERLUZA",
+          "toneladas": 191.478,
+          "prediccion": 424.54486486243917,
+          "residuo": -233.06686486243916,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "MERLUZA",
+          "toneladas": 266.799,
+          "prediccion": 424.54486486243917,
+          "residuo": -157.7458648624392,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "MERLUZA",
+          "toneladas": 101.742,
+          "prediccion": 424.54486486243917,
+          "residuo": -322.80286486243915,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "MERLUZA",
+          "toneladas": 128.241,
+          "prediccion": 424.54486486243917,
+          "residuo": -296.3038648624391,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-02",
+          "especie": "POTA",
+          "toneladas": 6134.671,
+          "prediccion": 2457.919860500016,
+          "residuo": 3676.751139499984,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-03",
+          "especie": "POTA",
+          "toneladas": 4652.3330000000005,
+          "prediccion": 5311.973170137029,
+          "residuo": -659.6401701370287,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-04",
+          "especie": "POTA",
+          "toneladas": 5866.804,
+          "prediccion": 4934.408784415691,
+          "residuo": 932.395215584309,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-05",
+          "especie": "POTA",
+          "toneladas": 11098.789999999999,
+          "prediccion": 5311.973170137029,
+          "residuo": 5786.81682986297,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-06",
+          "especie": "POTA",
+          "toneladas": 16648.177,
+          "prediccion": 7183.277178364329,
+          "residuo": 9464.89982163567,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-07",
+          "especie": "POTA",
+          "toneladas": 1746.632,
+          "prediccion": 9614.947638357817,
+          "residuo": -7868.315638357817,
+          "particion": "validacion"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1881.625,
+          "prediccion": 424.54486486243917,
+          "residuo": 1457.0801351375608,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2401.4500000000003,
+          "prediccion": 1498.359091231606,
+          "residuo": 903.0909087683942,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5204.063,
+          "prediccion": 3243.8843866379457,
+          "residuo": 1960.1786133620544,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 5191.724999999999,
+          "prediccion": 3932.908773285261,
+          "residuo": 1258.8162267147386,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4182.65,
+          "prediccion": 3932.908773285261,
+          "residuo": 249.7412267147388,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 6981.525,
+          "prediccion": 3243.8843866379457,
+          "residuo": 3737.640613362054,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 4136.475,
+          "prediccion": 4310.473159006603,
+          "residuo": -173.9981590066027,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 2084.725,
+          "prediccion": 3243.8843866379457,
+          "residuo": -1159.1593866379458,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 728.725,
+          "prediccion": 1763.698993883745,
+          "residuo": -1034.9739938837452,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 421.52500000000003,
+          "prediccion": 1351.4294676163,
+          "residuo": -929.9044676162998,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 260.04999999999995,
+          "prediccion": 731.8240093765935,
+          "residuo": -471.77400937659354,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "CONCHA DE ABANICO",
+          "toneladas": 1032.7,
+          "prediccion": 424.54486486243917,
+          "residuo": 608.1551351375608,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "MERLUZA",
+          "toneladas": 95.36,
+          "prediccion": 424.54486486243917,
+          "residuo": -329.18486486243916,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "MERLUZA",
+          "toneladas": 89.937,
+          "prediccion": 424.54486486243917,
+          "residuo": -334.60786486243916,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "MERLUZA",
+          "toneladas": 47.294000000000004,
+          "prediccion": 424.54486486243917,
+          "residuo": -377.2508648624392,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "MERLUZA",
+          "toneladas": 119.653,
+          "prediccion": 424.54486486243917,
+          "residuo": -304.89186486243915,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "MERLUZA",
+          "toneladas": 80.52,
+          "prediccion": 424.54486486243917,
+          "residuo": -344.0248648624392,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "MERLUZA",
+          "toneladas": 125.18900000000001,
+          "prediccion": 424.54486486243917,
+          "residuo": -299.35586486243915,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "MERLUZA",
+          "toneladas": 118.36399999999999,
+          "prediccion": 424.54486486243917,
+          "residuo": -306.1808648624392,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "MERLUZA",
+          "toneladas": 189.76999999999998,
+          "prediccion": 424.54486486243917,
+          "residuo": -234.7748648624392,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "MERLUZA",
+          "toneladas": 267.28,
+          "prediccion": 424.54486486243917,
+          "residuo": -157.2648648624392,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "MERLUZA",
+          "toneladas": 171.59199999999998,
+          "prediccion": 424.54486486243917,
+          "residuo": -252.95286486243918,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "MERLUZA",
+          "toneladas": 159.7,
+          "prediccion": 424.54486486243917,
+          "residuo": -264.8448648624392,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "MERLUZA",
+          "toneladas": 120.50399999999999,
+          "prediccion": 424.54486486243917,
+          "residuo": -304.0408648624392,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-08",
+          "especie": "POTA",
+          "toneladas": 1596.145,
+          "prediccion": 4784.599938740218,
+          "residuo": -3188.454938740218,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-09",
+          "especie": "POTA",
+          "toneladas": 19402.421,
+          "prediccion": 2352.929478746726,
+          "residuo": 17049.491521253272,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-10",
+          "especie": "POTA",
+          "toneladas": 25469.906,
+          "prediccion": 7183.277178364329,
+          "residuo": 18286.62882163567,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-11",
+          "especie": "POTA",
+          "toneladas": 2000.277,
+          "prediccion": 9614.947638357817,
+          "residuo": -7614.670638357817,
+          "particion": "test"
+        },
+        {
+          "fecha": "2025-12",
+          "especie": "POTA",
+          "toneladas": 5502.9490000000005,
+          "prediccion": 5196.869465007662,
+          "residuo": 306.07953499233827,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-01",
+          "especie": "POTA",
+          "toneladas": 941.271,
+          "prediccion": 7020.353085507006,
+          "residuo": -6079.082085507006,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-02",
+          "especie": "POTA",
+          "toneladas": 746.4010000000001,
+          "prediccion": 2352.929478746726,
+          "residuo": -1606.528478746726,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-03",
+          "especie": "POTA",
+          "toneladas": 7809.137,
+          "prediccion": 2352.929478746726,
+          "residuo": 5456.207521253274,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-04",
+          "especie": "POTA",
+          "toneladas": 28859.384000000002,
+          "prediccion": 5311.973170137029,
+          "residuo": 23547.410829862973,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-05",
+          "especie": "POTA",
+          "toneladas": 18332.914,
+          "prediccion": 8891.657093734302,
+          "residuo": 9441.256906265698,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-06",
+          "especie": "POTA",
+          "toneladas": 19701.38,
+          "prediccion": 9614.947638357817,
+          "residuo": 10086.432361642184,
+          "particion": "test"
+        },
+        {
+          "fecha": "2026-07",
+          "especie": "POTA",
+          "toneladas": 22648.374,
+          "prediccion": 9614.947638357817,
+          "residuo": 13033.426361642183,
+          "particion": "test"
+        }
+      ]
+    }
+  },
+  "bootstrap": {
+    "RF": {
+      "delta_mae": -183.75623670295872,
+      "ic95": [
+        -565.7285689631439,
+        250.44477953628703
+      ],
+      "repeticiones": 2000,
+      "bloque_meses": 3
+    },
+    "GBR": {
+      "delta_mae": -183.49371979721528,
+      "ic95": [
+        -629.0829997826459,
+        218.49500681697515
+      ],
+      "repeticiones": 2000,
+      "bloque_meses": 3
+    }
+  },
+  "explicabilidad": {
+    "shap": {
+      "especie_CONCHA DE ABANICO": 2.8424923300743106,
+      "especie_MERLUZA": 5.864910302559536,
+      "especie_POTA": 195.02569515254766,
+      "lag_1": 1988.4948260988126,
+      "lag_2": 126.27654762559467,
+      "lag_3": 16.75936060375638,
+      "lag_6": 6.639775286780462,
+      "lag_12": 8.960322380065918,
+      "media_movil_3": 135.00356556481788,
+      "media_movil_6": 6.372690939373441,
+      "mes_sin": 20.688624738057452,
+      "mes_cos": 2.0704247411092123,
+      "anomalia_nino12_lag2": 3.469490341610379
+    },
+    "permutacion": {
+      "especie": 162.58904419098926,
+      "lag_1": 1396.3936395952182,
+      "lag_2": 27.039985558301215,
+      "lag_3": 1.9381892771676577,
+      "lag_6": -0.20492476700347878,
+      "lag_12": 2.472446315752893,
+      "media_movil_3": 52.4357398654353,
+      "media_movil_6": -3.607013786298444,
+      "mes_sin": 10.422096469228597,
+      "mes_cos": 1.1787071387463697,
+      "anomalia_nino12_lag2": 0.0,
+      "bandera_veda": 0.0
+    }
+  }
+}

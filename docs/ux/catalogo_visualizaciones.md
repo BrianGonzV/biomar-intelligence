@@ -1,7 +1,7 @@
 # Catálogo de visualizaciones: parte datos (E1-P1-12)
 
-Cada gráfico responde una pregunta concreta y usa datos reales de `data/aggregates/`.
-Todos llevan título, unidades, fuente y fecha, y no dependen solo del color.
+El filtro de puerto, especie y periodo se comparte entre las vistas. El histórico
+usa el agregado mensual de DIREPRO, con unidad TMB y fecha de corte visible.
 
 | # | Visualización | Pregunta que responde | Datos | Página |
 |---|---------------|-----------------------|-------|--------|
@@ -14,7 +14,8 @@ Todos llevan título, unidades, fuente y fecha, y no dependen solo del color.
 | 7 | Boxplot estacional | ¿Qué tan variable es cada mes? | serie mensual | Dashboard de desembarques |
 | 8 | Indicador de volumen proyectado frente al histórico | ¿Este pronóstico es alto o bajo comparado con otros años? | histórico + pronóstico | Pronóstico |
 | 9 | Cascada o tornado de SHAP local | ¿Por qué el modelo predice esto? | valores SHAP | Pronóstico |
-| 10 | Escenarios "qué pasaría si" con deslizadores ambientales | ¿Cambia mucho el resultado si cambia la temperatura o el ENSO? | modelo + variables | Pronóstico |
+| 10 | Escenario con deslizador de anomalía Niño 1+2 | ¿Cómo responde el modelo al variar la anomalía dentro del rango de entrenamiento? | modelo + anomalía NOAA con rezago de dos meses | Pronóstico |
 | 11 | Real frente a predicho, residuos, cobertura de intervalos | ¿Qué tan bueno es el modelo y dónde falla? | resultados en `eval/ml/` | Laboratorio ML |
-| 12 | Mapa de calor de error por especie y puerto | ¿Dónde se equivoca más? | resultados en `eval/ml/` | Laboratorio ML |
-| 13 | Serie del ONI o del índice costero junto al desembarque | ¿Se mueve el desembarque con el ambiente? | ONI/ENFEN + agregado | Dashboard / Mapa |
+| 12 | Mapa de calor de error regional por especie y mes | ¿En qué especies y meses se equivoca más? | resultados en `eval/ml/` | Laboratorio ML |
+| 13 | Anomalía Niño 1+2 de NOAA junto al desembarque | ¿Qué asociación se observa en entrenamiento? | NOAA + agregado regional | Notebook EDA |
+| 14 | Mapa con marcadores de volumen observado | ¿Dónde se ubican los puntos con referencias geográficas? | agregado mensual, puntos DHN/INEI y ANA, límite IGN | Mapa |

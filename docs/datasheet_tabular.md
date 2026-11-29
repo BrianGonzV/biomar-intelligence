@@ -1,13 +1,11 @@
-# Datasheet de datos tabulares v0 (E1-P1-07)
-
-Estado: borrador. Completar los campos "—" cuando se descarguen los archivos.
+# Datasheet de datos tabulares (E1-P1-07 y E4-P1-07)
 
 ## Motivación
-Los datos sirven para pronosticar toneladas desembarcadas por mes (puerto y especie) en
-el proyecto BioMar Intelligence, y para mostrarlas en el dashboard y el mapa.
+Los datos sirven para pronosticar desembarques mensuales por especie a nivel regional.
+Los tableros y el mapa utilizan observaciones agrupadas por puerto.
 
 ## Composición
-Cada fila es un mes de un puerto y una especie. Unidad: toneladas (según la fuente: TMB o t).
+Cada fila identifica un mes, un puerto y una especie. La unidad de DIREPRO es toneladas métricas brutas (TMB).
 Fuente principal revisada: DIREPRO Piura (corte 07-2026). 4 703 filas, 15 puntos de desembarque de Piura (10 públicos y 5 privados anónimos), 169 especies, de enero de 2022 a julio de 2026 (55 meses). 50 filas no tienen especie ni volumen (puntos sin registro ese mes, se guardan aparte) y 1 fila con especie tiene el volumen vacío.
 
 ## Diccionario de variables
@@ -18,14 +16,18 @@ Fuente principal revisada: DIREPRO Piura (corte 07-2026). 4 703 filas, 15 puntos
 | especie | texto | — | Nombre común de la especie tal como lo da la fuente |
 | anio | entero | — | Año (1990 a 2100 en la validación) |
 | mes | entero | — | Mes de 1 a 12 |
-| toneladas | decimal | t | Desembarque del mes; no puede ser negativo; puede faltar |
+| toneladas | decimal | TMB | Desembarque del mes, no negativo. Vacío cuando falta volumen |
 | fuente | texto | — | Entidad y nombre del conjunto de datos |
 | fecha_descarga | texto | AAAA-MM-DD | Día en que se bajó el archivo |
 | provincia, distrito, ubigeo | texto | — | Ubicación del punto de desembarque (extras de la fuente de Piura) |
 | tipo_puerto | texto | — | Público o privado |
+| anomalia_nino12_lag2 | decimal | °C | Anomalía NOAA Niño 1+2 de dos meses antes del objetivo |
+| bandera_veda | decimal nullable | — | 1 si se acredita una medida conocida antes del mes, vacío para estado desconocido |
 
 ## Procedencia y licencia
-Ver `docs/inventario_datos_tabulares.md`. La licencia de cada fuente se anota ahí.
+La ficha de DIREPRO Piura indica ODC-BY. La ficha del recurso CSV explica que los
+campos vacíos corresponden a datos sin reporte. Ver el [inventario](inventario_datos_tabulares.md)
+para la fuente, licencia y versión de cada insumo.
 
 ## Preprocesamiento
 Se corrigen las filas con coma de miles (por ejemplo 3,027.378), se saca año y mes de `FECHA_CORTE`, se limpian espacios, se pasa a mayúsculas (así se unen nombres como "Tiburon azul" y "Tiburon Azul"), se convierten las toneladas a número (lo que no es número queda como faltante) y se valida con pandera (`src/data/schemas.py`).

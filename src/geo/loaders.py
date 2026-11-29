@@ -1,8 +1,4 @@
-"""Capa geoespacial base (E1-P1-08).
-
-Las coordenadas NO estan puestas aqui: se leen de data/geo/puertos.csv, que
-debes llenar con coordenadas tomadas de una fuente oficial (anotando cual).
-"""
+"""Capa geoespacial base (E1-P1-08), con procedencia por punto."""
 from __future__ import annotations
 
 from pathlib import Path
@@ -13,6 +9,7 @@ import pandas as pd
 RAIZ = Path(__file__).resolve().parents[2]
 CRS_GEOGRAFICO = "EPSG:4326"
 CRS_METRICO_PERU = "EPSG:32717"  # WGS84 / UTM 17S, util para distancias en la costa norte
+LIMITE_PIURA = RAIZ / "data/geo/piura.geojson"
 
 # Caja aproximada del territorio peruano (grados), solo para detectar errores groseros.
 LAT_MIN, LAT_MAX = -18.5, 0.1

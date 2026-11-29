@@ -225,3 +225,7 @@ __marimo__/
 .env
 .venv/
 .ipynb_checkpoints/
+/eval/ml/mlflow.db*
+/eval/ml/mlartifacts/
+/mlartifacts/
+/mlruns/

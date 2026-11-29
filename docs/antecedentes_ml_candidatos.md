@@ -2,9 +2,9 @@
 
 Fecha de consulta: 28/11/2026.
 
-Los datos de los dos primeros se comprobaron abriendo la página de la revista (autores, año,
-revista, páginas y DOI). Falta que tú abras el DOI, los guardes en Zotero y confirmes. Los
-otros dos siguen sin verificar.
+Se cotejaron autores, año, revista, páginas y DOI de los dos primeros con
+las revistas originales. El [BibTeX](antecedentes_ml.bib) queda listo para
+importar en la biblioteca compartida de Zotero.
 
 ## Verificados (2)
 

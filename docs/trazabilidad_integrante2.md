@@ -16,9 +16,9 @@ Clave: **Pendiente** = sin entregable verificable; **Parcial** = existe una part
 | E1-P2-06 | Anotación doble y κ | 3 | Parcial: contrato y cálculo en `src/vision/acuerdo.py`, plantilla y auditoría vacía; faltan fotos, dos anotadores y revisión | `tests/test_acuerdo_vision.py`; calcular κ y registrar discrepancias reales (B2) |
 | E1-P2-07 | pHash, embeddings y exclusión de corruptas | 2 | Parcial: `src/vision/dedup.py` y `docs/depuracion_imagenes.md`; faltan ejecución, decisiones y embeddings reales | `tests/test_dedup_vision.py`; reporte y revisión sobre fotos autorizadas (B2) |
 | E1-P2-08 | Splits agrupados por ejemplar y sesión | 2 | Parcial: `src/vision/splits.py`, plantilla y pruebas de no fuga; faltan metadatos y split reales | `tests/test_no_leakage_vision.py`; generar y revisar partición real (B2) |
-| E1-P2-09 | ≥2 antecedentes de visión | 2 | Pendiente: matriz y Zotero; fuentes abiertas y DOI verificados | Abrir fuentes y registrar consulta; `docs(vision): documentar antecedentes` (B1) |
-| E1-P2-10 | Datasheet de imágenes v0 | 2 | Pendiente: `docs/datasheet_imagenes.md`; procedencia y dataset | Cotejo con metadatos, licencias y exclusiones; `docs(vision): preparar datasheet` (B1/B2) |
-| E1-P2-11 | Costo de error y métricas | 1 | Pendiente: sección en `docs/metricas_aceptacion.md`; criterios y especialista | Revisión de confusiones y metas justificadas; `docs(vision): definir criterios de evaluación` (B1) |
+| E1-P2-09 | ≥2 antecedentes de visión | 2 | Parcial: matriz y BibTeX con tres DOI verificados; falta contrastarlos con el experimento propio | `tests/test_antecedentes_vision.py`; añadir comparación experimental tras contar con fotos y splits (B1/B6) |
+| E1-P2-10 | Datasheet de imágenes v0 | 2 | Parcial: `docs/datasheet_imagenes.md` describe la v0 sin dataset; faltan procedencia, distribución y exclusiones reales | `tests/test_datasheet_imagenes.py`; cotejar con metadatos, licencias y decisiones reales (B1/B2) |
+| E1-P2-11 | Costo de error y métricas | 1 | Parcial: política y evaluador en `configs/criterios_vision.yaml` y `src/vision/metricas.py`; faltan especialista, umbrales y test real | `tests/test_metricas_vision.py`; revisar confusiones y metas justificadas (B1/B6) |
 | E1-P2-12 | Catálogo de visualizaciones | 1 | Pendiente: entradas de visión y mapa en `docs/ux/catalogo_visualizaciones.md`; coordinación por archivo compartido | Revisar pregunta y fuente de cada visual; `docs(vision): catalogar visualizaciones` (C3) |
 
 ## Etapa 2 — 24 puntos

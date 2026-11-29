@@ -15,8 +15,9 @@ uv run dvc status
 
 En un clon nuevo, descarga `biomar-piura-2026-07.zip` de la
 [entrega de datos de GitHub](https://github.com/BrianGonzV/biomar-intelligence/releases/tag/datos-piura-2026-07)
-con una cuenta que tenga acceso al repositorio. El ZIP incluye el CSV original y
-los dos Parquet en sus rutas del proyecto. Extráelo desde la raíz y verifica las huellas.
+con una cuenta que tenga acceso al repositorio. El ZIP incluye el CSV original,
+los dos Parquet en sus rutas del proyecto y sus tres objetos de caché DVC.
+Extráelo desde la raíz y verifica las huellas.
 
 ```powershell
 uv run python -m zipfile -e ruta/al/biomar-piura-2026-07.zip .

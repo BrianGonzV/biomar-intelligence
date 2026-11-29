@@ -1,49 +1,50 @@
-# Guía de anotación visual
+# Guía de anotación de imágenes para visión
 
-**Estado:** guía operativa inicial; las etiquetas y rasgos diagnósticos requieren revisión de especialista antes de usarse como verdad de referencia.
+**Estado: borrador operativo pendiente de validación por especialista.** Responsable propuesto: Integrante 2. Relacionado con E1-P2-05 y E1-P2-06 del Plan Maestro v3. Esta guía prepara el flujo; no acredita que exista un proyecto en Label Studio/CVAT, imágenes anotadas, dos anotadores ni un valor de κ.
 
-## Herramienta y formato
+La configuración legible por máquina está en `configs/anotacion_vision.yaml`. Sus clases proceden de `configs/clases.yaml` y deben cambiarse juntas solamente después del acta del especialista. El alcance actual es **clasificación de imagen**, no segmentación ni cajas delimitadoras.
 
-El formato de tareas es compatible con proyectos de clasificación de imagen de Label Studio (`configs/label_studio_vision.xml`). Cada tarea debe señalar un archivo local autorizado y su `image_id`; la exportación se puede generar con `src.vision.annotations.exportar_tareas` y requiere configurar en Label Studio el directorio local `data/raw/images/`. Exportar resultados como JSON y conservar el original de anotación, el identificador seudonimizado de anotador y la versión de clases. No almacenar nombres personales en las exportaciones compartidas.
+## Preparación del proyecto
 
-## Campos
+1. Elegir Label Studio o CVAT y crear el proyecto `biomar-vision-v0` solo después de contar con imágenes autorizadas y metadatos validados.
+2. Importar exclusivamente archivos con `estado_dataset=pendiente` o `aprobada`; excluir los retenidos, excluidos o que contengan datos sensibles.
+3. Mantener el nombre de archivo como `imagen_id`; no incorporar nombres, teléfonos, correos ni coordenadas precisas en la tarea.
+4. Configurar los campos, opciones y reglas exactamente como `configs/anotacion_vision.yaml`. Toda adaptación de interfaz debe conservar los identificadores de opción, sin traducirlos ni crear clases nuevas.
+5. Asignar cada imagen a una ronda y a un `anotador_id_pseudonimo`. Exportar las respuestas de cada ronda antes de cualquier conciliación.
 
-### Preparación local de Label Studio
+## Cómo etiquetar una imagen
 
-Instala Label Studio en un entorno de anotación separado (`python -m pip install
-label-studio`). Genera tareas mediante `exportar_tareas(metadata,
-Path("data/raw/images"), Path("eval/vision/tareas_label_studio.json"))` desde
-`src.vision.annotations`. Después, desde la raíz del repositorio, habilita la
-lectura local y arranca el servidor:
+Primero observe la imagen completa y sus metadatos no sensibles. Registre un único `taxon`:
 
-```powershell
-$env:LABEL_STUDIO_LOCAL_FILES_SERVING_ENABLED = "true"
-$env:LABEL_STUDIO_LOCAL_FILES_DOCUMENT_ROOT = (Resolve-Path "data/raw/images").Path
-label-studio start
-```
+| Opción | Cuándo usarla |
+|---|---|
+| `pota`, `concha_de_abanico`, `merluza` | Solo cuando los rasgos definidos y validados por el especialista permiten proponer una de esas clases. La salida sigue siendo provisional, no una identificación científica definitiva. |
+| `no_identificable` | No hay rasgos suficientes, la vista es insuficiente, hay múltiples especies o el ejemplar está fuera del catálogo actual. |
 
-Crea un proyecto de clasificación de imagen y pega
-`configs/label_studio_vision.xml` en su configuración de etiquetas. Importa el
-JSON generado y exporta anotaciones en JSON. Conserva la exportación original,
-la versión de clases y un identificador seudonimizado de cada anotador. Mantén
-el servicio en localhost; no expongas el directorio de imágenes a una red. El
-flujo está preparado, pero no hay proyecto importado porque el inventario está
-vacío.
+Luego registre `angulo`, `luz`, `calidad` y una o más `dificultades`. Seleccione únicamente `ninguna` cuando no aplique ninguna otra dificultad. Si hay una duda taxonómica o se detecta un caso no descrito, active `requiere_revision_especialista` y explique el motivo sin incorporar datos personales en el comentario.
 
-- **Especie:** una clase propuesta en `configs/vision_clases.yaml`, `NO_IDENTIFICABLE` o `PENDIENTE_REVISION`. No inferir etiquetas por el nombre del archivo.
-- **Ángulo:** lateral, dorsal, detalle de cabeza, detalle de aleta/estructura o otro.
-- **Iluminación:** difusa, mixta, baja o reflejo fuerte.
-- **Calidad:** evaluable o no evaluable; si no, seleccionar causa (borrosa, exposición, oclusión, recorte, múltiples ejemplares, resolución, corrupción, otra).
-- **Ejemplar/sesión:** usar IDs de metadatos sin alterarlos.
-- **Confianza de anotación:** segura, probable o dudosa; no sustituye revisión taxonómica.
-- **Evidencia y discrepancia:** nota breve sin datos personales.
+No se debe completar un campo por inferencia desde el nombre del archivo, una etiqueta previa, la ubicación o la expectativa de balancear clases. Una captura borrosa no se descarta automáticamente: se marca su dificultad y se usa `no_identificable` solo si los rasgos ya no permiten una propuesta responsable.
 
-## Procedimiento de concordancia
+## Doble anotación y conciliación
 
-1. Dos personas anotan independientemente una misma muestra, sin ver la etiqueta de la otra.
-2. Comparar etiquetas, registrar matriz de discrepancias y Cohen's Kappa solo sobre el subconjunto y política previamente declarados.
-3. Un especialista resuelve taxonomía cuando corresponda; conservar ambas etiquetas iniciales y la decisión adjudicada.
-4. No mover fotos correlacionadas entre entrenamiento, validación y test. La partición se hace por componentes de ejemplar/sesión.
-5. Marcar la etiqueta como pendiente si la resolución no es posible; no forzar una clase.
+Las dos personas anotan de forma independiente las mismas imágenes de la muestra acordada, sin ver las respuestas de la otra. Cada exportación debe conservar `imagen_id`, `anotador_id_pseudonimo` y `ronda`. Antes de conciliar:
 
-La herramienta de cálculo de acuerdo debe reportar n y clases incluidas junto con Kappa. No hay anotaciones disponibles aún, por lo que no se reporta un coeficiente.
+1. Validar que ambas rondas contienen el mismo conjunto de `imagen_id` y una sola respuesta taxonómica por imagen.
+2. Calcular κ de Cohen para `taxon`, incluyendo `no_identificable` como respuesta válida.
+3. Registrar el tamaño de muestra, la fecha, el software y las discrepancias, sin sustituir los archivos de anotación originales.
+4. Solo después del cálculo, revisar desacuerdos con el especialista y generar una versión conciliada trazable a las dos rondas.
+
+No hay un umbral de aceptación en este borrador: debe ser acordado y documentado por el especialista y el equipo antes de seleccionar datos para entrenamiento.
+
+## Salida y control de calidad
+
+La exportación debe poder relacionarse con `src/vision/metadatos.py`: el taxón propuesto corresponde a `especie_propuesta`; la verificación y la aprobación del dataset se realizan fuera de la interfaz de anotación. Una imagen marcada como `no_identificable` no recibe `especie_propuesta` al consolidarse.
+
+Antes de importar una exportación al repositorio, revisar rutas, duplicados, opciones desconocidas, campos vacíos, datos sensibles y conservación de las dos rondas. Las imágenes y exportaciones reales no se agregan hasta confirmar licencias, consentimiento y la política de almacenamiento del equipo.
+
+## Pendientes para cerrar E1-P2-05 y E1-P2-06
+
+- Validar el catálogo, los rasgos y los criterios de rechazo con especialista.
+- Seleccionar e instalar una única plataforma de anotación; configurar y conservar evidencia del proyecto creado.
+- Incorporar fotos autorizadas y crear las dos rondas independientes.
+- Calcular y documentar κ, discrepancias y conciliación a partir de datos reales.

@@ -5,6 +5,8 @@ proyecto:
   nombre: biomar-vision-v0
   unidad_anotacion: imagen
   tipo_tarea: clasificacion_de_imagen
+  plataforma_seleccionada: Label Studio
+  artefacto_configuracion: configs/label_studio_vision.xml
   plataformas_compatibles:
     - Label Studio
     - CVAT

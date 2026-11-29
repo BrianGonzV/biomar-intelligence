@@ -1,0 +1,51 @@
+<View>
+  <Header value="Clasificación de imagen BioMar — borrador pendiente de especialista" />
+  <Image name="imagen" value="$image" zoom="true" />
+
+  <Header value="Taxón propuesto (una sola opción)" />
+  <Choices name="taxon" toName="imagen" choice="single-radio" required="true"
+           requiredMessage="Seleccione una etiqueta taxonómica.">
+    <Choice value="pota" />
+    <Choice value="concha_de_abanico" />
+    <Choice value="merluza" />
+    <Choice value="no_identificable" />
+  </Choices>
+
+  <Header value="Condiciones de la imagen" />
+  <Choices name="angulo" toName="imagen" choice="single-radio" required="true">
+    <Choice value="lateral" />
+    <Choice value="dorsal" />
+    <Choice value="cabeza_aleta" />
+    <Choice value="otra" />
+    <Choice value="desconocido" />
+  </Choices>
+  <Choices name="luz" toName="imagen" choice="single-radio" required="true">
+    <Choice value="natural" />
+    <Choice value="artificial" />
+    <Choice value="mixta" />
+    <Choice value="desconocida" />
+  </Choices>
+  <Choices name="calidad" toName="imagen" choice="single-radio" required="true">
+    <Choice value="alta" />
+    <Choice value="media" />
+    <Choice value="baja" />
+    <Choice value="no_evaluable" />
+  </Choices>
+  <Choices name="dificultades" toName="imagen" choice="multiple" required="true">
+    <Choice value="ninguna" />
+    <Choice value="borrosa" />
+    <Choice value="vista_parcial" />
+    <Choice value="occlusion" />
+    <Choice value="multiples_especies" />
+    <Choice value="fuera_del_catalogo" />
+    <Choice value="otra" />
+  </Choices>
+
+  <Header value="¿Requiere revisión del especialista?" />
+  <Choices name="requiere_revision_especialista" toName="imagen" choice="single-radio" required="true">
+    <Choice value="false" />
+    <Choice value="true" />
+  </Choices>
+  <TextArea name="comentario_anotador" toName="imagen" rows="3"
+            placeholder="Sin datos personales, ubicaciones precisas ni información de contacto." />
+</View>

@@ -1,0 +1,33 @@
+version: 1
+estado: borrador_pendiente_especialista
+origen_propuesta: "Especies piloto del módulo tabular: src.ml.features.ESPECIES_OBJETIVO"
+clases:
+  - id: pota
+    nombre_tabular: POTA
+    nombre_cientifico: null
+    rasgos_distintivos: []
+    estado: pendiente_validacion
+  - id: concha_de_abanico
+    nombre_tabular: CONCHA DE ABANICO
+    nombre_cientifico: null
+    rasgos_distintivos: []
+    estado: pendiente_validacion
+  - id: merluza
+    nombre_tabular: MERLUZA
+    nombre_cientifico: null
+    rasgos_distintivos: []
+    estado: pendiente_validacion
+rechazo:
+  id: no_identificable
+  estado: pendiente_validacion
+  criterio_propuesto: >-
+    No emitir una identificación cuando la imagen no muestre rasgos suficientes,
+    presente especies múltiples o existan indicios de que no pertenece al catálogo.
+  casos_a_revisar:
+    - imagen_borrosa
+    - vista_parcial
+    - angulo_insuficiente
+    - multiples_especies
+    - fuera_del_catalogo
+  umbral_confianza: null
+  representacion_en_modelo: pendiente

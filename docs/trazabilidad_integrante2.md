@@ -35,7 +35,7 @@ Clave: **Pendiente** = sin entregable verificable; **Parcial** = existe una part
 | E2-P2-08 | Calibración y rechazo | 2 | Pendiente: `src/vision/calibracion.py`, figura; logits y fuera de catálogo reales | Pruebas numéricas y curva cobertura-riesgo real; `feat(vision): calibrar confianza y rechazo` (B4/B6) |
 | E2-P2-09 | Grad-CAM y galería de errores | 2 | Bloqueada: `docs/galeria_errores_vision.md`; modelo y fotos | Inspección de errores y sesgos con ejemplos reales; `feat(vision): generar explicaciones visuales` (B5/B6) |
 | E2-P2-10 | ONNX y tiempos CPU/GPU | 1 | Bloqueada: modelo, dependencias y hardware | Comparar inferencias y medir tiempos; `feat(vision): exportar modelo` (B6) |
-| E2-P2-11 | Model card y contrato `identificar_especie` | 2 | Pendiente: `docs/model_card_vision.md`, `src/vision/identificar.py`; acuerdo con Integrante 4, modelo real | Pruebas de estados y archivo; validación con modelo; `feat(vision): definir contrato de identificación` (B3/C3) |
+| E2-P2-11 | Model card y contrato `identificar_especie` | 2 | Parcial: contrato y estados en `src/vision/identificar.py`; faltan model card, acuerdo UI, modelo y validación real | `tests/test_vision_robustez.py`; acordar integración y validar con modelo (B3/C3) |
 | E2-P2-12 | Página de mapa v0 con marcadores y coropleta | 1 | Parcial: `src/ui/maps.py` y `tests/test_mapa.py` sin versionar; vista aún no conectada; coropleta diferida por decisión de auditoría | Pruebas de cobertura y UI; `feat(mapa): calcular cobertura geográfica` (A1), integración coordinada posterior |
 
 ## Etapa 3 — 24 puntos
@@ -46,7 +46,7 @@ Clave: **Pendiente** = sin entregable verificable; **Parcial** = existe una part
 | E3-P2-02 | Mapa offline sin tiles | 2 | Parcial: HTML Plotly autónomo con GeoJSON local comprobado en navegador sin red; vista de la aplicación pendiente | Prueba de app sin red; `feat(mapa): exportar mapa autónomo` (A3) |
 | E3-P2-03 | Dashboard C de visión | 3 | Pendiente: vista y modelo/galería reales, ficha autorizada | AppTest y contraste con resultados; `feat(vision): añadir panel de identificación` (C2) |
 | E3-P2-04 | Laboratorio CV | 2 | Pendiente: vista, métricas reales | AppTest y cotejo con JSON de evaluación; `feat(vision): añadir laboratorio CV` (C2) |
-| E3-P2-05 | Robustez de identificación | 2 | Pendiente: `tests/test_vision_robustez.py`; contrato y lectura de imágenes | Casos MIME, tamaño, corrupción y modelo ausente; `test(vision): validar entradas y estados` (B3) |
+| E3-P2-05 | Robustez de identificación | 2 | Parcial: validación de MIME, tamaño, corrupción y modelo ausente; faltan límites acordados y prueba desde UI | `tests/test_vision_robustez.py`; probar estados desde la aplicación (B3/C2) |
 | E3-P2-06 | Casos difíciles reales | 2 | Bloqueada: imágenes difíciles autorizadas y modelo | Tabla de resultados reales por caso; `docs(vision): registrar casos difíciles` (B6) |
 | E3-P2-07 | AppTest de mapa y visión | 2 | Pendiente: vistas integradas y fixtures de muestra | AppTest de estados vacíos y con muestra en CI; `test(ui): cubrir mapa y visión` (C2) |
 | E3-P2-08 | Mapa estático y mosaico Grad-CAM | 2 | Parcial: descarga PNG en navegador; faltan generación automatizada y mosaico con resultados reales | Generación reproducible y revisión visual; `feat(reporte): generar figuras de mapa y visión` (A3/C3) |

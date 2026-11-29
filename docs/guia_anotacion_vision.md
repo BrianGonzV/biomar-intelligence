@@ -6,10 +6,10 @@ La configuración legible por máquina está en `configs/anotacion_vision.yaml`.
 
 ## Preparación del proyecto
 
-1. Elegir Label Studio o CVAT y crear el proyecto `biomar-vision-v0` solo después de contar con imágenes autorizadas y metadatos validados.
+1. Usar la plataforma seleccionada, Label Studio, y crear el proyecto `biomar-vision-v0` solo después de contar con imágenes autorizadas y metadatos validados. La decisión y su condición de reversión están en `docs/decision_plataforma_anotacion.md`.
 2. Importar exclusivamente archivos con `estado_dataset=pendiente` o `aprobada`; excluir los retenidos, excluidos o que contengan datos sensibles.
 3. Mantener el nombre de archivo como `imagen_id`; no incorporar nombres, teléfonos, correos ni coordenadas precisas en la tarea.
-4. Configurar los campos, opciones y reglas exactamente como `configs/anotacion_vision.yaml`. Toda adaptación de interfaz debe conservar los identificadores de opción, sin traducirlos ni crear clases nuevas.
+4. Cargar `configs/label_studio_vision.xml` y comprobar que los campos, opciones y reglas coincidan con `configs/anotacion_vision.yaml`. Toda adaptación de interfaz debe conservar los identificadores de opción, sin traducirlos ni crear clases nuevas.
 5. Asignar cada imagen a una ronda y a un `anotador_id_pseudonimo`. Exportar las respuestas de cada ronda antes de cualquier conciliación.
 
 ## Cómo etiquetar una imagen

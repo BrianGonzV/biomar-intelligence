@@ -1,27 +1,51 @@
 <View>
-  <Image name="image" value="$image" zoom="true"/>
-  <Header value="Identifica la clase visible. Usa NO_IDENTIFICABLE si no hay rasgos suficientes."/>
-  <Choices name="species" toName="image" choice="single" showInLine="true">
-    <Choice value="POTA"/>
-    <Choice value="CONCHA_DE_ABANICO"/>
-    <Choice value="MERLUZA"/>
-    <Choice value="NO_IDENTIFICABLE"/>
-    <Choice value="PENDIENTE_REVISION"/>
+  <Header value="Clasificación de imagen BioMar — borrador pendiente de especialista" />
+  <Image name="imagen" value="$image" zoom="true" />
+
+  <Header value="Taxón propuesto (una sola opción)" />
+  <Choices name="taxon" toName="imagen" choice="single-radio" required="true"
+           requiredMessage="Seleccione una etiqueta taxonómica.">
+    <Choice value="pota" />
+    <Choice value="concha_de_abanico" />
+    <Choice value="merluza" />
+    <Choice value="no_identificable" />
   </Choices>
-  <Choices name="angle" toName="image" choice="single" showInLine="true">
-    <Choice value="lateral"/><Choice value="dorsal"/><Choice value="head_detail"/>
-    <Choice value="fin_detail"/><Choice value="other"/>
+
+  <Header value="Condiciones de la imagen" />
+  <Choices name="angulo" toName="imagen" choice="single-radio" required="true">
+    <Choice value="lateral" />
+    <Choice value="dorsal" />
+    <Choice value="cabeza_aleta" />
+    <Choice value="otra" />
+    <Choice value="desconocido" />
   </Choices>
-  <Choices name="lighting" toName="image" choice="single" showInLine="true">
-    <Choice value="diffuse"/><Choice value="mixed"/><Choice value="low"/><Choice value="glare"/>
+  <Choices name="luz" toName="imagen" choice="single-radio" required="true">
+    <Choice value="natural" />
+    <Choice value="artificial" />
+    <Choice value="mixta" />
+    <Choice value="desconocida" />
   </Choices>
-  <Choices name="quality" toName="image" choice="single" showInLine="true">
-    <Choice value="evaluable"/><Choice value="noevaluable"/>
+  <Choices name="calidad" toName="imagen" choice="single-radio" required="true">
+    <Choice value="alta" />
+    <Choice value="media" />
+    <Choice value="baja" />
+    <Choice value="no_evaluable" />
   </Choices>
-  <Choices name="quality_cause" toName="image" choice="multiple" showInLine="true">
-    <Choice value="blurred"/><Choice value="occluded"/><Choice value="cropped"/>
-    <Choice value="multiple_specimens"/><Choice value="poor_exposure"/><Choice value="low_resolution"/>
-    <Choice value="other"/>
+  <Choices name="dificultades" toName="imagen" choice="multiple" required="true">
+    <Choice value="ninguna" />
+    <Choice value="borrosa" />
+    <Choice value="vista_parcial" />
+    <Choice value="occlusion" />
+    <Choice value="multiples_especies" />
+    <Choice value="fuera_del_catalogo" />
+    <Choice value="otra" />
   </Choices>
-  <TextArea name="notes" toName="image" rows="2" placeholder="Evidencia visible o motivo de duda; no incluir datos personales."/>
+
+  <Header value="¿Requiere revisión del especialista?" />
+  <Choices name="requiere_revision_especialista" toName="imagen" choice="single-radio" required="true">
+    <Choice value="false" />
+    <Choice value="true" />
+  </Choices>
+  <TextArea name="comentario_anotador" toName="imagen" rows="3"
+            placeholder="Sin datos personales, ubicaciones precisas ni información de contacto." />
 </View>

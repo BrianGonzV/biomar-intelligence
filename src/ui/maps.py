@@ -98,7 +98,9 @@ def resumen_cobertura(tabla: pd.DataFrame) -> CoberturaMapa:
     try:
         toneladas = pd.to_numeric(tabla.toneladas, errors="raise").astype("float64")
     except (TypeError, ValueError) as error:
-        raise ValueError("toneladas debe contener números o valores ausentes.") from error
+        raise ValueError(
+            "toneladas debe contener números o valores ausentes."
+        ) from error
     observadas = toneladas.dropna()
     if (observadas < 0).any() or not observadas.map(isfinite).all():
         raise ValueError("las toneladas observadas deben ser finitas y no negativas.")
@@ -127,6 +129,79 @@ def resumen_cobertura(tabla: pd.DataFrame) -> CoberturaMapa:
         puertos_ubicados=int(ubicadas_mask.sum()),
         puertos_sin_ubicacion=tabla.loc[sin_ubicacion_mask, "puerto"].tolist(),
     )
+
+
+def _meses(filtros: Filtros) -> pd.DatetimeIndex:
+    inicio, fin = pd.Timestamp(filtros.inicio), pd.Timestamp(filtros.fin)
+    if fin < inicio or fin >= inicio + pd.DateOffset(years=5):
+        raise ValueError("El periodo debe estar ordenado y abarcar hasta 60 meses.")
+    return pd.date_range(inicio, fin, freq="MS", name="fecha")
+
+
+def series_mensuales(
+    datos: pd.DataFrame, filtros: Filtros, puertos: list[str]
+) -> pd.DataFrame:
+    """TMB por mes y puerto; los meses sin observaciones permanecen ausentes.
+
+    El filtro de puerto se ignora para permitir la comparación; sí se aplican
+    el periodo y la especie. La ausencia de coordenadas no excluye un puerto.
+    """
+    meses = _meses(filtros)
+    if not puertos or any(not isinstance(p, str) or not p.strip() for p in puertos):
+        raise ValueError("Indica al menos un puerto no vacío.")
+    if len(set(puertos)) != len(puertos):
+        raise ValueError("Los puertos deben ser distintos.")
+    seleccion = filtrar(datos, filtros.model_copy(update={"puerto": None}))
+    seleccion = seleccion.loc[seleccion.puerto.isin(puertos)]
+    agrupado = seleccion.groupby(["fecha", "puerto"], observed=True).toneladas.sum(
+        min_count=1
+    )
+    indice = pd.MultiIndex.from_product([meses, puertos], names=["fecha", "puerto"])
+    return agrupado.reindex(indice).rename("toneladas").reset_index()
+
+
+def figura_comparacion(
+    datos: pd.DataFrame,
+    filtros: Filtros,
+    puerto_a: str,
+    puerto_b: str,
+    *,
+    fuente: str = "",
+) -> go.Figure:
+    """Compara dos series mensuales sin unir los huecos sin dato."""
+    serie = series_mensuales(datos, filtros, [puerto_a, puerto_b])
+    fig = go.Figure()
+    for puerto, color, simbolo in (
+        (puerto_a, COLOR_PUERTO, "circle"),
+        (puerto_b, COLOR_SELECCION, "diamond"),
+    ):
+        fila = serie.loc[serie.puerto.eq(puerto)]
+        fig.add_scatter(
+            x=fila.fecha,
+            y=fila.toneladas,
+            name=puerto,
+            mode="lines+markers",
+            line={"color": color},
+            marker={"symbol": simbolo},
+            connectgaps=False,
+            hovertemplate="%{x|%Y-%m}<br>%{y:,.1f} TMB<extra>%{fullData.name}</extra>",
+        )
+    fig.update_layout(
+        title="Desembarques mensuales por puerto",
+        xaxis_title="Mes",
+        yaxis_title="Toneladas (TMB)",
+    )
+    if fuente:
+        fig.add_annotation(
+            text=fuente,
+            x=0,
+            y=-0.2,
+            xref="paper",
+            yref="paper",
+            xanchor="left",
+            showarrow=False,
+        )
+    return fig
 
 
 def _contorno(limite: gpd.GeoDataFrame) -> list[go.Scatter]:
@@ -161,6 +236,192 @@ def _marcadores(puertos, nombre, **marcador):
         mode="markers",
         marker=marcador,
     )
+
+
+def figura_puertos_mensual(
+    datos: pd.DataFrame,
+    filtros: Filtros,
+    geografia: gpd.GeoDataFrame,
+    *,
+    limite: gpd.GeoDataFrame | None = None,
+    fuente: str = "",
+) -> go.Figure:
+    """Anima los meses con escala de tamaño constante y cobertura por mes.
+
+    Los puertos sin coordenadas participan en el cálculo de cobertura, pero no
+    se les asigna ubicación. La figura incluye meses sin observaciones.
+    """
+    meses = _meses(filtros)
+    seleccion = filtrar(datos, filtros.model_copy(update={"puerto": None}))
+    agrupado = seleccion.groupby(["fecha", "puerto"], observed=True).toneladas.sum(
+        min_count=1
+    )
+    volumenes = []
+    tablas = []
+    for mes in meses:
+        try:
+            volumen = agrupado.xs(mes, level="fecha")
+        except KeyError:
+            volumen = pd.Series(dtype="float64")
+        volumenes.append(volumen)
+        tablas.append(tabla_puertos(volumen, geografia))
+
+    maximos = [tabla.loc[tabla.ubicado, "toneladas"].max() for tabla in tablas]
+    maximo = max((float(valor) for valor in maximos if pd.notna(valor)), default=0)
+    referencia = 2 * maximo / DIAMETRO_MAXIMO**2 if maximo > 0 else 1
+
+    def contenido(volumen, tabla, mes):
+        puertos = geografia.assign(toneladas=geografia.puerto.map(volumen))
+        positivos = puertos[puertos.toneladas > 0]
+        ceros = puertos[puertos.toneladas.eq(0)]
+        ausentes = puertos[puertos.toneladas.isna()]
+        hover = (
+            "<b>%{text}</b><br>%{customdata[1]}, %{customdata[0]}<br>"
+            "Coordenadas: %{customdata[2]}<br>"
+        )
+        trazas = [
+            _marcadores(
+                positivos,
+                "Volumen desembarcado",
+                size=positivos.toneladas,
+                sizemode="area",
+                sizeref=referencia,
+                sizemin=5,
+                color=COLOR_PUERTO,
+                opacity=0.75,
+                line={"color": COLOR_BORDE, "width": 1},
+            ).update(hovertemplate=hover + "%{customdata[3]:,.1f} TMB<extra></extra>"),
+            _marcadores(
+                ceros,
+                "Cero TMB observadas",
+                size=10,
+                symbol="circle-open",
+                color=COLOR_PUERTO,
+                line={"color": COLOR_BORDE, "width": 2},
+            ).update(hovertemplate=hover + "0 TMB observadas<extra></extra>"),
+            _marcadores(
+                ausentes,
+                "Sin datos para estos filtros",
+                size=10,
+                symbol="x",
+                color=COLOR_LIMITE,
+                line={"color": COLOR_LIMITE, "width": 2},
+            ).update(
+                hovertemplate=hover + "Sin datos para estos filtros<extra></extra>"
+            ),
+        ]
+        cobertura = resumen_cobertura(tabla)
+        porcentaje = (
+            "no disponible"
+            if cobertura.porcentaje_ubicado is None
+            else f"{cobertura.porcentaje_ubicado:.1f} %"
+        )
+        sin_ubicacion = (
+            "sin datos"
+            if cobertura.toneladas_sin_ubicacion is None
+            else f"{cobertura.toneladas_sin_ubicacion:,.1f} TMB"
+        )
+        texto = (f"{fuente}<br>" if fuente else "") + (
+            f"{mes:%Y-%m} · volumen ubicado: {porcentaje} · "
+            f"sin coordenadas: {sin_ubicacion}. Escala constante entre meses."
+        )
+        anotacion = {
+            "text": texto,
+            "x": 0,
+            "y": -0.23,
+            "xref": "paper",
+            "yref": "paper",
+            "xanchor": "left",
+            "showarrow": False,
+            "align": "left",
+        }
+        return trazas, anotacion
+
+    fig = go.Figure()
+    if limite is not None:
+        fig.add_traces(_contorno(limite))
+    indices = list(range(len(fig.data), len(fig.data) + 3))
+    inicio, anotacion = contenido(volumenes[0], tablas[0], meses[0])
+    fig.add_traces(inicio)
+    frames = []
+    for mes, volumen, tabla in zip(meses, volumenes, tablas, strict=True):
+        trazas, aviso = contenido(volumen, tabla, mes)
+        frames.append(
+            go.Frame(
+                name=mes.strftime("%Y-%m"),
+                data=trazas,
+                traces=indices,
+                layout=go.Layout(annotations=[aviso]),
+            )
+        )
+    fig.frames = frames
+    animacion = {
+        "frame": {"duration": 500, "redraw": True},
+        "mode": "immediate",
+        "transition": {"duration": 0},
+    }
+    fig.update_layout(
+        title="Desembarques mensuales por puerto",
+        height=640,
+        margin={"t": 90, "b": 160},
+        annotations=[anotacion],
+        xaxis={"title": "Longitud (°)"},
+        yaxis={"title": "Latitud (°)", "scaleanchor": "x", "scaleratio": 1},
+        sliders=[
+            {
+                "active": 0,
+                "currentvalue": {"prefix": "Mes: "},
+                "steps": [
+                    {
+                        "label": frame.name,
+                        "method": "animate",
+                        "args": [[frame.name], animacion],
+                    }
+                    for frame in frames
+                ],
+            }
+        ],
+        updatemenus=[
+            {
+                "type": "buttons",
+                "direction": "left",
+                "x": 0,
+                "y": -0.12,
+                "buttons": [
+                    {
+                        "label": "Reproducir",
+                        "method": "animate",
+                        "args": [None, animacion],
+                    },
+                    {
+                        "label": "Pausar",
+                        "method": "animate",
+                        "args": [
+                            [None],
+                            {
+                                "frame": {"duration": 0, "redraw": False},
+                                "mode": "immediate",
+                            },
+                        ],
+                    },
+                ],
+            }
+        ],
+    )
+    if len(geografia):
+        fig.update_xaxes(
+            range=[
+                geografia.longitud.min() - MARGEN_GRADOS,
+                geografia.longitud.max() + MARGEN_GRADOS,
+            ]
+        )
+        fig.update_yaxes(
+            range=[
+                geografia.latitud.min() - MARGEN_GRADOS,
+                geografia.latitud.max() + MARGEN_GRADOS,
+            ]
+        )
+    return fig
 
 
 def figura_puertos(
@@ -230,7 +491,9 @@ def figura_puertos(
                 symbol="x",
                 color=COLOR_LIMITE,
                 line={"color": COLOR_LIMITE, "width": 2},
-            ).update(hovertemplate=hover + "Sin datos para estos filtros<extra></extra>")
+            ).update(
+                hovertemplate=hover + "Sin datos para estos filtros<extra></extra>"
+            )
         )
     if seleccionado in set(puertos.puerto):
         elegido = puertos[puertos.puerto.eq(seleccionado)]

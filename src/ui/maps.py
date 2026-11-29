@@ -5,12 +5,14 @@ No usan Streamlit ni mapas base de terceros: el contorno sale de un GeoJSON loca
 así que la figura se dibuja sin conexión a internet.
 """
 
+import json
 from math import isfinite
 
 import geopandas as gpd
 import pandas as pd
 import plotly.graph_objects as go
 import plotly.io as pio
+import pydeck as pdk
 from pydantic import BaseModel
 
 from src.data.monitoreo import Filtros, filtrar
@@ -579,3 +581,79 @@ def html_mapa_offline(figura: go.Figure) -> str:
         '<title>Mapa de desembarques</title></head><body>'
         f"{contenido}</body></html>"
     )
+
+
+def mapa_columnas_3d(
+    geografia: gpd.GeoDataFrame,
+    volumen: pd.Series,
+    *,
+    limite: gpd.GeoDataFrame | None = None,
+) -> tuple[pdk.Deck, CoberturaMapa, pd.DataFrame]:
+    """Construye columnas 3D, cobertura y tabla de puertos sin ubicación.
+
+    Las alturas se expresan en TMB y se escalan visualmente en metros; no
+    representan una altura física. Solo se crean columnas para valores positivos.
+    """
+    tabla = tabla_puertos(volumen, geografia)
+    if geografia.empty:
+        raise ValueError("Se requiere al menos un puerto con coordenadas.")
+    for columna, minimo, maximo in (("latitud", -90, 90), ("longitud", -180, 180)):
+        if columna not in geografia:
+            raise ValueError(f"Falta la columna {columna}.")
+        valores = pd.to_numeric(geografia[columna], errors="coerce")
+        if not valores.between(minimo, maximo).all():
+            raise ValueError(f"Coordenadas inválidas en {columna}.")
+    cobertura = resumen_cobertura(tabla)
+    sin_ubicacion = tabla.loc[~tabla.ubicado].copy()
+    ubicados = geografia.assign(toneladas=geografia.puerto.map(volumen))
+    positivos = ubicados.loc[ubicados.toneladas > 0]
+    registros = positivos[
+        ["puerto", "longitud", "latitud", "toneladas", "fuente_coordenadas"]
+    ].to_dict("records")
+    capas = []
+    if limite is not None:
+        if limite.crs is None:
+            raise ValueError("El límite debe declarar su CRS.")
+        capas.append(
+            pdk.Layer(
+                "GeoJsonLayer",
+                json.loads(limite.to_crs("EPSG:4326").to_json()),
+                id="limite-local",
+                filled=True,
+                stroked=True,
+                get_fill_color=[130, 164, 176, 40],
+                get_line_color=[116, 141, 150, 255],
+                line_width_min_pixels=1,
+                pickable=False,
+            )
+        )
+    capas.append(
+        pdk.Layer(
+            "ColumnLayer",
+            registros,
+            id="volumen-puerto",
+            get_position="[longitud, latitud]",
+            get_elevation="toneladas",
+            elevation_scale=1,
+            radius=1500,
+            disk_resolution=12,
+            extruded=True,
+            get_fill_color=[11, 114, 133, 190],
+            pickable=True,
+        )
+    )
+    mapa = pdk.Deck(
+        layers=capas,
+        map_style=None,
+        initial_view_state=pdk.ViewState(
+            latitude=float(geografia.latitud.mean()),
+            longitude=float(geografia.longitud.mean()),
+            zoom=6.5,
+            pitch=45,
+        ),
+        tooltip={
+            "text": "{puerto}\n{toneladas} TMB\nCoordenadas: {fuente_coordenadas}"
+        },
+        description="Altura visual proporcional a las toneladas; no es altura física.",
+    )
+    return mapa, cobertura, sin_ubicacion

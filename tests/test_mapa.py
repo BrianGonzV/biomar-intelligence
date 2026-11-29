@@ -1,3 +1,5 @@
+import json
+
 import geopandas as gpd
 import pandas as pd
 import plotly.graph_objects as go
@@ -10,6 +12,7 @@ from src.ui.maps import (
     figura_puertos,
     figura_puertos_mensual,
     html_mapa_offline,
+    mapa_columnas_3d,
     resumen_cobertura,
     series_mensuales,
     tabla_puertos,
@@ -223,3 +226,22 @@ def test_exportacion_rechaza_capas_que_requieren_mapa_externo():
     figura = go.Figure(go.Scattergeo(lon=[-81], lat=[-5]))
     with pytest.raises(ValueError, match="scatter"):
         html_mapa_offline(figura)
+
+
+def test_columnas_sin_tiles_y_cobertura_de_puertos_no_ubicados(geografia):
+    volumen = pd.Series({"DPA PAITA": 10.0, "DPA YACILA": 0.0, "PRIVADO": 30.0})
+    mapa, cobertura, faltantes = mapa_columnas_3d(geografia, volumen)
+    serializado = json.loads(mapa.to_json())
+    assert serializado.get("mapStyle") is None
+    assert len(serializado["layers"]) == 1
+    capa = serializado["layers"][0]
+    assert capa["@@type"] == "ColumnLayer"
+    assert [fila["puerto"] for fila in capa["data"]] == ["DPA PAITA"]
+    assert cobertura.porcentaje_ubicado == 25
+    assert faltantes.puerto.tolist() == ["PRIVADO"]
+
+
+def test_columnas_rechazan_coordenadas_ausentes(geografia):
+    geografia.loc[0, "latitud"] = float("nan")
+    with pytest.raises(ValueError, match="Coordenadas inválidas"):
+        mapa_columnas_3d(geografia, pd.Series(dtype="float64"))

@@ -43,13 +43,13 @@ Clave: **Pendiente** = sin entregable verificable; **Parcial** = existe una part
 | ID | Tarea y entregable | Pts | Estado, archivos y dependencias | Verificación y commit previsto |
 |---|---|---:|---|---|
 | E3-P2-01 | Mapa final: capas, tiempo, comparación, 3D, popups y descarga | 3 | Parcial: `src/ui/maps.py`; coropleta diferida, capas y dependencias pendientes | Pruebas de filtros, animación y exportación; commits A2/A3 de mapa |
-| E3-P2-02 | Mapa offline sin tiles | 2 | Parcial: figura Plotly usa ejes y GeoJSON local; sin prueba offline integral | Prueba de app sin red y capas locales; `feat(mapa): habilitar modo offline` (A3) |
+| E3-P2-02 | Mapa offline sin tiles | 2 | Parcial: HTML Plotly autónomo con GeoJSON local comprobado en navegador sin red; vista de la aplicación pendiente | Prueba de app sin red; `feat(mapa): exportar mapa autónomo` (A3) |
 | E3-P2-03 | Dashboard C de visión | 3 | Pendiente: vista y modelo/galería reales, ficha autorizada | AppTest y contraste con resultados; `feat(vision): añadir panel de identificación` (C2) |
 | E3-P2-04 | Laboratorio CV | 2 | Pendiente: vista, métricas reales | AppTest y cotejo con JSON de evaluación; `feat(vision): añadir laboratorio CV` (C2) |
 | E3-P2-05 | Robustez de identificación | 2 | Pendiente: `tests/test_vision_robustez.py`; contrato y lectura de imágenes | Casos MIME, tamaño, corrupción y modelo ausente; `test(vision): validar entradas y estados` (B3) |
 | E3-P2-06 | Casos difíciles reales | 2 | Bloqueada: imágenes difíciles autorizadas y modelo | Tabla de resultados reales por caso; `docs(vision): registrar casos difíciles` (B6) |
 | E3-P2-07 | AppTest de mapa y visión | 2 | Pendiente: vistas integradas y fixtures de muestra | AppTest de estados vacíos y con muestra en CI; `test(ui): cubrir mapa y visión` (C2) |
-| E3-P2-08 | Mapa estático y mosaico Grad-CAM | 2 | Pendiente: exportación y resultados reales; kaleido autorizado | Generación reproducible y revisión visual; `feat(reporte): generar figuras de mapa y visión` (A3/C3) |
+| E3-P2-08 | Mapa estático y mosaico Grad-CAM | 2 | Parcial: descarga PNG en navegador; faltan generación automatizada y mosaico con resultados reales | Generación reproducible y revisión visual; `feat(reporte): generar figuras de mapa y visión` (A3/C3) |
 | E3-P2-09 | Capítulos V y VI: visión y mapa | 3 | Pendiente: borradores; implementación y resultados reales | Cotejo con artefactos y limitaciones; `docs(vision): redactar implementación y resultados` (C3) |
 | E3-P2-10 | ≥5 tareas de agente con imágenes | 3 | Bloqueada: `eval/agente_tareas_cv.csv`; imágenes reales e integración | Ejecutar tareas normales, difíciles e inválidas; `test(agente): añadir tareas de visión` (C1/C3) |
 
@@ -78,5 +78,29 @@ La vista v2 y su aviso/tabla todavía no están conectados a `app.py`; la v1 se 
 ## A2: tiempo y comparación
 
 `figura_puertos_mensual(datos, filtros, geografia, limite=None, fuente="")` devuelve una figura Plotly con un cuadro por mes, botones y deslizador. Conserva los meses sin observaciones, distingue ceros y ausencias, usa una escala de marcadores fija para todo el periodo e informa la cobertura de volumen y las toneladas sin coordenadas de cada mes. No imputa posiciones. `series_mensuales(datos, filtros, puertos)` devuelve `fecha`, `puerto` y `toneladas`; `figura_comparacion(datos, filtros, puerto_a, puerto_b, fuente="")` grafica dos series sin unir huecos. Ambas aplican periodo y especie, ignoran el filtro de puerto para permitir comparar y admiten puertos sin coordenadas. El periodo debe estar ordenado y abarcar hasta 60 meses; la comparación requiere dos nombres distintos. La selección de puertos, el detalle interactivo en la aplicación y la integración con la vista aún están pendientes. Las funciones cubren parcialmente E3-P2-01; no satisfacen por sí solas sus demás capas, descarga ni coropleta.
+
+## A3a: HTML autónomo sin red
+
+`html_mapa_offline(figura)` devuelve un documento HTML con Plotly y los cuadros integrados, sin autoarranque; acepta figuras cartesianas `scatter` y rechaza imágenes y otros tipos de capa. Su política de seguridad bloquea conexiones externas. El botón de cámara descarga un PNG del estado visible; no equivale a una generación automatizada ni acredita resolución de impresión. Abrir el HTML no necesita servidor, tiles ni conexión. El documento puede pesar varios megabytes porque incluye Plotly. La vista de Streamlit, el selector de capas, las columnas 3D y el mapa estático generado por código quedan pendientes.
+
+Para reproducir la prueba con los datos locales y el entorno Python ya instalado, desde la raíz:
+
+```powershell
+.\.venv\Scripts\python.exe -c "from pathlib import Path; import pandas as pd; from src.geo.loaders import cargar_puertos,cargar_limites,LIMITE_PIURA; from src.data.monitoreo import Filtros; from src.ui.maps import figura_puertos_mensual,html_mapa_offline; d=pd.read_parquet('data/aggregates/desembarques_mensuales.parquet'); f=Filtros(inicio='2025-01',fin='2025-03',especie='POTA'); g=figura_puertos_mensual(d,f,cargar_puertos(),limite=cargar_limites(LIMITE_PIURA),fuente='DIREPRO Piura'); Path('.pytest_cache/a3_offline.html').write_text(html_mapa_offline(g),encoding='utf-8')"
+```
+
+Con Node y Playwright disponibles, configura `NODE_PATH` con la carpeta que contiene el paquete `playwright` y ejecuta:
+
+```powershell
+node tests/manual/verificar_mapa_offline.cjs .pytest_cache/a3_offline.html 'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe'
+```
+
+El navegador se ejecuta con el contexto offline y el script comprueba render, cambio de cuadro y aviso, ausencia de peticiones HTTP y firma PNG. En la verificación local pasó con Edge y Playwright del runtime de Codex, fuera del sandbox por una limitación al abrir el navegador dentro de él. Esto no constituye todavía la prueba offline de la app Streamlit completa (E3-P2-02).
+
+## A3b: dependencias autorizadas
+
+Se declaró `pydeck>=0.9.3` para las futuras columnas 3D y `kaleido>=1.0` para generar imágenes estáticas desde Plotly. El lock resolvió pydeck 0.9.3 y kaleido 1.5.2; también incorporó choreographer 1.4.0, logistro 2.0.1 y simplejson 4.3.0. Se verificó una exportación PNG de Plotly con Kaleido usando Edge local mediante `BROWSER_PATH`. El navegador requerido para la exportación debe estar disponible en el equipo; aún no se ha generado una figura del mapa para el informe.
+
+`dvc status` advierte que `evaluacion_ml` está congelada y por eso no muestra sus dependencias. La huella MD5 actual de `uv.lock` (`eb665b251d481fecef7e683a77fb0ba1`) difiere de la registrada en `dvc.lock` (`cc9460b93abd05d373eca1c311f49306`): coordinar con el Integrante 1 antes de cualquier reproducción o actualización de esa etapa. El estado también informa los tres archivos de datos como ausentes de la caché DVC, situación previamente documentada; no significa por sí misma que falten los archivos de trabajo. No se ejecutó ni regeneró el modelo ML.
 
 AppTest en el sandbox quedó bloqueado al crear el socket local del bucle asyncio de Windows (`socket.accept` en `_fallback_socketpair`), antes de ejecutar la app; fuera del sandbox la suite de 49 pruebas pasó, incluida esa prueba. La auditoría también registró que la prueba pasaba antes de A1. Esto apunta a una limitación del sandbox y no demuestra una regresión del mapa. Ruff global tiene nueve observaciones previas en archivos del Integrante 1; no se modificaron.

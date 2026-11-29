@@ -1,0 +1,78 @@
+# Trazabilidad del Integrante 2
+
+Fuente: Plan Maestro v3, tablas de las etapas 1 a 4 (págs. 14, 19, 24 y 29), y auditoría local. Estado revisado en `Celeste2`. Los puntos son los asignados por el plan, no puntos obtenidos. Ninguna fila pendiente se considera cumplida por preparar infraestructura. Las rutas futuras son propuestas; los archivos existentes están marcados como tales.
+
+Clave: **Pendiente** = sin entregable verificable; **Parcial** = existe una parte y faltan criterios. Las pruebas futuras indicadas son previstas, no resultados ejecutados. Un commit propuesto puede dividirse; no implica autorización para instalar paquetes. En tareas de campo o revisión humana, la evidencia requiere participación real.
+
+## Etapa 1 — 24 puntos
+
+| ID | Tarea y entregable | Pts | Estado, archivos y dependencias | Verificación y commit previsto |
+|---|---|---:|---|---|
+| E1-P2-01 | Inventario de fuentes y licencia por imagen | 2 | Pendiente: `docs/inventario_imagenes.md`; fuentes y licencias verificadas | Revisar cada licencia y URL; `docs(vision): inventariar fuentes de imágenes` (B1) |
+| E1-P2-02 | Protocolo de captura y consentimiento | 2 | Pendiente: `docs/protocolo_captura.md` y formato; captura real | Revisión del protocolo y consentimiento; `docs(vision): definir protocolo de captura` (B1) |
+| E1-P2-03 | Especialista, 3–5 clases y rechazo | 2 | Pendiente: acta y `configs/clases.yaml`; especialista | Acta y criterios firmados; `feat(vision): proponer catálogo de especies` (B1, cierre humano posterior) |
+| E1-P2-04 | Campaña 1, ≥150 fotos y metadatos | 3 | Bloqueada: `data/raw/images/`, `metadata.csv`; captura, licencias y consentimiento | Conteo y validación de metadatos reales; commit de documentación y punteros según almacenamiento acordado (B2) |
+| E1-P2-05 | Herramienta y guía de anotación | 2 | Pendiente: guía y proyecto Label Studio/CVAT; instalación autorizada | Comprobar proyecto y guía con datos reales; `docs(vision): preparar guía de anotación` (B1/B2) |
+| E1-P2-06 | Anotación doble y κ | 3 | Bloqueada: `docs/auditoria_etiquetas.md`; fotos y dos anotadores | Recalcular κ y registrar discrepancias; `docs(vision): auditar etiquetas` (B2) |
+| E1-P2-07 | pHash, embeddings y exclusión de corruptas | 2 | Pendiente: `src/vision/dedup.py`, reporte; imágenes y dependencias autorizadas | Pruebas sintéticas y reporte real; `feat(vision): detectar duplicados` (B2) |
+| E1-P2-08 | Splits agrupados por ejemplar y sesión | 2 | Pendiente: `data/splits/vision_split.csv`, `tests/test_no_leakage_vision.py`; metadatos reales | Pruebas de grupos y ausencia de fuga; `feat(vision): crear particiones sin fuga` (B2) |
+| E1-P2-09 | ≥2 antecedentes de visión | 2 | Pendiente: matriz y Zotero; fuentes abiertas y DOI verificados | Abrir fuentes y registrar consulta; `docs(vision): documentar antecedentes` (B1) |
+| E1-P2-10 | Datasheet de imágenes v0 | 2 | Pendiente: `docs/datasheet_imagenes.md`; procedencia y dataset | Cotejo con metadatos, licencias y exclusiones; `docs(vision): preparar datasheet` (B1/B2) |
+| E1-P2-11 | Costo de error y métricas | 1 | Pendiente: sección en `docs/metricas_aceptacion.md`; criterios y especialista | Revisión de confusiones y metas justificadas; `docs(vision): definir criterios de evaluación` (B1) |
+| E1-P2-12 | Catálogo de visualizaciones | 1 | Pendiente: entradas de visión y mapa en `docs/ux/catalogo_visualizaciones.md`; coordinación por archivo compartido | Revisar pregunta y fuente de cada visual; `docs(vision): catalogar visualizaciones` (C3) |
+
+## Etapa 2 — 24 puntos
+
+| ID | Tarea y entregable | Pts | Estado, archivos y dependencias | Verificación y commit previsto |
+|---|---|---:|---|---|
+| E2-P2-01 | Campaña 2, ≥350 fotos totales | 3 | Bloqueada: dataset y metadatos; captura y consentimiento | Conteo y variación real de clases, luz y ángulo; evidencia y punteros (B6) |
+| E2-P2-02 | Auditoría final y κ | 2 | Bloqueada: `docs/auditoria_etiquetas.md`; anotación y especialista | Recalcular κ y acta de verificación; `docs(vision): cerrar auditoría de etiquetas` (B6) |
+| E2-P2-03 | Rededuplicación y splits finales | 1 | Bloqueada: splits; dataset final | Ejecutar pruebas de no fuga y reporte real; `feat(vision): fijar particiones finales` (B2/B6) |
+| E2-P2-04 | Referencias de comparación | 2 | Bloqueada: runs MLflow; fotos, splits y dependencias | Reproducir baseline y embeddings en validación/test; `feat(vision): evaluar referencias` (B6) |
+| E2-P2-05 | ResNet18 y EfficientNet-B0 | 3 | Bloqueada: código de entrenamiento, checkpoints; fotos y dependencias autorizadas | Runs reproducibles, curvas y checkpoints; `feat(vision): entrenar modelos visuales` (B6) |
+| E2-P2-06 | Selección de hiperparámetros | 2 | Bloqueada: tabla de experimentos; validación separada | Registrar ajustes usando solo validación; `feat(vision): seleccionar hiperparámetros` (B6) |
+| E2-P2-07 | Test disjunto y métricas | 3 | Bloqueada: `eval/vision/resultados.json`, figuras; test real intacto | Recalcular macro-F1, recall, matriz, bootstrap, ángulo y luz; `feat(vision): evaluar test final` (B6) |
+| E2-P2-08 | Calibración y rechazo | 2 | Pendiente: `src/vision/calibracion.py`, figura; logits y fuera de catálogo reales | Pruebas numéricas y curva cobertura-riesgo real; `feat(vision): calibrar confianza y rechazo` (B4/B6) |
+| E2-P2-09 | Grad-CAM y galería de errores | 2 | Bloqueada: `docs/galeria_errores_vision.md`; modelo y fotos | Inspección de errores y sesgos con ejemplos reales; `feat(vision): generar explicaciones visuales` (B5/B6) |
+| E2-P2-10 | ONNX y tiempos CPU/GPU | 1 | Bloqueada: modelo, dependencias y hardware | Comparar inferencias y medir tiempos; `feat(vision): exportar modelo` (B6) |
+| E2-P2-11 | Model card y contrato `identificar_especie` | 2 | Pendiente: `docs/model_card_vision.md`, `src/vision/identificar.py`; acuerdo con Integrante 4, modelo real | Pruebas de estados y archivo; validación con modelo; `feat(vision): definir contrato de identificación` (B3/C3) |
+| E2-P2-12 | Página de mapa v0 con marcadores y coropleta | 1 | Parcial: `src/ui/maps.py` y `tests/test_mapa.py` sin versionar; vista aún no conectada; coropleta diferida por decisión de auditoría | Pruebas de cobertura y UI; `feat(mapa): calcular cobertura geográfica` (A1), integración coordinada posterior |
+
+## Etapa 3 — 24 puntos
+
+| ID | Tarea y entregable | Pts | Estado, archivos y dependencias | Verificación y commit previsto |
+|---|---|---:|---|---|
+| E3-P2-01 | Mapa final: capas, tiempo, comparación, 3D, popups y descarga | 3 | Parcial: `src/ui/maps.py`; coropleta diferida, capas y dependencias pendientes | Pruebas de filtros, animación y exportación; commits A2/A3 de mapa |
+| E3-P2-02 | Mapa offline sin tiles | 2 | Parcial: figura Plotly usa ejes y GeoJSON local; sin prueba offline integral | Prueba de app sin red y capas locales; `feat(mapa): habilitar modo offline` (A3) |
+| E3-P2-03 | Dashboard C de visión | 3 | Pendiente: vista y modelo/galería reales, ficha autorizada | AppTest y contraste con resultados; `feat(vision): añadir panel de identificación` (C2) |
+| E3-P2-04 | Laboratorio CV | 2 | Pendiente: vista, métricas reales | AppTest y cotejo con JSON de evaluación; `feat(vision): añadir laboratorio CV` (C2) |
+| E3-P2-05 | Robustez de identificación | 2 | Pendiente: `tests/test_vision_robustez.py`; contrato y lectura de imágenes | Casos MIME, tamaño, corrupción y modelo ausente; `test(vision): validar entradas y estados` (B3) |
+| E3-P2-06 | Casos difíciles reales | 2 | Bloqueada: imágenes difíciles autorizadas y modelo | Tabla de resultados reales por caso; `docs(vision): registrar casos difíciles` (B6) |
+| E3-P2-07 | AppTest de mapa y visión | 2 | Pendiente: vistas integradas y fixtures de muestra | AppTest de estados vacíos y con muestra en CI; `test(ui): cubrir mapa y visión` (C2) |
+| E3-P2-08 | Mapa estático y mosaico Grad-CAM | 2 | Pendiente: exportación y resultados reales; kaleido autorizado | Generación reproducible y revisión visual; `feat(reporte): generar figuras de mapa y visión` (A3/C3) |
+| E3-P2-09 | Capítulos V y VI: visión y mapa | 3 | Pendiente: borradores; implementación y resultados reales | Cotejo con artefactos y limitaciones; `docs(vision): redactar implementación y resultados` (C3) |
+| E3-P2-10 | ≥5 tareas de agente con imágenes | 3 | Bloqueada: `eval/agente_tareas_cv.csv`; imágenes reales e integración | Ejecutar tareas normales, difíciles e inválidas; `test(agente): añadir tareas de visión` (C1/C3) |
+
+## Etapa 4 — 24 puntos
+
+| ID | Tarea y entregable | Pts | Estado, archivos y dependencias | Verificación y commit previsto |
+|---|---|---:|---|---|
+| E4-P2-01 | Galería y matriz de errores | 2 | Bloqueada: evaluación real | Cotejar galería y recall con resultados; `docs(vision): analizar errores finales` (C3) |
+| E4-P2-02 | Evidencia del escenario 1 | 3 | Bloqueada: `docs/pruebas/escenario_1.md`; agente, RAG y modelo integrados | Registrar entradas, nodos, salida, citas y log reales; `docs(escenario): evidenciar identificación visual` (C3) |
+| E4-P2-03 | Prueba visual en feria | 3 | Bloqueada: pantalla y entorno reales | Checklist, fotos, legibilidad y tiempos observados; `docs(ux): registrar prueba de feria` (C3) |
+| E4-P2-04 | Conclusiones del objetivo 3 | 2 | Bloqueada: resultados reales | Cotejo de conclusiones con evaluación; `docs(vision): discutir resultados` (C3) |
+| E4-P2-05 | Manual de usuario y guiones | 3 | Pendiente: `docs/manual_usuario.md`; UI y escenarios integrados | Seguir guiones y cotejar capturas; `docs: elaborar manual de usuario` (C3) |
+| E4-P2-06 | Vídeo de 3–5 min | 3 | Bloqueada: sistema integrado y grabación real | Revisar duración, rutas y continuidad; evidencia audiovisual (C3) |
+| E4-P2-07 | Anexos: datasheet, model card, consentimientos | 2 | Bloqueada: documentación y consentimientos reales | Cotejar anexos y tratamiento de datos sensibles; `docs(vision): completar anexos` (C3) |
+| E4-P2-08 | Sesión 2 de comprensión visual y SUS | 2 | Bloqueada: usuarios y sesión real | Registrar tareas, tiempos y respuestas reales; `docs(ux): registrar comprensión visual` (C3) |
+| E4-P2-09 | Póster y QR | 2 | Bloqueada: capturas y cifras reales | Revisar legibilidad y cotejo con artefactos; `docs: elaborar póster` (C3) |
+| E4-P2-10 | Ensayo de preguntas 1 y 5 | 1 | Bloqueada: ensayo real | Registrar fecha y notas; `docs: registrar ensayo de sustentación` (C3) |
+| E4-P2-11 | Auditoría de cifras del Integrante 3 | 1 | Bloqueada: capítulos y evidencias del Integrante 3 | Checklist firmado contra fuentes; `docs: registrar cotejo de cifras` (C3) |
+
+## A1: contrato y validación actual
+
+`volumen_por_puerto` aplica especie y periodo, conserva la selección de puerto para resaltar y no para excluir el resto. `tabla_puertos` distingue dato observado y ausente; `resumen_cobertura` calcula el porcentaje sobre toneladas observadas, sin inventar ubicaciones. Un total sin observaciones es `None`, mientras que un cero observado es `0`. Las coordenadas proceden de `src/geo/loaders.py` y son referenciales. Con el agregado local completo (2022-01 a 2026-07) se calcularon 652 619,629 TMB, de las cuales 192 732,348 son ubicables (29,53 %); 459 887,281 TMB quedan sin ubicación. Estos valores dependen del corte local y no sustituyen un aviso visible en la aplicación.
+
+La vista v2 y su aviso/tabla todavía no están conectados a `app.py`; la v1 se conserva. Su integración requiere coordinación con el Integrante 4. La coropleta queda diferida hasta disponer de polígonos y soporte adecuados; por ello E2-P2-12 y E3-P2-01 siguen parciales. No se ha instalado ninguna dependencia. `uv.lock` afecta una etapa DVC congelada y cualquier cambio debe coordinarse.
+
+AppTest en el sandbox quedó bloqueado al crear el socket local del bucle asyncio de Windows (`socket.accept` en `_fallback_socketpair`), antes de ejecutar la app; fuera del sandbox la suite de 49 pruebas pasó, incluida esa prueba. La auditoría también registró que la prueba pasaba antes de A1. Esto apunta a una limitación del sandbox y no demuestra una regresión del mapa. Ruff global tiene nueve observaciones previas en archivos del Integrante 1; no se modificaron.

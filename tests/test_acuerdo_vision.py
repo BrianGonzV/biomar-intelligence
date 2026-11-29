@@ -39,11 +39,13 @@ def test_calcula_kappa_y_conserva_discrepancias(rondas):
 
 def test_rechaza_rondas_no_independientes_o_con_universo_distinto(rondas):
     a, b = rondas
-    b[0]["anotador_id_pseudonimo"] = "anotador-a"
+    for fila in b:
+        fila["anotador_id_pseudonimo"] = "anotador-a"
     with pytest.raises(ValueError, match="anotadores distintos"):
         calcular_acuerdo_taxonomico(a, b)
 
-    b[0]["anotador_id_pseudonimo"] = "anotador-b"
+    for fila in b:
+        fila["anotador_id_pseudonimo"] = "anotador-b"
     b.pop()
     with pytest.raises(ValueError, match="mismo conjunto"):
         calcular_acuerdo_taxonomico(a, b)

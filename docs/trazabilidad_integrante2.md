@@ -97,4 +97,10 @@ node tests/manual/verificar_mapa_offline.cjs .pytest_cache/a3_offline.html 'C:\P
 
 El navegador se ejecuta con el contexto offline y el script comprueba render, cambio de cuadro y aviso, ausencia de peticiones HTTP y firma PNG. En la verificación local pasó con Edge y Playwright del runtime de Codex, fuera del sandbox por una limitación al abrir el navegador dentro de él. Esto no constituye todavía la prueba offline de la app Streamlit completa (E3-P2-02).
 
+## A3b: dependencias autorizadas
+
+Se declaró `pydeck>=0.9.3` para las futuras columnas 3D y `kaleido>=1.0` para generar imágenes estáticas desde Plotly. El lock resolvió pydeck 0.9.3 y kaleido 1.5.2; también incorporó choreographer 1.4.0, logistro 2.0.1 y simplejson 4.3.0. Se verificó una exportación PNG de Plotly con Kaleido usando Edge local mediante `BROWSER_PATH`. El navegador requerido para la exportación debe estar disponible en el equipo; aún no se ha generado una figura del mapa para el informe.
+
+`dvc status` advierte que `evaluacion_ml` está congelada y por eso no muestra sus dependencias. La huella MD5 actual de `uv.lock` (`eb665b251d481fecef7e683a77fb0ba1`) difiere de la registrada en `dvc.lock` (`cc9460b93abd05d373eca1c311f49306`): coordinar con el Integrante 1 antes de cualquier reproducción o actualización de esa etapa. El estado también informa los tres archivos de datos como ausentes de la caché DVC, situación previamente documentada; no significa por sí misma que falten los archivos de trabajo. No se ejecutó ni regeneró el modelo ML.
+
 AppTest en el sandbox quedó bloqueado al crear el socket local del bucle asyncio de Windows (`socket.accept` en `_fallback_socketpair`), antes de ejecutar la app; fuera del sandbox la suite de 49 pruebas pasó, incluida esa prueba. La auditoría también registró que la prueba pasaba antes de A1. Esto apunta a una limitación del sandbox y no demuestra una regresión del mapa. Ruff global tiene nueve observaciones previas en archivos del Integrante 1; no se modificaron.

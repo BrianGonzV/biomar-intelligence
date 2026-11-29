@@ -1,5 +1,6 @@
 import geopandas as gpd
 import pandas as pd
+import plotly.graph_objects as go
 import pytest
 from shapely.geometry import Point
 
@@ -8,6 +9,7 @@ from src.ui.maps import (
     figura_comparacion,
     figura_puertos,
     figura_puertos_mensual,
+    html_mapa_offline,
     resumen_cobertura,
     series_mensuales,
     tabla_puertos,
@@ -196,3 +198,28 @@ def test_comparacion_y_animacion_rechazan_periodos_o_puertos_invalidos(
     inverso = Filtros(inicio="2025-03", fin="2025-01")
     with pytest.raises(ValueError, match="periodo"):
         figura_puertos_mensual(datos_mensuales, inverso, geografia)
+
+
+def test_exportacion_offline_integra_animacion_y_biblioteca(
+    datos_mensuales, geografia, monkeypatch
+):
+    import socket
+
+    def sin_red(*args, **kwargs):
+        raise AssertionError("La exportación intentó conectarse a la red")
+
+    monkeypatch.setattr(socket.socket, "connect", sin_red)
+    filtros = Filtros(inicio="2025-01", fin="2025-03", especie="POTA")
+    figura = figura_puertos_mensual(datos_mensuales, filtros, geografia)
+    html = html_mapa_offline(figura)
+
+    assert "Plotly.newPlot" in html and "Plotly.addFrames" in html
+    assert "2025-01" in html and "2025-03" in html
+    assert "connect-src 'none'" in html
+    assert "<script src=" not in html
+
+
+def test_exportacion_rechaza_capas_que_requieren_mapa_externo():
+    figura = go.Figure(go.Scattergeo(lon=[-81], lat=[-5]))
+    with pytest.raises(ValueError, match="scatter"):
+        html_mapa_offline(figura)

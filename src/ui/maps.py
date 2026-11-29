@@ -10,6 +10,7 @@ from math import isfinite
 import geopandas as gpd
 import pandas as pd
 import plotly.graph_objects as go
+import plotly.io as pio
 from pydantic import BaseModel
 
 from src.data.monitoreo import Filtros, filtrar
@@ -541,3 +542,40 @@ def figura_puertos(
             ]
         )
     return fig
+
+
+def html_mapa_offline(figura: go.Figure) -> str:
+    """Serializa un mapa cartesiano Plotly con biblioteca y datos integrados.
+
+    Conserva los cuadros y controles de animación. La política del documento
+    impide conexiones externas; no admite capas que necesiten servicios web.
+    La cámara de Plotly permite descargar el estado visible como PNG.
+    """
+    if not isinstance(figura, go.Figure):
+        raise TypeError("figura debe ser una figura Plotly.")
+    if any(traza.type != "scatter" for traza in figura.data) or any(
+        traza.type != "scatter" for cuadro in figura.frames for traza in cuadro.data
+    ):
+        raise ValueError("Solo se admiten capas cartesianas de tipo scatter.")
+    if figura.layout.images or any(cuadro.layout.images for cuadro in figura.frames):
+        raise ValueError("El mapa offline no admite imágenes externas.")
+    contenido = pio.to_html(
+        figura,
+        include_plotlyjs=True,
+        full_html=False,
+        auto_play=False,
+        config={
+            "displaylogo": False,
+            "modeBarButtonsToRemove": ["sendChartToCloud"],
+            "toImageButtonOptions": {"format": "png"},
+        },
+    )
+    return (
+        '<!DOCTYPE html><html lang="es"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; '
+        "script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; "
+        "font-src data:; connect-src 'none'; worker-src blob:;\">"
+        '<title>Mapa de desembarques</title></head><body>'
+        f"{contenido}</body></html>"
+    )

@@ -99,3 +99,64 @@ La batería local pasó 40 pruebas. La cobertura fue de 100 % en esquemas, 96 % 
 variables, 93 % en monitoreo y 83 % en pronóstico. El aviso de scikit-learn sobre
 la columna de veda corresponde a una variable sin observaciones durante el ajuste.
 [Informe de cobertura](../eval/cobertura_ml.json)
+
+## Visión artificial y mapas ampliados (Integrante 2)
+
+La visión se mantiene aislada en `src/vision/` y sus dependencias son opcionales.
+Sin ellas, la aplicación base y los módulos tabulares no requieren PyTorch ni
+ONNX Runtime. Sincroniza la extensión solo cuando se prepare el entorno de CV:
+
+```powershell
+uv sync --locked --extra vision
+uv run python -m src.vision.prepare
+uv run streamlit run app.py --server.address 127.0.0.1
+```
+
+El primer comando de preparación audita `data/raw/images/metadata.csv` y los
+archivos referenciados; genera integridad, SHA-256, pHash, candidatos de
+duplicado y resumen en `eval/vision/`. No elimina archivos ni descarga pesos.
+Con un inventario autorizado suficiente, crea `data/splits/vision_split.csv`
+agrupado por ejemplar y sesión. No agregues fotos al split hasta completar
+licencia/consentimiento, clase revisada y calidad evaluable.
+
+El entrenamiento requiere split con train/validation/test y metadatos
+autorizados. Se ejecuta desde Python con `src.vision.training.entrenar`; usa
+ResNet18 o EfficientNet-B0 y calibra temperatura solo sobre validation. El
+ajuste de hiperparámetros está disponible en:
+
+```powershell
+uv run python -m src.vision.tuning --architecture resnet18 --trials 12
+```
+
+La evaluación independiente se ejecuta con `python -m src.vision.evaluation`
+después de generar un checkpoint. Baselines están en `src.vision.baselines`;
+Grad-CAM en `src.vision.gradcam`; exportación/medición ONNX en
+`src.vision.export`. Los pesos de TorchVision u OpenCLIP pueden requerir una
+descarga explícita y aceptación de sus licencias; no se descargan al abrir la
+aplicación. El rechazo por confianza requiere fijar un riesgo máximo para el
+caso de uso y seleccionar umbral con validation; no existe umbral calibrado en
+este repositorio.
+
+Label Studio se configura con `configs/label_studio_vision.xml`; el manejo local
+de archivos está descrito en `docs/guia_anotacion_vision.md`. Las imágenes no se
+incluyen en Git por defecto. Registra procedencia, licencia y consentimiento en
+los metadatos antes de usar cualquier archivo.
+
+El panel **Visión** valida entrada, tamaño y decodificación, devuelve estados
+explícitos si el modelo falta, presenta top-k y confianza calibrada cuando hay
+checkpoint y permite inspeccionar Grad-CAM. **Laboratorio CV** solo presenta
+resultados persistidos disponibles. Actualmente no existen imágenes: el
+resumen del dataset informa cero filas y no hay modelo ni métricas de visión.
+
+El mapa existente incorpora descarga HTML/PNG local, animación temporal,
+comparación de dos puertos, vista 3D y límite departamental referencial. La única
+geometría regional es Piura; no soporta coropletas por puerto. Las vistas usan
+datos locales, pero no se ha ejecutado una prueba de aislamiento de red.
+
+## Modulo documental RAG (Integrante 3)
+
+Entorno base/corpus: `uv sync --extra corpus`. Preparar paginas: `uv run python -m src.rag.extraction`. Regenerar fragmentos: `uv run python -m src.rag.chunking` (300/500/800 tokens). Instalar adaptadores opcionales: `uv sync --extra rag`; definir `BIOMAR_LLM_PROVIDER` (`openai` u `ollama`), `BIOMAR_LLM_MODEL` y, solo para proveedor OpenAI, `OPENAI_API_KEY` fuera del repositorio. Construir Chroma y embeddings con `make index-rag` (en Windows sin GNU Make, ejecutar `uv run python -m src.rag.index`). La descarga de pesos puede requerir varios GB y GPU/CPU compatible.
+
+El corpus se encuentra en `data/corpus`, el manifest en `data/corpus/manifest.csv`, texto por pagina en `data/corpus_text/` y variantes de chunks en `data/corpus_chunks/`. Asistente muestra pasajes si no hay LLM. La verificacion comprueba cita literal, documento y pagina, no entailment semantico completo. No se indexa normativa actual; consulta regulatoria debe abstenerse. Ejecutar suite con `uv run pytest -q --basetemp=tests/.pytest-tmp` si el directorio temporal de Windows no permite lectura.
+
+Ver `docs/metodologia_rag.md`, `docs/datasheet_corpus.md`, `docs/analisis_riesgos_rag.md` y `docs/auditoria_integrante3.md` para alcance y limitaciones.

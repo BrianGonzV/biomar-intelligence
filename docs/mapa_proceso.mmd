@@ -1,0 +1,14 @@
+flowchart LR
+  subgraph DOCUMENTADO[Proceso real: pendiente de entrevista y validación]
+    A[Registro de información pesquera] --> B[Revisión por personal competente]
+    B --> C[Consulta de fuentes institucionales]
+  end
+  subgraph PROPUESTO[Flujo propuesto para prototipo, no procedimiento oficial]
+    D[Usuario formula consulta] --> E[Recuperador busca fragmentos por página]
+    E --> F{¿Evidencia suficiente?}
+    F -->|Sí| G[LLM redacta respuesta estructurada con citas]
+    F -->|No| H[Abstención y solicitud de fuente/especialista]
+    G --> I[Usuario verifica fuente original]
+    I --> J[Decisión humana independiente]
+  end
+  C -. fuentes públicas candidatas .-> E

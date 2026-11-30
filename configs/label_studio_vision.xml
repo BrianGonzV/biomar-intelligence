@@ -1,0 +1,27 @@
+<View>
+  <Image name="image" value="$image" zoom="true"/>
+  <Header value="Identifica la clase visible. Usa NO_IDENTIFICABLE si no hay rasgos suficientes."/>
+  <Choices name="species" toName="image" choice="single" showInLine="true">
+    <Choice value="POTA"/>
+    <Choice value="CONCHA_DE_ABANICO"/>
+    <Choice value="MERLUZA"/>
+    <Choice value="NO_IDENTIFICABLE"/>
+    <Choice value="PENDIENTE_REVISION"/>
+  </Choices>
+  <Choices name="angle" toName="image" choice="single" showInLine="true">
+    <Choice value="lateral"/><Choice value="dorsal"/><Choice value="head_detail"/>
+    <Choice value="fin_detail"/><Choice value="other"/>
+  </Choices>
+  <Choices name="lighting" toName="image" choice="single" showInLine="true">
+    <Choice value="diffuse"/><Choice value="mixed"/><Choice value="low"/><Choice value="glare"/>
+  </Choices>
+  <Choices name="quality" toName="image" choice="single" showInLine="true">
+    <Choice value="evaluable"/><Choice value="noevaluable"/>
+  </Choices>
+  <Choices name="quality_cause" toName="image" choice="multiple" showInLine="true">
+    <Choice value="blurred"/><Choice value="occluded"/><Choice value="cropped"/>
+    <Choice value="multiple_specimens"/><Choice value="poor_exposure"/><Choice value="low_resolution"/>
+    <Choice value="other"/>
+  </Choices>
+  <TextArea name="notes" toName="image" rows="2" placeholder="Evidencia visible o motivo de duda; no incluir datos personales."/>
+</View>

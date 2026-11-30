@@ -19,3 +19,17 @@ usa el agregado mensual de DIREPRO, con unidad TMB y fecha de corte visible.
 | 12 | Mapa de calor de error regional por especie y mes | ¿En qué especies y meses se equivoca más? | resultados en `eval/ml/` | Laboratorio ML |
 | 13 | Anomalía Niño 1+2 de NOAA junto al desembarque | ¿Qué asociación se observa en entrenamiento? | NOAA + agregado regional | Notebook EDA |
 | 14 | Mapa con marcadores de volumen observado | ¿Dónde se ubican los puntos con referencias geográficas? | agregado mensual, puntos DHN/INEI y ANA, límite IGN | Mapa |
+
+## Visión artificial y ampliaciones cartográficas (Integrante 2)
+
+| Visualización | Pregunta que responde | Variables | Estado |
+|---|---|---|---|
+| Vista previa y ficha de identificación | ¿Qué clase y top-k propone el modelo para esta foto? | especie, confianza calibrada, estado y advertencias | Pendiente de modelo y panel CV |
+| Superposición Grad-CAM con opacidad | ¿Qué regiones influyeron en el score del modelo? | imagen, heatmap y clase objetivo | Pendiente de checkpoint; no es explicación taxonómica |
+| Galería filtrable de errores | ¿Qué confusiones aparecen por ángulo o luz? | verdad adjudicada, predicción, confianza, ángulo e iluminación | Pendiente de test visual autorizado |
+| Matriz de confusión, fiabilidad y cobertura-riesgo | ¿Cómo se distribuyen errores y rechazos? | etiquetas, probabilidades calibradas y umbral | Funciones de cálculo en preparación; panel requiere resultados reales |
+| Comparación temporal de puertos | ¿Cómo cambian los volúmenes mensuales de dos puertos? | mes, puerto y TMB | Extensión del mapa existente |
+| Mapa local de volumen/serie | ¿Qué puntos tienen datos y cómo varía su volumen? | coordenadas con fuente, periodo, especie y TMB | Marcadores existentes; animación y vista 3D en desarrollo |
+| Coropleta | ¿Qué diferencia regional muestra la variable elegida? | total regional asociado a polígonos oficiales | Solo Piura tiene polígono en la capa actual; no permite comparar puertos como áreas |
+
+Todas las visualizaciones futuras deben conservar filtros, unidad, fecha de corte y procedencia; no asignar valor de desembarque a polígonos de puerto inexistentes.

@@ -11,6 +11,7 @@ dependencies = [
     "mlflow-skinny>=3.0",
     "openpyxl>=3.1.5",
     "optuna>=5.1.0",
+    "pillow>=11.0.0",
     "pandas>=3.1.1",
     "pandera>=0.36.0",
     "plotly>=7.2.0",
@@ -26,6 +27,27 @@ dependencies = [
     "statsmodels>=0.15.0",
     "streamlit>=1.67.0",
     "streamlit-aggrid>=1.2.1.post2",
+    "tiktoken>=0.9.0",
+]
+
+[project.optional-dependencies]
+vision = [
+    "albumentations>=1.4.24",
+    "onnx>=1.17.0",
+    "onnxruntime>=1.20.0",
+    "open-clip-torch>=2.26.1",
+    "torch>=2.6.0",
+    "torchvision>=0.21.0",
+]
+corpus = ["pymupdf>=1.26.0"]
+rag = [
+    "chromadb>=1.0.0",
+    "langchain>=1.0.0",
+    "langchain-core>=1.0.0",
+    "langchain-ollama>=1.0.0",
+    "langchain-openai>=1.0.0",
+    "pymupdf>=1.26.0",
+    "sentence-transformers>=4.0.0",
 ]
 
 [dependency-groups]

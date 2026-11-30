@@ -1,0 +1,6 @@
+﻿"case_id","category","image_id","input_path","expected_state","expected_behavior","actual_state","status","notes"
+"CV01","normal","","","ok","Top-k y confianza calibrada; requiere imagen real","","BLOQUEADO","No ejecutado: falta imagen autorizada y/o checkpoint; no hay evidencia real de agente."
+"CV02","dificil","","","noevaluable o ok","caso de ángulo difícil con etiqueta revisada","","BLOQUEADO","No ejecutado: falta imagen autorizada y/o checkpoint; no hay evidencia real de agente."
+"CV03","dificil","","","noevaluable o ok","iluminación deficiente anotada por persona","","BLOQUEADO","No ejecutado: falta imagen autorizada y/o checkpoint; no hay evidencia real de agente."
+"CV04","invalida","","","noevaluable","archivo corrupto/MIME erróneo rechazado con estado controlado","noevaluable","PARCIAL","Validado con pruebas unitarias de entrada corrupta y MIME; no es una ejecución del agente."
+"CV05","fuera_catalogo","","","fuerade_catalogo","rechazo sin asignar clase conocida; no es detector OOD validado","","BLOQUEADO","No ejecutado: falta imagen autorizada y/o checkpoint; no hay evidencia real de agente."

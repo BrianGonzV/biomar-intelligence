@@ -1,20 +1,34 @@
-# Auditoría de etiquetas visuales
+# Auditoría de etiquetas de visión
 
-**Estado: pendiente de datos y anotadores.** No hay imágenes ni anotaciones visuales en el repositorio. No se calculan Kappa, discrepancias ni tasa de adjudicación.
+**Estado: plantilla; no se han calculado resultados reales.** Relacionada con E1-P2-06 y E2-P2-02 del Plan Maestro v3. La existencia de este archivo y de `src/vision/acuerdo.py` no demuestra anotación doble, revisión de especialista ni un valor válido de κ.
 
-## Procedimiento planificado
+## Registro pendiente de completar con evidencia
 
-1. Congelar una muestra con `image_id` y metadatos, incluyendo por clase y condición fotográfica cuando el volumen lo permita.
-2. Dos anotadores trabajan independientemente y sin ver la decisión de la otra persona.
-3. Exportar las tareas de Label Studio en JSON, preservar la identidad seudonimizada del anotador y extraer resultados mediante `src/vision/annotations.py`.
-4. Calcular Cohen's Kappa para etiquetas nominales sobre imágenes con dos anotaciones completas usando `acuerdo_anotadores`; informar n, clases y política de exclusión.
-5. Registrar tabla de discrepancias por imagen, etiquetas iniciales, adjudicación, evidencia taxonómica y responsable de la resolución.
-6. Escalar identificaciones dudosas a especialista; no convertir desacuerdos no resueltos en etiqueta cierta.
+| Campo | Valor real |
+|---|---|
+| Fecha de exportación | Pendiente |
+| Plataforma y versión | Pendiente |
+| Versión de `configs/label_studio_vision.xml` | Pendiente |
+| Tamaño de muestra | Pendiente |
+| Anotador A (seudónimo) | Pendiente |
+| Anotador B (seudónimo) | Pendiente |
+| Criterio de selección de imágenes | Pendiente |
+| κ de Cohen para `taxon` | Pendiente |
+| Acuerdo observado | Pendiente |
+| Especialista que concilia | Pendiente |
 
-## Registro
+## Formato canónico para el cálculo
 
-| Fecha | Versión de clases | n doblemente anotado | Kappa | Discrepancias | Adjudicó | Evidencia |
-|---|---|---:|---:|---:|---|---|
-| — | — | — | No calculado | No disponible | — | No hay anotaciones |
+`data/plantillas/anotaciones_vision.csv` define cuatro columnas: `imagen_id`, `anotador_id_pseudonimo`, `ronda` y `taxon`. La exportación de cada anotador se conserva por separado; cada archivo debe contener un único anotador y una única ronda. Solo se permiten las clases del catálogo vigente y `no_identificable`.
 
-El valor de Kappa se calculará a partir de dos etiquetas independientes por imagen. Las etiquetas adjudicadas no deben sustituir las originales. La clase `PENDIENTE_REVISION` se excluye del entrenamiento hasta resolver la etiqueta; `NO_IDENTIFICABLE` debe reservarse para causas explícitas y consistentes.
+`calcular_acuerdo_taxonomico` rechaza imágenes duplicadas, anotadores iguales, conjuntos distintos, taxones ajenos al catálogo y muestras con una sola clase observada. Antes de conciliar, devuelve el acuerdo observado, κ y las discrepancias con sus dos propuestas. No modifica anotaciones ni selecciona una etiqueta final.
+
+## Protocolo de ejecución cuando existan datos
+
+1. Exportar ambas rondas antes de que un anotador vea la respuesta de la otra persona.
+2. Normalizar cada exportación al formato canónico sin incluir datos personales ni ubicaciones precisas.
+3. Verificar que ambas contienen el mismo conjunto de `imagen_id` y ejecutar la validación/cálculo.
+4. Adjuntar a esta auditoría el resultado, el tamaño de muestra, versiones de catálogo/interfaz y las rutas de las exportaciones originales según la política de almacenamiento acordada.
+5. Recién entonces revisar discrepancias con el especialista; conservar las rondas originales y crear una salida conciliada separada.
+
+No se define todavía un umbral de κ. Debe acordarse con el especialista según las consecuencias de confundir especies y documentarse antes de usar etiquetas para entrenar o evaluar un modelo.

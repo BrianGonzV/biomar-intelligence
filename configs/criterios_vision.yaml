@@ -1,0 +1,35 @@
+version: 1
+estado: borrador_pendiente_especialista
+catalogo: configs/clases.yaml
+etiqueta_rechazo: no_identificable
+metricas:
+  primaria: macro_f1
+  complementarias:
+    - macro_recall
+    - recall_por_clase
+    - matriz_confusion
+    - cobertura_rechazo
+    - riesgo_selectivo
+  estratos_obligatorios:
+    - angulo
+    - luz
+  intervalos_confianza: bootstrap_pendiente
+costos_ordinales:
+  - caso: entrada_fuera_catalogo_aceptada_como_especie
+    severidad: alta
+    consecuencia: Una identificación aparente puede inducir uso inapropiado de la salida.
+  - caso: especie_equivocada_aceptada
+    severidad: alta
+    consecuencia: Confunde la información biológica y requiere revisión humana.
+  - caso: ejemplar_identificable_rechazado
+    severidad: media
+    consecuencia: Reduce cobertura y deriva el caso a revisión, sin identificarlo erróneamente.
+  - caso: imagen_dificil_rechazada_correctamente
+    severidad: baja
+    consecuencia: Genera carga de revisión, pero preserva el principio de abstención.
+umbrales:
+  macro_f1_minimo: null
+  recall_minimo_por_clase: null
+  cobertura_rechazo_minima: null
+  riesgo_maximo: null
+  aprobacion_especialista: pendiente

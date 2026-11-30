@@ -10,6 +10,8 @@ from src.ui.dashboard_ml import (
     panel_filtros,
     pronostico,
 )
+from src.ui.dashboard_vision import laboratorio_vision, vision
+from src.ui.rag import asistente, limites_etica
 
 st.set_page_config(page_title="BioMar Intelligence", layout="wide")
 st.sidebar.title("BioMar Intelligence")
@@ -21,6 +23,10 @@ vistas = {
     "Laboratorio ML": laboratorio,
     "Mapa": mapa,
     "Escenario 2": escenario,
+    "Visión": vision,
+    "Laboratorio CV": laboratorio_vision,
+    "Asistente": asistente,
+    "Límites y ética": limites_etica,
 }
 seleccion = st.sidebar.radio("Panel", list(vistas), key="panel")
 vistas[seleccion](filtros, datos, corte)

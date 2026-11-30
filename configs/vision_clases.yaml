@@ -1,0 +1,40 @@
+# Propuesta técnica sin aprobación taxonómica. No usar como etiquetas confirmadas.
+version: 1
+estado: pendiente_revision_especialista
+idioma: es
+clases:
+  - id: POTA
+    nombre_comun: Pota
+    nombre_cientifico: Dosidicus gigas
+    referencia_taxonomica: https://www.marinespecies.org/aphia.php?id=342291&p=taxdetails
+    estado_taxonomico: propuesto
+    rasgos_diagnosticos: pendiente_de_fuente_taxonomica_y_especialista
+    especies_similares: pendiente_de_revision
+    casos_ambiguos: ejemplar juvenil, dañado, parcialmente oculto o sin caracteres diagnósticos visibles
+  - id: CONCHA_DE_ABANICO
+    nombre_comun: Concha de abanico
+    nombre_cientifico: Argopecten purpuratus
+    referencia_taxonomica: https://www.marinespecies.org/aphia.php?id=394269&p=taxdetails
+    estado_taxonomico: propuesto
+    rasgos_diagnosticos: pendiente_de_fuente_taxonomica_y_especialista
+    especies_similares: pendiente_de_revision
+    casos_ambiguos: valvas cerradas sin vista diagnóstica, ejemplar roto, juvenil o parcialmente oculto
+  - id: MERLUZA
+    nombre_comun: Merluza
+    nombre_cientifico: Merluccius peruanus
+    nombre_previamente_usado: Merluccius gayi peruanus
+    referencia_taxonomica: https://www.marinespecies.org/aphia.php?p=taxlist&tName=Merluccius
+    estado_taxonomico: propuesto
+    rasgos_diagnosticos: pendiente_de_fuente_taxonomica_y_especialista
+    especies_similares: pendiente_de_revision
+    casos_ambiguos: ejemplar juvenil, dañado, sin vista lateral completa o con caracteres ocultos
+  - id: NO_IDENTIFICABLE
+    nombre_comun: No identificable
+    nombre_cientifico: null
+    estado_taxonomico: clase_operativa_propuesta
+    rasgos_diagnosticos: imagen no evaluable o ejemplar sin caracteres visibles suficientes para una asignación responsable
+    especies_similares: []
+    casos_ambiguos: registrar causa como calidad, oclusion, angulo, multiples_ejemplares o desacuerdo
+
+# Una predicción de especie fuera de este catálogo se representa como estado
+# fuerade_catalogo; no se convierte automáticamente en una clase taxonómica.

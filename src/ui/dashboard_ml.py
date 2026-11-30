@@ -1,6 +1,7 @@
 """Componentes Streamlit que comparten filtros de desembarque y pronóstico."""
 
 import json
+from pathlib import Path
 
 import pandas as pd
 import plotly.express as px
@@ -11,6 +12,7 @@ from st_aggrid import AgGrid
 from src.core.escenario_ml import escenario_ml
 from src.data.monitoreo import AGREGADOS, Filtros, filtrar, generar_reporte_monitoreo
 from src.geo.loaders import LIMITE_PIURA, cargar_limites, cargar_puertos
+from src.geo.maps import mapa_puertos_png
 from src.ml.features import ESPECIES_OBJETIVO
 from src.ml.pronostico import (
     RAIZ,
@@ -270,46 +272,195 @@ def laboratorio(filtros, datos, corte):
 
 def mapa(filtros, datos, corte):
     st.header("Puntos de desembarque")
-    observados = (
-        filtrar(datos, filtros).groupby("puerto").toneladas.sum(min_count=1).dropna()
+    filtrado = filtrar(datos, filtros)
+    observados = filtrado.groupby("puerto").toneladas.sum(min_count=1).dropna()
+    geografia = cargar_puertos()
+    vista = st.selectbox(
+        "Vista cartogr?fica",
+        ["Marcadores", "Animaci?n mensual", "Columnas 3D", "Coropleta Piura"],
+        key="mapa_vista_integrante2",
     )
-    geografia = cargar_puertos().merge(observados.rename("TMB"), on="puerto")
-    if len(geografia):
-        fig = px.scatter(
-            geografia,
-            x="longitud",
-            y="latitud",
-            hover_name="puerto",
-            hover_data=["fuente_coordenadas"],
-            size="TMB",
-            labels={"longitud": "Longitud (°)", "latitud": "Latitud (°)"},
+    if vista == "Marcadores":
+        puntos = geografia.merge(observados.rename("TMB"), on="puerto")
+        if len(puntos):
+            fig = px.scatter(
+                puntos,
+                x="longitud",
+                y="latitud",
+                hover_name="puerto",
+                hover_data=["fuente_coordenadas"],
+                size="TMB",
+                labels={"longitud": "Longitud (?)", "latitud": "Latitud (?)"},
+                title="Volumen observado por punto de desembarque",
+            )
+            if LIMITE_PIURA.exists():
+                for borde in cargar_limites(LIMITE_PIURA).geometry.boundary.explode(
+                    index_parts=False
+                ):
+                    x, y = borde.xy
+                    fig.add_scatter(
+                        x=list(x),
+                        y=list(y),
+                        mode="lines",
+                        line={"color": "#748d96"},
+                        hoverinfo="skip",
+                        showlegend=False,
+                    )
+            fig.update_yaxes(scaleanchor="x", scaleratio=1)
+            st.plotly_chart(fig, width="stretch")
+            st.download_button(
+                "Descargar mapa interactivo HTML",
+                fig.to_html(include_plotlyjs=True, full_html=True),
+                "mapa_desembarques.html",
+                "text/html",
+                key="mapa_html",
+            )
+            st.download_button(
+                "Descargar mapa PNG",
+                mapa_puertos_png(puntos, LIMITE_PIURA),
+                "mapa_desembarques.png",
+                "image/png",
+                key="mapa_png",
+            )
+        else:
+            st.info(
+                "No hay puertos con coordenadas y observaciones para estos filtros."
+            )
+    elif vista == "Animaci?n mensual":
+        mensual = filtrado.groupby(["puerto", "fecha"], as_index=False).toneladas.sum(
+            min_count=1
         )
-        if LIMITE_PIURA.exists():
-            puntos = fig.data[0]
-            fig = go.Figure(layout=fig.layout)
-            for borde in cargar_limites(LIMITE_PIURA).geometry.boundary.explode(
-                index_parts=False
-            ):
-                x, y = borde.xy
-                fig.add_scatter(
-                    x=list(x),
-                    y=list(y),
-                    mode="lines",
-                    line={"color": "#748d96"},
-                    fill="toself",
-                    fillcolor="rgba(130, 164, 176, .16)",
-                    hoverinfo="skip",
-                    showlegend=False,
+        mensual = geografia.merge(mensual, on="puerto").dropna(subset=["toneladas"])
+        if mensual.fecha.nunique() > 1:
+            mensual["Mes"] = mensual.fecha.dt.strftime("%Y-%m")
+            fig = px.scatter(
+                mensual,
+                x="longitud",
+                y="latitud",
+                animation_frame="Mes",
+                animation_group="puerto",
+                size="toneladas",
+                color="puerto",
+                hover_name="puerto",
+                hover_data=["fuente_coordenadas"],
+                range_x=[-81.5, -79.5],
+                range_y=[-6.5, -3.3],
+                title="Volumen mensual observado por punto (sin tiles externos)",
+            )
+            fig.update_yaxes(scaleanchor="x", scaleratio=1)
+            st.plotly_chart(fig, width="stretch")
+        else:
+            st.info("La animaci?n necesita al menos dos meses con observaciones.")
+    elif vista == "Columnas 3D":
+        columnas = geografia.merge(observados.rename("TMB"), on="puerto")
+        if not columnas.empty:
+            import pydeck as pdk
+
+            capa = pdk.Layer(
+                "ColumnLayer",
+                data=columnas,
+                get_position="[longitud, latitud]",
+                get_elevation="TMB",
+                elevation_scale=1,
+                radius=350,
+                get_fill_color="[2, 125, 120, 190]",
+                pickable=True,
+                auto_highlight=True,
+            )
+            centro = [float(columnas.longitud.mean()), float(columnas.latitud.mean())]
+            vista_inicial = pdk.ViewState(
+                longitude=centro[0], latitude=centro[1], zoom=7, pitch=45, bearing=0
+            )
+            st.pydeck_chart(
+                pdk.Deck(
+                    layers=[capa],
+                    initial_view_state=vista_inicial,
+                    map_style=None,
+                    tooltip={
+                        "text": "{puerto}\nTMB: {TMB}\nFuente: {fuente_coordenadas}"
+                    },
                 )
-            fig.add_trace(puntos)
-        fig.update_yaxes(scaleanchor="x", scaleratio=1)
-        st.plotly_chart(fig, width="stretch")
+            )
+            st.caption("Columnas locales sin mapa base remoto; elevaci?n en TMB.")
+        else:
+            st.info("No hay ubicaciones verificadas con volumen para estos filtros.")
+    else:
+        if LIMITE_PIURA.exists() and not filtrado.empty:
+            geojson = json.loads(Path(LIMITE_PIURA).read_text(encoding="utf-8"))
+            total_region = float(filtrado.toneladas.sum(min_count=1))
+            fig = go.Figure(
+                go.Choropleth(
+                    geojson=geojson,
+                    locations=["PIURA"],
+                    z=[total_region],
+                    featureidkey="properties.NOMBDEP",
+                    colorscale="Teal",
+                    colorbar_title="TMB",
+                    marker_line_color="#536f79",
+                    hovertemplate="Piura<br>%{z:,.1f} TMB<extra></extra>",
+                )
+            )
+            puntos = geografia.merge(observados.rename("TMB"), on="puerto")
+            if len(puntos):
+                fig.add_trace(
+                    go.Scattergeo(
+                        lon=puntos.longitud,
+                        lat=puntos.latitud,
+                        text=puntos.puerto,
+                        customdata=puntos[["TMB", "fuente_coordenadas"]],
+                        mode="markers",
+                        marker={"size": 9, "color": "#102d3a"},
+                        hovertemplate="%{text}<br>%{customdata[0]:,.1f} TMB<br>%{customdata[1]}<extra></extra>",
+                        name="Puntos con coordenadas",
+                    )
+                )
+            fig.update_geos(
+                fitbounds="locations",
+                visible=True,
+                showland=True,
+                landcolor="#f2f6f7",
+                showcountries=False,
+            )
+            fig.update_layout(title="Desembarque agregado en el departamento de Piura")
+            st.plotly_chart(fig, width="stretch")
+            st.caption(
+                "La capa disponible tiene un ?nico pol?gono departamental; no permite comparar puertos como ?reas."
+            )
+        else:
+            st.info("No se puede crear la coropleta sin GeoJSON local y observaciones.")
+
     faltantes = observados.index.difference(geografia.puerto)
     if len(faltantes):
-        st.caption("En la tabla también figuran puntos sin coordenadas verificadas.")
+        st.caption("En la tabla tambi?n figuran puntos sin coordenadas verificadas.")
     st.dataframe(observados.rename("TMB"))
+    puertos_disponibles = sorted(filtrado.puerto.dropna().unique())
+    if len(puertos_disponibles) >= 2:
+        with st.expander("Comparar dos puertos"):
+            seleccionados = st.multiselect(
+                "Puertos a comparar",
+                puertos_disponibles,
+                default=puertos_disponibles[:2],
+                max_selections=2,
+                key="mapa_comparacion_puertos",
+            )
+            if len(seleccionados) == 2:
+                comparacion = filtrado[filtrado.puerto.isin(seleccionados)]
+                comparacion = comparacion.groupby(
+                    ["fecha", "puerto"], as_index=False
+                ).toneladas.sum(min_count=1)
+                st.plotly_chart(
+                    px.line(
+                        comparacion,
+                        x="fecha",
+                        y="toneladas",
+                        color="puerto",
+                        markers=True,
+                        title="Serie mensual por puerto",
+                    ),
+                    width="stretch",
+                )
     st.caption(
-        f"DIREPRO Piura · hasta {corte}. Coordenadas citadas en la capa de puntos."
+        f"DIREPRO Piura ? hasta {corte}. Coordenadas citadas en la capa de puntos."
     )
 
 

@@ -26,6 +26,7 @@ COLUMNAS = [
     "license",
     "consent_status",
     "capture_date",
+    "capture_date_source",
     "image_quality",
     "annotation_status",
     "quality_note",
@@ -100,6 +101,7 @@ def crear_metadata_candidata(
                     "license": row.get("license", "").strip() or "unknown",
                     "consent_status": "pending",
                     "capture_date": "",
+                    "capture_date_source": "",
                     "image_quality": "pending",
                     "annotation_status": "pending",
                     "quality_note": (

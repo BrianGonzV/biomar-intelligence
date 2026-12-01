@@ -17,6 +17,7 @@ from src.ui.dashboard_ml import (
 from src.ui.dashboard_vision import laboratorio_vision, vision
 from src.ui.rag import asistente, limites_etica
 from src.ui.session import sesion_expirada
+from src.ui.tabular_form import formulario_datos
 
 st.set_page_config(page_title="BioMar Intelligence", layout="wide")
 
@@ -73,6 +74,7 @@ if st.session_state.pop("biomar_sesion_reiniciada", False):
 st.title("BioMar Intelligence")
 filtros, datos, corte = panel_filtros()
 vistas = {
+    "Ingreso tabular (RF1)": formulario_datos,
     "Desembarques": desembarques,
     "Pronóstico": pronostico,
     "Laboratorio ML": laboratorio,
@@ -87,6 +89,7 @@ vistas = {
 }
 seleccion = st.sidebar.radio("Panel", list(vistas), key="panel")
 if datos is None and seleccion not in {
+    "Ingreso tabular (RF1)",
     "Agente integrado",
     "Visión",
     "Laboratorio CV",

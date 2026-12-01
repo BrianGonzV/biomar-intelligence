@@ -19,6 +19,10 @@ proyecto original.
 
 ## Vistas principales
 
+- **Ingreso tabular (RF1):** valida un registro mensual con el esquema Pandera.
+  Los campos de año, mes y toneladas respetan sus rangos; el volumen puede
+  marcarse como faltante y la unidad indicada es TMB. El registro validado se
+  puede descargar como CSV, pero no se guarda automáticamente en el dataset.
 - **Desembarques:** observaciones mensuales y resúmenes para los filtros.
 - **Pronóstico:** estimación regional experimental, baseline e intervalos.
 - **Laboratorio ML:** métricas del test y limitaciones del modelo.
@@ -28,7 +32,11 @@ proyecto original.
 - **Visión:** acepta JPG/JPEG, PNG y WebP hasta 20 MB. Propone una de cuatro
   especies o se abstiene. `NO_IDENTIFICABLE` es abstención, no una clase
   entrenada ni detección OOD validada. Consulta la confianza, las alternativas y
-  Grad-CAM como apoyo, nunca como confirmación taxonómica.
+  Grad-CAM como apoyo, nunca como confirmación taxonómica. Las fechas disponibles
+  proceden de `eventDate` de GBIF y son fechas de observación, no necesariamente
+  la fecha exacta de la fotografía. En el conjunto de demo, 357 de 376 imágenes
+  tienen fecha; las 19 restantes no se completan artificialmente. Solo imágenes
+  con fecha, licencia admisible, calidad y curación confirmadas entran al split.
 - **Agente integrado:** permite foto opcional, especie manual, puerto y mes.
   Ejecuta herramientas locales y detiene el flujo para revisión humana. La
   persona puede aprobar, corregir especie o rechazar; una corrección vuelve a
@@ -36,20 +44,33 @@ proyecto original.
   aprobación real de usuario.
 - **Asistente:** en modo demo offline muestra pasajes recuperados, no redacta
   una respuesta LLM. Si no hay proveedor configurado, muestra los pasajes y
-  avisa que no generó respuesta. No uses el texto recuperado como norma vigente.
+  avisa que no generó respuesta. El corte usa puntaje BM25 y está activo en modo
+  demostración: maximiza recuperación, pero sus etiquetas no tienen verificación
+  humana independiente. La app muestra esta advertencia; no uses el texto
+  recuperado como norma vigente ni presentes el umbral como validación de
+  producción.
 - **Límites y ética:** alcance y advertencias del prototipo.
 
 ## Interpretar resultados
 
-La clasificación visual alcanzó macro-F1 0,824 en test (72 imágenes); el test
-incluye solo cinco jureles y las etiquetas esperan revisión taxonómica
-especializada. El pronóstico tabular es regional para Piura, no un pronóstico
-del puerto. Lee los intervalos y advertencias junto con la predicción; no uses
-el prototipo para cuotas, fiscalización, sanciones ni decisiones comerciales.
+El checkpoint que carga la interfaz conserva su evaluación histórica de
+macro-F1 0,824 sobre 72 imágenes. La experimentación más reciente usa otro split
+(207/69/69): embeddings ResNet18 congelados obtuvieron macro-F1 0,839 en
+validación y 0,838 en test; el candidato fine-tuned balanceado obtuvo 0,665 en
+validación y 0,757 en test usando el mismo preprocesamiento de inferencia, por lo
+que no fue seleccionado sobre el baseline. No compares resultados de splits
+distintos. Las etiquetas esperan revisión taxonómica especializada. El
+pronóstico tabular es regional para Piura, no un pronóstico del puerto. Lee los
+intervalos y advertencias junto con la predicción; no uses el prototipo para
+cuotas, fiscalización, sanciones ni decisiones comerciales.
 
 Las fuentes RAG pueden ser incompletas o no corresponder al taxón consultado.
-Abre el documento y comprueba la página antes de repetir una afirmación. Sin
-proveedor LLM, la app no genera una respuesta conversacional.
+En el benchmark de recuperación, el corte acepta 13/13 preguntas con soporte y
+rechaza solo 2/7 casos sin soporte (los otros 5 superan el corte). No es una
+evaluación de respuestas completas ni de guardrails de extremo a extremo; estos
+se aplican por separado antes de recuperar. Abre el documento y comprueba la
+página antes de repetir una afirmación. Sin proveedor LLM, la app no genera una
+respuesta conversacional.
 
 ## Incidencias frecuentes
 

@@ -117,6 +117,7 @@ def ejecutar_benchmark(
         "limitations": [
             "Las métricas de ranking dependen de expected_chunks y sus etiquetas no están verificadas.",
             "El rechazo semántico no está calibrado; el indicador de respaldo denso solo detecta si hubo resultados.",
+            "Este benchmark no aplica los guardrails de dominio, inyección ni autoridad previos al retrieval.",
             "No se ejecutaron respuestas con/sin LLM, exactitud de citas ni revisión manual.",
         ],
     }

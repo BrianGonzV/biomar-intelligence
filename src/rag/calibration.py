@@ -1,4 +1,4 @@
-"""Recomienda un umbral de relevancia desde casos revisados por una persona."""
+"""Recomienda un umbral de relevancia desde casos con revisión atribuible."""
 
 from __future__ import annotations
 
@@ -39,9 +39,16 @@ def cargar_casos_revisados(path: Path) -> list[dict[str, Any]]:
     return rows
 
 
-def recomendar_umbral(retriever: Any, cases: list[dict[str, Any]]) -> dict[str, Any]:
+def recomendar_umbral(
+    retriever: Any,
+    cases: list[dict[str, Any]],
+    *,
+    objective: str = "balanced_accuracy",
+) -> dict[str, Any]:
     if not cases:
         raise ValueError("Se requiere al menos un caso de calibración revisado.")
+    if objective not in {"balanced_accuracy", "sensitivity"}:
+        raise ValueError("objective debe ser balanced_accuracy o sensitivity.")
     scores = []
     labels = []
     ids = []
@@ -49,12 +56,18 @@ def recomendar_umbral(retriever: Any, cases: list[dict[str, Any]]) -> dict[str, 
         result = retriever.search(case["question"])
         candidates = result.get("candidates") or result.get("results") or []
         top = candidates[0] if candidates else {}
-        score = top.get("rrf_score", top.get("retrieval_score", 0.0))
+        score = result.get("threshold_score")
+        if score is None:
+            score = top.get("rrf_score", top.get("retrieval_score", 0.0))
         scores.append(float(score or 0.0))
         labels.append(case["expected_support"].strip().lower() == "true")
         ids.append(case.get("question_id", ""))
     if len(set(labels)) != 2:
         raise ValueError("La calibración requiere casos positivos y negativos revisados.")
+    labels_independently_verified = all(
+        str(case.get("labels_independently_verified", "")).strip().lower() == "true"
+        for case in cases
+    )
 
     candidates = sorted(set(scores))
     thresholds = [0.0, *candidates, math.nextafter(max(candidates), math.inf)]
@@ -77,22 +90,37 @@ def recomendar_umbral(retriever: Any, cases: list[dict[str, Any]]) -> dict[str, 
             "fp": fp,
             "fn": fn,
         }
-        if best is None or (
+        current_key = (
             summary["balanced_accuracy"],
             summary["specificity"],
             threshold,
-        ) > (
+        )
+        best_key = (
             best["balanced_accuracy"],
             best["specificity"],
             best["threshold"],
-        ):
+        ) if best is not None else None
+        if objective == "sensitivity":
+            current_key = (summary["sensitivity"], summary["specificity"], threshold)
+            best_key = (
+                best["sensitivity"],
+                best["specificity"],
+                best["threshold"],
+            ) if best is not None else None
+        if best is None or current_key > best_key:
             best = summary
     return {
         "generated_at": datetime.now(UTC).isoformat(),
         "n_cases": len(cases),
+        "objective": objective,
+        "score_type": "bm25",
         "reviewers": sorted({case["reviewed_by"].strip() for case in cases}),
+        "labels_independently_verified": labels_independently_verified,
+        "demo_only": not labels_independently_verified,
         "recommendation_only": True,
-        "must_not_be_applied_without_independent_validation": True,
+        "must_not_be_applied_without_independent_validation": (
+            not labels_independently_verified
+        ),
         "selected": best,
         "case_scores": [
             {
@@ -111,10 +139,19 @@ def main() -> None:
     parser.add_argument("--chunks", type=Path, default=CHUNKS_PATH)
     parser.add_argument("--output", type=Path, default=OUTPUT_PATH)
     parser.add_argument("--dense", action="store_true")
+    parser.add_argument(
+        "--objective",
+        choices=["balanced_accuracy", "sensitivity"],
+        default="balanced_accuracy",
+    )
     args = parser.parse_args()
     chunks = cargar_chunks(args.chunks)
     retriever, warning, _ = crear_retriever_local(chunks, dense=args.dense)
-    result = recomendar_umbral(retriever, cargar_casos_revisados(args.cases))
+    result = recomendar_umbral(
+        retriever,
+        cargar_casos_revisados(args.cases),
+        objective=args.objective,
+    )
     result["retrieval_warning"] = warning
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(

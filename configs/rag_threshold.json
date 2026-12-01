@@ -1,7 +1,11 @@
 {
-  "status": "pending",
-  "threshold": null,
+  "status": "demo",
+  "threshold": 9.369467991298631,
+  "score_type": "bm25",
+  "selection_policy": "max_sensitivity_for_demo",
+  "demo_only": true,
+  "labels_verified": false,
   "reviewed_by": "",
   "reviewed_at": "",
-  "calibration_report": ""
+  "calibration_report": "eval/rag_threshold_recommendation.json"
 }

@@ -44,17 +44,31 @@ def cargar_umbral_aprobado(
     if not path.is_file():
         return None, "Umbral RAG pendiente de calibración y aprobación humana."
     config = json.loads(path.read_text(encoding="utf-8"))
-    if (
-        config.get("status") != "approved"
-        or not config.get("reviewed_by")
-        or not config.get("reviewed_at")
-        or config.get("threshold") is None
-    ):
+    status = config.get("status")
+    demo_only = (
+        status == "demo"
+        and config.get("demo_only") is True
+        and config.get("labels_verified") is False
+    )
+    approved = (
+        status == "approved"
+        and bool(config.get("reviewed_by"))
+        and bool(config.get("reviewed_at"))
+    )
+    if not (approved or demo_only) or config.get("threshold") is None:
         return None, "Umbral RAG pendiente de calibración y aprobación humana."
+    if config.get("score_type", "bm25") != "bm25":
+        raise ValueError("El umbral RAG debe usar la métrica BM25.")
     threshold = float(config["threshold"])
     if not math.isfinite(threshold) or threshold < 0:
         raise ValueError("El umbral RAG debe ser finito y no negativo.")
-    return threshold, None
+    warning = (
+        "Umbral RAG de demostración activo; sus etiquetas no tienen validación "
+        "humana independiente."
+        if demo_only
+        else None
+    )
+    return threshold, warning
 
 
 def crear_retriever_local(

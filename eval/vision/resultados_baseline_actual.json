@@ -1,0 +1,108 @@
+{
+  "model_id": "resnet18-frozen-embeddings-logreg-current-split",
+  "architecture": "resnet18",
+  "n_test": 69,
+  "checkpoint_status": "benchmark reference; no current-split checkpoint exported",
+  "metrics": {
+    "n": 69,
+    "clases": [
+      "CONCHA_DE_ABANICO",
+      "JUREL",
+      "MERLUZA",
+      "POTA"
+    ],
+    "accuracy": 0.927536231884058,
+    "macro_f1": 0.8383771929824562,
+    "precision_macro": 0.9011904761904762,
+    "recall_por_especie": [
+      1.0,
+      0.5,
+      0.7777777777777778,
+      1.0
+    ],
+    "classification_report": {
+      "CONCHA_DE_ABANICO": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1-score": 1.0,
+        "support": 35.0
+      },
+      "JUREL": {
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1-score": 0.6666666666666666,
+        "support": 6.0
+      },
+      "MERLUZA": {
+        "precision": 0.7,
+        "recall": 0.7777777777777778,
+        "f1-score": 0.7368421052631579,
+        "support": 9.0
+      },
+      "POTA": {
+        "precision": 0.9047619047619048,
+        "recall": 1.0,
+        "f1-score": 0.95,
+        "support": 19.0
+      },
+      "accuracy": 0.927536231884058,
+      "macro avg": {
+        "precision": 0.9011904761904762,
+        "recall": 0.8194444444444444,
+        "f1-score": 0.8383771929824562,
+        "support": 69.0
+      },
+      "weighted avg": {
+        "precision": 0.9346445824706694,
+        "recall": 0.927536231884058,
+        "f1-score": 0.9229214340198322,
+        "support": 69.0
+      }
+    },
+    "matriz_confusion": [
+      [
+        35,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        3,
+        3,
+        0
+      ],
+      [
+        0,
+        0,
+        7,
+        2
+      ],
+      [
+        0,
+        0,
+        0,
+        19
+      ]
+    ],
+    "macro_f1_bootstrap_ic95": [
+      0.6267656489989492,
+      0.9769306418219462
+    ],
+    "bootstrap_unit": "group_id",
+    "por_angle": {
+      "unknown": {
+        "n": 69,
+        "accuracy": 0.927536231884058,
+        "macro_f1": 0.8383771929824562
+      }
+    },
+    "por_lighting": {
+      "unknown": {
+        "n": 69,
+        "accuracy": 0.927536231884058,
+        "macro_f1": 0.8383771929824562
+      }
+    }
+  }
+}

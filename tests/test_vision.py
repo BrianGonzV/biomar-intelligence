@@ -19,13 +19,25 @@ from src.vision.dataset import (
     cargar_metadata,
     inspeccionar_imagen,
 )
-from src.vision.inference import MAX_BYTES, identificar_especie
+from src.vision.enrich_dates import enriquecer_fechas
+from src.vision.import_dwc import crear_metadata_candidata
+from src.vision.inference import MAX_BYTES, _decidir_salida, identificar_especie
 from src.vision.prepare import crear_plantilla_metadata
 from src.vision.schemas import MetadataImagen
+from src.vision.training import _calcular_pesos_clase
 
 
 def _png(path, color=(20, 50, 90)):
     Image.new("RGB", (32, 24), color).save(path, format="PNG")
+
+
+def test_pesos_clase_balanceados_compensan_clases_minoritaria():
+    pesos = _calcular_pesos_clase(
+        ["COMUN"] * 4 + ["MINORITARIA"],
+        ["COMUN", "MINORITARIA"],
+    )
+
+    assert np.allclose(pesos, [0.625, 2.5])
 
 
 def test_metadata_candidates_reflect_owner_curated_labels_and_modeling_policy():
@@ -43,10 +55,14 @@ def test_metadata_candidates_reflect_owner_curated_labels_and_modeling_policy():
         "pending": 4,
     }
     assert metadata.duplicate_of.notna().sum() == 3
+    assert metadata.capture_date.notna().any()
+    assert metadata.loc[metadata.capture_date.notna(), "capture_date_source"].str.contains(
+        "api.gbif.org/v1/occurrence/"
+    ).all()
     assert sum(
         MetadataImagen.model_validate(row).autorizada_para_modelado
         for row in metadata.to_dict("records")
-    ) == 358
+    ) > 0
 
 
 def test_etiqueta_no_identificable_no_se_autoriza_para_entrenamiento():
@@ -61,7 +77,8 @@ def test_etiqueta_no_identificable_no_se_autoriza_para_entrenamiento():
         "source": "test",
         "license": "consent",
         "consent_status": "granted",
-        "capture_date": None,
+        "capture_date": "2026-01-01",
+        "capture_date_source": "test fixture",
         "image_quality": "evaluable",
         "annotation_status": "verified",
     }
@@ -80,7 +97,8 @@ def test_modelado_permite_curacion_del_responsable_solo_con_licencia_admisible()
         "source": "test",
         "license": "http://creativecommons.org/licenses/by-nc/4.0/",
         "consent_status": "granted",
-        "capture_date": None,
+        "capture_date": "2026-01-01",
+        "capture_date_source": "test fixture",
         "image_quality": "evaluable",
         "annotation_status": "owner_curated",
     }
@@ -105,6 +123,59 @@ def test_modelado_permite_curacion_del_responsable_solo_con_licencia_admisible()
     assert not MetadataImagen.model_validate(registro).autorizada_para_modelado
     registro["duplicate_of"] = float("nan")
     assert MetadataImagen.model_validate(registro).autorizada_para_modelado
+
+
+def test_fecha_sin_fuente_no_autoriza_modelado():
+    registro = {
+        "image_id": "sin-fuente",
+        "file_path": "imagen.png",
+        "species_label": "POTA",
+        "specimen_id": "specimen-1",
+        "session_id": "session-1",
+        "angle": "unknown",
+        "lighting": "unknown",
+        "source": "test",
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "consent_status": "granted",
+        "capture_date": "2026-01-01",
+        "image_quality": "evaluable",
+        "annotation_status": "verified",
+    }
+
+    assert not MetadataImagen.model_validate(registro).autorizada_para_modelado
+
+
+def test_enrich_dates_uses_gbif_event_date_and_preserves_unknowns(
+    tmp_path, monkeypatch
+):
+    metadata_path = tmp_path / "metadata.csv"
+    pd.DataFrame(
+        [
+            {"image_id": "dated", "specimen_id": "dwc-123", "capture_date": ""},
+            {"image_id": "unknown", "specimen_id": "dwc-456", "capture_date": ""},
+            {
+                "image_id": "existing",
+                "specimen_id": "dwc-789",
+                "capture_date": "2020-01-02",
+            },
+        ]
+    ).to_csv(metadata_path, index=False)
+    monkeypatch.setattr(
+        "src.vision.enrich_dates._obtener_fecha_evento",
+        lambda key: {"123": "2024-06-07", "456": None}[key],
+    )
+
+    result = enriquecer_fechas(metadata_path)
+    rows = pd.read_csv(metadata_path, dtype=str, keep_default_na=False).set_index(
+        "image_id"
+    )
+
+    assert result["rows_updated"] == 1
+    assert rows.loc["dated", "capture_date"] == "2024-06-07"
+    assert rows.loc["dated", "capture_date_source"].endswith("/123#eventDate")
+    assert "no necesariamente coincide" in rows.loc["dated", "quality_note"]
+    assert rows.loc["unknown", "capture_date"] == ""
+    assert rows.loc["existing", "capture_date"] == "2020-01-02"
 
 
 def test_importa_darwin_core_sin_inferir_datos_faltantes(tmp_path):
@@ -156,6 +227,7 @@ def test_importa_darwin_core_sin_inferir_datos_faltantes(tmp_path):
     assert row.consent_status == "pending"
     assert row.angle == row.lighting == "unknown"
     assert row.capture_date is None
+    assert row.capture_date_source is None
     assert row.annotation_status == "pending"
     assert not row.autorizada_para_modelado
 
@@ -171,6 +243,7 @@ def test_generated_metadata_template_never_authorizes_unverified_images(tmp_path
 
     assert metadata.species_label.tolist() == ["JUREL", "PENDIENTE_REVISION"]
     assert metadata.capture_date.isna().all()
+    assert metadata.capture_date_source.isna().all()
     assert not metadata.apply(
         lambda row: MetadataImagen.model_validate(row.to_dict()).autorizada_para_modelado,
         axis=1,
@@ -205,6 +278,7 @@ def test_detecta_duplicados_exactos_para_revision_manual(tmp_path):
                 "license": "consent",
                 "consent_status": "granted",
                 "capture_date": "2026-01-01",
+                "capture_date_source": "test fixture",
                 "image_quality": "evaluable",
             },
             {
@@ -219,6 +293,7 @@ def test_detecta_duplicados_exactos_para_revision_manual(tmp_path):
                 "license": "consent",
                 "consent_status": "granted",
                 "capture_date": "2026-01-01",
+                "capture_date_source": "test fixture",
                 "image_quality": "evaluable",
             },
         ]

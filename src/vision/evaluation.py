@@ -146,6 +146,72 @@ def evaluar_predicciones(
     return metricas
 
 
+def evaluar_abstencion_ood(
+    tabla: pd.DataFrame,
+    *,
+    prob_cols: list[str],
+    umbral_rechazo: float,
+    y_true: str = "species_label",
+) -> dict:
+    """Mide rechazo por confianza en ejemplos conocidos y fuera del catálogo."""
+    etiqueta_ood = "NO_IDENTIFICABLE"
+    if tabla.empty or y_true not in tabla:
+        raise ValueError("Se requiere un conjunto etiquetado de evaluación OOD.")
+    if not 0 <= umbral_rechazo <= 1:
+        raise ValueError("umbral_rechazo debe estar entre 0 y 1.")
+    if not prob_cols or any(col not in tabla for col in prob_cols):
+        raise ValueError("Se requieren columnas de probabilidad para las clases.")
+    if any(not col.startswith("prob__") for col in prob_cols):
+        raise ValueError("Las columnas de probabilidad deben usar el prefijo 'prob__'.")
+    clases = [col.removeprefix("prob__") for col in prob_cols]
+    if len(set(clases)) != len(clases) or etiqueta_ood in clases:
+        raise ValueError("Las probabilidades deben identificar clases del catálogo únicas.")
+
+    etiquetas = tabla[y_true].astype(str).to_numpy()
+    fuera_catalogo = etiquetas == etiqueta_ood
+    dentro_catalogo = ~fuera_catalogo
+    if not fuera_catalogo.any() or not dentro_catalogo.any():
+        raise ValueError(
+            "El conjunto debe incluir ejemplos conocidos y etiquetados "
+            "NO_IDENTIFICABLE fuera del catálogo."
+        )
+    desconocidas = set(etiquetas) - set(clases) - {etiqueta_ood}
+    if desconocidas:
+        raise ValueError(
+            "Etiquetas reales no reconocidas; use las clases del modelo o "
+            "NO_IDENTIFICABLE para los ejemplos OOD: "
+            + ", ".join(sorted(desconocidas))
+        )
+
+    probabilidades = tabla[prob_cols].to_numpy(dtype=float)
+    if not np.isfinite(probabilidades).all() or (
+        (probabilidades < 0) | (probabilidades > 1)
+    ).any():
+        raise ValueError("Las probabilidades deben ser finitas y estar entre 0 y 1.")
+    rechazadas = probabilidades.max(axis=1) < umbral_rechazo
+    ood_rechazadas = int((fuera_catalogo & rechazadas).sum())
+    ood_aceptadas = int((fuera_catalogo & ~rechazadas).sum())
+    conocidas_rechazadas = int((dentro_catalogo & rechazadas).sum())
+    conocidas_aceptadas = int((dentro_catalogo & ~rechazadas).sum())
+    total_rechazadas = ood_rechazadas + conocidas_rechazadas
+    return {
+        "metodo": "rechazo si la máxima probabilidad es menor que el umbral",
+        "umbral": float(umbral_rechazo),
+        "n_ood": int(fuera_catalogo.sum()),
+        "n_conocidas": int(dentro_catalogo.sum()),
+        "ood_rechazadas": ood_rechazadas,
+        "ood_aceptadas_indebidamente": ood_aceptadas,
+        "sensibilidad_ood": ood_rechazadas / int(fuera_catalogo.sum()),
+        "tasa_aceptacion_indebida_ood": ood_aceptadas / int(fuera_catalogo.sum()),
+        "conocidas_rechazadas": conocidas_rechazadas,
+        "conocidas_aceptadas": conocidas_aceptadas,
+        "cobertura_conocidas": conocidas_aceptadas / int(dentro_catalogo.sum()),
+        "precision_abstencion": (
+            ood_rechazadas / total_rechazadas if total_rechazadas else None
+        ),
+    }
+
+
 def guardar_resultados(predicciones: pd.DataFrame, salida: Path, **kwargs) -> dict:
     resultado = evaluar_predicciones(predicciones, **kwargs)
     destino = Path(salida)
@@ -163,6 +229,7 @@ def evaluar_checkpoint(
     checkpoint: Path,
     *,
     salida: Path | None = None,
+    ood_metadata: pd.DataFrame | None = None,
 ) -> dict:
     """Aplica checkpoint al test congelado y guarda resultados reproducibles."""
     import torch
@@ -223,6 +290,44 @@ def evaluar_checkpoint(
     metricas = evaluar_predicciones(
         tabla, prob_cols=prob_cols, umbral_rechazo=paquete.get("threshold")
     )
+    predicciones_ood = None
+    if ood_metadata is not None:
+        requeridas_ood = {"image_id", "file_path", "species_label"}
+        if not requeridas_ood.issubset(ood_metadata.columns):
+            raise ValueError(
+                "El metadata OOD requiere image_id, file_path y species_label."
+            )
+        if ood_metadata.empty or not ood_metadata.species_label.eq(
+            "NO_IDENTIFICABLE"
+        ).all():
+            raise ValueError(
+                "El conjunto OOD debe contener imágenes etiquetadas NO_IDENTIFICABLE."
+            )
+        if paquete.get("threshold") is None:
+            raise ValueError(
+                "La evaluación OOD requiere un umbral de rechazo calibrado."
+            )
+        predicciones_ood = []
+        for fila in ood_metadata.itertuples(index=False):
+            with Image.open(Path(raiz) / fila.file_path) as im:
+                tensor = preprocess(im.convert("RGB")).unsqueeze(0)
+            with torch.inference_mode():
+                logits = modelo(tensor).cpu().numpy()
+            p = softmax(logits, float(paquete["temperature"]))[0]
+            registro = {
+                "image_id": fila.image_id,
+                "species_label": fila.species_label,
+            }
+            registro.update(
+                {f"prob__{c}": float(v) for c, v in zip(paquete["classes"], p)}
+            )
+            predicciones_ood.append(registro)
+        tabla_ood = pd.DataFrame(predicciones_ood)
+        metricas["abstencion_ood"] = evaluar_abstencion_ood(
+            pd.concat([tabla, tabla_ood], ignore_index=True),
+            prob_cols=prob_cols,
+            umbral_rechazo=float(paquete["threshold"]),
+        )
     digest = hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest()
     resultado = {
         "model_id": paquete.get("model_id"),
@@ -240,6 +345,10 @@ def evaluar_checkpoint(
             json.dumps(resultado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
         )
         tabla.to_csv(salida.with_name("predicciones_test.csv"), index=False)
+        if predicciones_ood is not None:
+            pd.DataFrame(predicciones_ood).to_csv(
+                salida.with_name("predicciones_ood.csv"), index=False
+            )
     return resultado
 
 
@@ -253,6 +362,11 @@ def main():
     )
     parser.add_argument("--imagenes", type=Path, default=Path("data/raw/images"))
     parser.add_argument("--modelo", type=Path, default=Path("eval/vision/modelo.pt"))
+    parser.add_argument(
+        "--ood-metadata",
+        type=Path,
+        help="CSV externo etiquetado NO_IDENTIFICABLE con image_id y file_path.",
+    )
     parser.add_argument(
         "--salida", type=Path, default=Path("eval/vision/resultados.json")
     )
@@ -281,6 +395,9 @@ def main():
         args.imagenes,
         args.modelo,
         salida=args.salida,
+        ood_metadata=(
+            pd.read_csv(args.ood_metadata) if args.ood_metadata is not None else None
+        ),
     )
     print(json.dumps(resultado, ensure_ascii=False, indent=2))
 

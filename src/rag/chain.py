@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+from html import escape
 
 from httpx import HTTPError
 from langchain_core.prompts import ChatPromptTemplate

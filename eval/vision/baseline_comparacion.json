@@ -2,22 +2,22 @@
   "majority": {
     "modelo": "mayoritario",
     "clase": "CONCHA_DE_ABANICO",
-    "n_test": 72,
-    "accuracy": 0.5138888888888888,
-    "macro_f1": 0.16972477064220184,
+    "n_test": 69,
+    "accuracy": 0.5072463768115942,
+    "macro_f1": 0.16826923076923078,
     "limitacion": "baseline; métrica de test descriptiva, no entrenamiento",
     "validation": {
-      "n_validation": 72,
-      "accuracy": 0.5277777777777778,
-      "macro_f1": 0.17272727272727273
+      "n_validation": 69,
+      "accuracy": 0.5072463768115942,
+      "macro_f1": 0.16826923076923078
     }
   },
   "frozen_imagenet_embeddings": {
     "modelo": "resnet18_embeddings_logistic_regression",
-    "n_train": 214,
-    "n_test": 72,
-    "accuracy": 0.9166666666666666,
-    "macro_f1": 0.8235779264450815,
+    "n_train": 207,
+    "n_test": 69,
+    "accuracy": 0.927536231884058,
+    "macro_f1": 0.8383771929824562,
     "predicciones": [
       "CONCHA_DE_ABANICO",
       "CONCHA_DE_ABANICO",
@@ -36,7 +36,6 @@
       "CONCHA_DE_ABANICO",
       "CONCHA_DE_ABANICO",
       "CONCHA_DE_ABANICO",
-      "MERLUZA",
       "CONCHA_DE_ABANICO",
       "CONCHA_DE_ABANICO",
       "CONCHA_DE_ABANICO",
@@ -55,8 +54,6 @@
       "CONCHA_DE_ABANICO",
       "CONCHA_DE_ABANICO",
       "CONCHA_DE_ABANICO",
-      "CONCHA_DE_ABANICO",
-      "POTA",
       "POTA",
       "POTA",
       "POTA",
@@ -77,25 +74,25 @@
       "POTA",
       "POTA",
       "MERLUZA",
+      "MERLUZA",
       "POTA",
       "MERLUZA",
       "MERLUZA",
       "MERLUZA",
       "MERLUZA",
       "MERLUZA",
-      "MERLUZA",
+      "POTA",
       "JUREL",
       "JUREL",
+      "MERLUZA",
       "JUREL",
-      "JUREL",
-      "POTA",
-      "POTA",
-      "JUREL"
+      "MERLUZA",
+      "MERLUZA"
     ],
     "validation": {
-      "n_validation": 72,
-      "accuracy": 0.9027777777777778,
-      "macro_f1": 0.8234354088012624,
+      "n_validation": 69,
+      "accuracy": 0.927536231884058,
+      "macro_f1": 0.8388661607486754,
       "classes": [
         "CONCHA_DE_ABANICO",
         "JUREL",
@@ -103,5 +100,12 @@
         "POTA"
       ]
     }
-  }
+  },
+  "split_counts": {
+    "train": 207,
+    "test": 69,
+    "validation": 69
+  },
+  "test_used_for_selection": false,
+  "selection_metric": "validation_macro_f1"
 }

@@ -74,7 +74,7 @@ def evaluate(retriever, cases: list[dict], k: int = 5) -> dict:
         "n_negative_cases": len(negative_cases),
         "threshold_calibrated": threshold_calibrated,
         "decision_metrics_status": (
-            "threshold_approved"
+            "threshold_active"
             if threshold_calibrated is True
             else "unavailable_until_threshold_approved"
         ),

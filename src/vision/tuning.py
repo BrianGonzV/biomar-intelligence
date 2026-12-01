@@ -94,9 +94,19 @@ def main():
     args = parser.parse_args()
     from src.vision.dataset import cargar_metadata
 
+    split = pd.read_csv(args.split)
+    metadata = cargar_metadata(args.metadata)
+    ids_split = set(split["image_id"])
+    ids_metadata = set(metadata["image_id"])
+    if ids_split - ids_metadata:
+        raise ValueError(
+            "El split referencia imágenes ausentes del metadata: "
+            + ", ".join(sorted(ids_split - ids_metadata))
+        )
+    metadata = metadata.loc[metadata["image_id"].isin(ids_split)].copy()
     resultado = buscar_hiperparametros(
-        cargar_metadata(args.metadata),
-        pd.read_csv(args.split),
+        metadata,
+        split,
         args.images,
         args.output,
         arquitectura=args.architecture,

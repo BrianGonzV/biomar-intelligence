@@ -1,0 +1,17 @@
+{
+  "selection_basis": "validation only",
+  "risk_maximum": 0.05,
+  "coverage_minimum": 0.5,
+  "validation_macro_f1": 0.664947664947665,
+  "threshold_selection": {
+    "umbral": 0.8350209109263448,
+    "cobertura": 0.5362318840579711,
+    "riesgo_error": 0.02702702702702703,
+    "n_aceptadas": 37,
+    "riesgo_maximo_solicitado": 0.05,
+    "cobertura_minima_solicitada": 0.5,
+    "estado": "seleccionado_en_validacion",
+    "n_validacion": 69
+  },
+  "labels_independently_verified": false
+}

@@ -63,6 +63,9 @@ def generar_reporte_monitoreo(periodo: dict) -> dict:
 def responder_con_rag(pregunta: str, documentos: list[dict]) -> dict:
     from src.llm.client import create_chat_model
     from src.rag.chain import answer_question
+    from src.rag.local import cargar_umbral_aprobado
+
+    threshold, threshold_warning = cargar_umbral_aprobado()
 
     class RetrieverFijo:
         def search(self, query: str, *, filters: dict | None = None) -> dict:
@@ -81,12 +84,15 @@ def responder_con_rag(pregunta: str, documentos: list[dict]) -> dict:
             return {
                 "results": filtrados,
                 "sin_respaldo": not filtrados,
-                "threshold_calibrated": True,
+                "threshold_calibrated": threshold is not None,
             }
 
-    return _serializar(
-        answer_question(pregunta, RetrieverFijo(), create_chat_model())
-    )
+    answer = answer_question(pregunta, RetrieverFijo(), create_chat_model())
+    if threshold is not None and threshold_warning:
+        answer.uncertainty = " ".join(
+            part for part in (answer.uncertainty, threshold_warning) if part
+        )
+    return _serializar(answer)
 
 
 def crear_herramientas() -> dict[str, Any]:

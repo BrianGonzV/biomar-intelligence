@@ -1,336 +1,647 @@
 {
-  "model_id": "resnet18-0c417c06b4cf",
-  "checkpoint_sha256": "18fa8bad178cae0425ac10a06d3939a9c7e7b47cf7a266f949ef5b0bc255aea0",
-  "dataset_sha256": "0c417c06b4cf42064f6310af4f3dd41bad94cf1a8e9484d2079473c5809b59e7",
+  "model_id": "resnet18-0b7dd07673bf",
   "architecture": "resnet18",
+  "checkpoint": "modelo_transfer_learning.pt",
+  "checkpoint_sha256": "e2ffd53391c22442fee462a65bc58260eba8637032943b28036759728311a279",
+  "dataset_sha256": "0b7dd07673bfe87e2723bd08edcd2a70a28595a7aa61bc8a170e29a3a3e77aba",
   "training": {
     "seed": 42,
     "pretrained": true,
-    "image_size": 224,
-    "augmentation_intensity": 1.0,
-    "learning_rate_head": 0.0001,
-    "learning_rate_backbone": 1e-05,
-    "weight_decay": 0.0001,
+    "image_size": 288,
+    "augmentation_intensity": 0.7008362588074066,
+    "learning_rate_head": 0.0002607024758370766,
+    "learning_rate_backbone": 1.0994335574766194e-06,
+    "weight_decay": 0.0008123245085588687,
+    "class_weighting": "balanced_inverse_frequency",
+    "class_weights": {
+      "CONCHA_DE_ABANICO": 0.5024271607398987,
+      "JUREL": 2.875,
+      "MERLUZA": 1.8482142686843872,
+      "POTA": 0.892241358757019
+    },
     "fine_tuned_stages": [
+      "layer3",
       "layer4"
     ],
     "historial": [
       {
         "fase": "cabeza_congelada",
         "epoca": 1,
-        "train_loss": 1.6082277164280971,
-        "train_accuracy": 0.19626168224299065,
-        "validation_loss": 1.4058372047212389,
-        "validation_accuracy": 0.3194444444444444
+        "train_loss": 1.5374491617875399,
+        "train_accuracy": 0.20772946859903382,
+        "validation_loss": 1.462799792704375,
+        "validation_accuracy": 0.3188405797101449
       },
       {
         "fase": "cabeza_congelada",
         "epoca": 2,
-        "train_loss": 1.3555645909264824,
-        "train_accuracy": 0.34579439252336447,
-        "validation_loss": 1.2665062612957425,
-        "validation_accuracy": 0.3472222222222222
+        "train_loss": 1.3768055128014607,
+        "train_accuracy": 0.41545893719806765,
+        "validation_loss": 1.378217503644418,
+        "validation_accuracy": 0.463768115942029
       },
       {
         "fase": "cabeza_congelada",
         "epoca": 3,
-        "train_loss": 1.2463957294125423,
-        "train_accuracy": 0.4532710280373832,
-        "validation_loss": 1.1952840354707506,
-        "validation_accuracy": 0.4444444444444444
+        "train_loss": 1.2731290998090292,
+        "train_accuracy": 0.5652173913043478,
+        "validation_loss": 1.2741388203441233,
+        "validation_accuracy": 0.5797101449275363
+      },
+      {
+        "fase": "cabeza_congelada",
+        "epoca": 4,
+        "train_loss": 1.168322665679858,
+        "train_accuracy": 0.6618357487922706,
+        "validation_loss": 1.2139412199241528,
+        "validation_accuracy": 0.7101449275362319
+      },
+      {
+        "fase": "cabeza_congelada",
+        "epoca": 5,
+        "train_loss": 1.0882887863306607,
+        "train_accuracy": 0.7874396135265701,
+        "validation_loss": 1.1237826001816902,
+        "validation_accuracy": 0.7391304347826086
       },
       {
         "fase": "fine_tuning",
         "epoca": 1,
-        "train_loss": 1.1555437618326918,
-        "train_accuracy": 0.5420560747663551,
-        "validation_loss": 0.9579078356424967,
-        "validation_accuracy": 0.6527777777777778
+        "train_loss": 1.148687569991402,
+        "train_accuracy": 0.6473429951690821,
+        "validation_loss": 1.1569131923758464,
+        "validation_accuracy": 0.6521739130434783
       },
       {
         "fase": "fine_tuning",
         "epoca": 2,
-        "train_loss": 0.9039437548022404,
-        "train_accuracy": 0.7102803738317757,
-        "validation_loss": 0.8268035915162828,
-        "validation_accuracy": 0.7638888888888888
+        "train_loss": 1.0609416788902835,
+        "train_accuracy": 0.7681159420289855,
+        "validation_loss": 1.1017990043197854,
+        "validation_accuracy": 0.6956521739130435
       },
       {
         "fase": "fine_tuning",
         "epoca": 3,
-        "train_loss": 0.765108644405258,
-        "train_accuracy": 0.7897196261682243,
-        "validation_loss": 0.7205767763985528,
-        "validation_accuracy": 0.7777777777777778
+        "train_loss": 1.0068284428637961,
+        "train_accuracy": 0.748792270531401,
+        "validation_loss": 1.0923450960629228,
+        "validation_accuracy": 0.6376811594202898
       },
       {
         "fase": "fine_tuning",
         "epoca": 4,
-        "train_loss": 0.6143285749114562,
-        "train_accuracy": 0.8738317757009346,
-        "validation_loss": 0.6339710553487142,
-        "validation_accuracy": 0.8472222222222222
+        "train_loss": 0.9161309274498391,
+        "train_accuracy": 0.8357487922705314,
+        "validation_loss": 1.0233865026114644,
+        "validation_accuracy": 0.7101449275362319
       },
       {
         "fase": "fine_tuning",
         "epoca": 5,
-        "train_loss": 0.5392139384122653,
-        "train_accuracy": 0.8925233644859814,
-        "validation_loss": 0.5962370170487298,
-        "validation_accuracy": 0.8194444444444444
+        "train_loss": 0.847584597154516,
+        "train_accuracy": 0.8695652173913043,
+        "validation_loss": 0.9892201734625775,
+        "validation_accuracy": 0.782608695652174
+      },
+      {
+        "fase": "fine_tuning",
+        "epoca": 6,
+        "train_loss": 0.8128540826880414,
+        "train_accuracy": 0.927536231884058,
+        "validation_loss": 0.9712742515232252,
+        "validation_accuracy": 0.7536231884057971
+      },
+      {
+        "fase": "fine_tuning",
+        "epoca": 7,
+        "train_loss": 0.8001481248560735,
+        "train_accuracy": 0.855072463768116,
+        "validation_loss": 0.9441491399986156,
+        "validation_accuracy": 0.7681159420289855
+      },
+      {
+        "fase": "fine_tuning",
+        "epoca": 8,
+        "train_loss": 0.7340037655715205,
+        "train_accuracy": 0.9420289855072463,
+        "validation_loss": 0.9028747254523678,
+        "validation_accuracy": 0.7971014492753623
+      },
+      {
+        "fase": "fine_tuning",
+        "epoca": 9,
+        "train_loss": 0.6956152057878061,
+        "train_accuracy": 0.9468599033816425,
+        "validation_loss": 0.8888688104740088,
+        "validation_accuracy": 0.8405797101449275
+      },
+      {
+        "fase": "fine_tuning",
+        "epoca": 10,
+        "train_loss": 0.6644286078531385,
+        "train_accuracy": 0.927536231884058,
+        "validation_loss": 0.8821916735690573,
+        "validation_accuracy": 0.8260869565217391
+      },
+      {
+        "fase": "fine_tuning",
+        "epoca": 11,
+        "train_loss": 0.629960254482601,
+        "train_accuracy": 0.9371980676328503,
+        "validation_loss": 0.8567815379820009,
+        "validation_accuracy": 0.8405797101449275
+      },
+      {
+        "fase": "fine_tuning",
+        "epoca": 12,
+        "train_loss": 0.6470178515438872,
+        "train_accuracy": 0.9371980676328503,
+        "validation_loss": 0.8529417169266853,
+        "validation_accuracy": 0.8260869565217391
       }
     ],
-    "best_validation_loss": 0.5962370170487298,
-    "validation_macro_f1": 0.5799779371207943,
+    "best_validation_loss": 0.8529417169266853,
+    "validation_macro_f1": 0.6731868131868132,
     "annotation_status_counts": {
-      "owner_curated": 358
+      "owner_curated": 345
+    },
+    "capture_date_source_counts": {
+      "https://api.gbif.org/v1/occurrence/4946620618#eventDate": 7,
+      "https://api.gbif.org/v1/occurrence/3985852882#eventDate": 6,
+      "https://api.gbif.org/v1/occurrence/1990488810#eventDate": 5,
+      "https://api.gbif.org/v1/occurrence/6195269054#eventDate": 5,
+      "https://api.gbif.org/v1/occurrence/6480370622#eventDate": 5,
+      "https://api.gbif.org/v1/occurrence/5932673723#eventDate": 5,
+      "https://api.gbif.org/v1/occurrence/5237455899#eventDate": 4,
+      "https://api.gbif.org/v1/occurrence/6195866124#eventDate": 4,
+      "https://api.gbif.org/v1/occurrence/4921500250#eventDate": 4,
+      "https://api.gbif.org/v1/occurrence/3859691092#eventDate": 4,
+      "https://api.gbif.org/v1/occurrence/5282143674#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/6185995974#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/6334770886#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/6441686975#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/891106115#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/4138011728#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/2236828286#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/6334985912#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/5909336885#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/4138361693#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/5216530624#eventDate": 3,
+      "https://api.gbif.org/v1/occurrence/3321083989#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4137689414#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/3772605185#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4134025536#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4153577281#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4430809341#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4430897468#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5838232154#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4512041369#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4908877656#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6470176647#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5140819318#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5216107473#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5216672449#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5216096486#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5217421430#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5216902462#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5217228485#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5217327473#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5292213492#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5216456972#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5216714418#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4512017387#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4075747354#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5827868057#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5844196961#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6159689364#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6130599472#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6130108368#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6133304932#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6178739014#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6195726092#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6235224591#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6334306587#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6422549712#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6423194750#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6422991986#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6422243941#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6469655971#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6871539837#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6869379925#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/2864890585#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/1890729889#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/1890729890#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/3032073581#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/891105981#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/2006036456#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5087628622#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5216933692#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5760020438#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/2465238401#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6130758787#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6184774664#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6885832620#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/3859467509#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/5830436295#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4867571320#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4973777599#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6480475926#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/4519041324#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6234590529#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/6399423588#eventDate": 2,
+      "https://api.gbif.org/v1/occurrence/3005106057#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3039144113#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3384266663#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3124769180#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4137585404#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4137680457#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6399602145#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3384490246#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3415974336#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3455773902#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3457109889#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4133722832#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4133975987#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4137834667#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4506396970#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4405450056#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4405473165#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4413947379#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4436466699#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4438689057#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4458684919#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6480184367#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6480336893#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4519307092#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4527993362#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4535953358#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4607032319#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4901699050#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4954239611#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5216580441#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5292277486#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4512047355#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5830720578#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6130326475#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6131082005#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6234920633#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6481112394#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6334518323#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6334868787#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6423049880#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6423005460#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6422745400#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6422820414#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6422306408#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6469816912#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6452080717#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6481312246#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6519131642#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6518954980#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6566934753#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6869842947#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6871671090#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2802837938#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2864627661#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2883106565#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3014062557#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3044884331#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3044904303#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1677330274#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3058875651#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4974326341#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3117884915#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1806370315#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1807295554#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1807298056#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1933539428#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2465084448#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3859008025#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3881468666#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3881830980#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3994252082#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4022230816#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1913715994#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1949991855#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4400456996#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4974298822#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4872301998#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4607488432#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1291103876#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4953113411#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5104355980#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4994302876#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/1453152846#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2429399644#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6178753812#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5868387856#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5935495458#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6130164062#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6130720579#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6186005187#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6188116652#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2596270655#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6579362731#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6885584902#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2823256084#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2851245089#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2868310723#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2883210302#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3456701338#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3858526517#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3873919673#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3985821742#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4076166331#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4145820608#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4153562838#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4172076449#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5087036062#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5087018132#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4867780226#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4867871463#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4868131094#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4867717601#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4868163070#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4867688974#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4935853295#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5292600387#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5292544738#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5291961025#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6185879997#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6251535430#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6252129255#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6252529792#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6273852598#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6320906386#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6320749751#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2818765402#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2860179268#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3113340392#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/3802419408#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4080623707#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4512017337#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4867884214#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4868147622#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/4901703998#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5087120219#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/5168101559#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6919048348#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/6885729357#eventDate": 1,
+      "https://api.gbif.org/v1/occurrence/2868365081#eventDate": 1
     },
     "split_counts": {
-      "train": 214,
-      "test": 72,
-      "validation": 72
+      "train": 207,
+      "validation": 69,
+      "test": 69
     }
   },
-  "calibration": {
-    "temperature": 0.5961344869230676,
-    "nll_antes": 0.5135080712315836,
-    "nll_despues": 0.4418779611807238,
-    "n_validacion": 72,
-    "metodo": "temperature scaling escalar sobre logits de validación"
-  },
   "validation": {
-    "macro_f1": 0.5799779371207943,
-    "loss": 0.5962370170487298
+    "macro_f1": 0.664947664947665,
+    "loss": 0.8529417169266853,
+    "n": 69,
+    "threshold_selection": {
+      "umbral": 0.8350209109263448,
+      "cobertura": 0.5362318840579711,
+      "riesgo_error": 0.02702702702702703,
+      "n_aceptadas": 37,
+      "riesgo_maximo_solicitado": 0.05,
+      "cobertura_minima_solicitada": 0.5,
+      "estado": "seleccionado_en_validacion",
+      "n_validacion": 69
+    },
+    "training_metric_macro_f1": 0.6731868131868132,
+    "metric_source": "checkpoint evaluated with the same torchvision preprocessing as inference/test"
   },
   "test": {
-    "model_id": "resnet18-0c417c06b4cf",
+    "model_id": "resnet18-0b7dd07673bf",
     "architecture": "resnet18",
-    "checkpoint_sha256": "18fa8bad178cae0425ac10a06d3939a9c7e7b47cf7a266f949ef5b0bc255aea0",
-    "temperature": 0.5961344869230676,
-    "threshold": null,
-    "n_test": 72,
+    "checkpoint_sha256": "e2ffd53391c22442fee462a65bc58260eba8637032943b28036759728311a279",
+    "temperature": 0.4846115480724017,
+    "threshold": 0.8350209109263448,
+    "n_test": 69,
     "metrics": {
-      "n": 72,
+      "n": 69,
       "clases": [
         "CONCHA_DE_ABANICO",
         "JUREL",
         "MERLUZA",
         "POTA"
       ],
-      "accuracy": 0.8333333333333334,
-      "macro_f1": 0.6005442176870748,
-      "precision_macro": 0.6506352087114338,
+      "accuracy": 0.855072463768116,
+      "macro_f1": 0.7566509577379142,
+      "precision_macro": 0.8516402714932126,
       "recall_por_especie": [
-        0.972972972972973,
-        0.0,
-        0.5,
-        0.95
+        0.9142857142857143,
+        0.3333333333333333,
+        0.8888888888888888,
+        0.8947368421052632
       ],
       "classification_report": {
         "CONCHA_DE_ABANICO": {
-          "precision": 0.9473684210526315,
-          "recall": 0.972972972972973,
-          "f1-score": 0.96,
-          "support": 37.0
+          "precision": 0.9411764705882353,
+          "recall": 0.9142857142857143,
+          "f1-score": 0.927536231884058,
+          "support": 35.0
         },
         "JUREL": {
-          "precision": 0.0,
-          "recall": 0.0,
-          "f1-score": 0.0,
-          "support": 5.0
+          "precision": 1.0,
+          "recall": 0.3333333333333333,
+          "f1-score": 0.5,
+          "support": 6.0
         },
         "MERLUZA": {
-          "precision": 1.0,
-          "recall": 0.5,
-          "f1-score": 0.6666666666666666,
-          "support": 10.0
+          "precision": 0.6153846153846154,
+          "recall": 0.8888888888888888,
+          "f1-score": 0.7272727272727273,
+          "support": 9.0
         },
         "POTA": {
-          "precision": 0.6551724137931034,
-          "recall": 0.95,
-          "f1-score": 0.7755102040816326,
-          "support": 20.0
+          "precision": 0.85,
+          "recall": 0.8947368421052632,
+          "f1-score": 0.8717948717948718,
+          "support": 19.0
         },
-        "accuracy": 0.8333333333333334,
+        "accuracy": 0.855072463768116,
         "macro avg": {
-          "precision": 0.6506352087114338,
-          "recall": 0.6057432432432432,
-          "f1-score": 0.6005442176870748,
-          "support": 72.0
+          "precision": 0.8516402714932126,
+          "recall": 0.7578111946532999,
+          "f1-score": 0.7566509577379142,
+          "support": 69.0
         },
         "weighted avg": {
-          "precision": 0.8077233313167977,
-          "recall": 0.8333333333333334,
-          "f1-score": 0.8013454270597127,
-          "support": 72.0
+          "precision": 0.8786904059282575,
+          "recall": 0.855072463768116,
+          "f1-score": 0.8488887713840456,
+          "support": 69.0
         }
       },
       "matriz_confusion": [
         [
-          36,
+          32,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          2,
+          4,
+          0
+        ],
+        [
           0,
           0,
+          8,
           1
         ],
         [
-          1,
+          2,
           0,
           0,
-          4
-        ],
-        [
-          0,
-          0,
-          5,
-          5
-        ],
-        [
-          1,
-          0,
-          0,
-          19
+          17
         ]
       ],
       "macro_f1_bootstrap_ic95": [
-        0.4862044315961477,
-        0.6946368745659328
+        0.5995321437838773,
+        0.9100270088584534
       ],
       "bootstrap_unit": "group_id",
       "por_angle": {
         "unknown": {
-          "n": 72,
-          "accuracy": 0.8333333333333334,
-          "macro_f1": 0.6005442176870748
+          "n": 69,
+          "accuracy": 0.855072463768116,
+          "macro_f1": 0.7566509577379142
         }
       },
       "por_lighting": {
         "unknown": {
-          "n": 72,
-          "accuracy": 0.8333333333333334,
-          "macro_f1": 0.6005442176870748
+          "n": 69,
+          "accuracy": 0.855072463768116,
+          "macro_f1": 0.7566509577379142
         }
       },
-      "ece_10_bins": 0.13759862197853706,
+      "ece_10_bins": 0.10294711301766696,
       "cobertura_riesgo": [
         {
           "umbral": 0.0,
           "cobertura": 1.0,
-          "riesgo_error": 0.16666666666666666,
-          "n_aceptadas": 72
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.05,
           "cobertura": 1.0,
-          "riesgo_error": 0.16666666666666666,
-          "n_aceptadas": 72
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.1,
           "cobertura": 1.0,
-          "riesgo_error": 0.16666666666666666,
-          "n_aceptadas": 72
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.15000000000000002,
           "cobertura": 1.0,
-          "riesgo_error": 0.16666666666666666,
-          "n_aceptadas": 72
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.2,
           "cobertura": 1.0,
-          "riesgo_error": 0.16666666666666666,
-          "n_aceptadas": 72
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.25,
           "cobertura": 1.0,
-          "riesgo_error": 0.16666666666666666,
-          "n_aceptadas": 72
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.30000000000000004,
           "cobertura": 1.0,
-          "riesgo_error": 0.16666666666666666,
-          "n_aceptadas": 72
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.35000000000000003,
           "cobertura": 1.0,
-          "riesgo_error": 0.16666666666666666,
-          "n_aceptadas": 72
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.4,
-          "cobertura": 0.9861111111111112,
-          "riesgo_error": 0.16901408450704225,
-          "n_aceptadas": 71
+          "cobertura": 1.0,
+          "riesgo_error": 0.14492753623188406,
+          "n_aceptadas": 69
         },
         {
           "umbral": 0.45,
-          "cobertura": 0.9861111111111112,
-          "riesgo_error": 0.16901408450704225,
-          "n_aceptadas": 71
+          "cobertura": 0.9855072463768116,
+          "riesgo_error": 0.1323529411764706,
+          "n_aceptadas": 68
         },
         {
           "umbral": 0.5,
-          "cobertura": 0.9722222222222222,
-          "riesgo_error": 0.15714285714285714,
-          "n_aceptadas": 70
+          "cobertura": 0.9565217391304348,
+          "riesgo_error": 0.12121212121212122,
+          "n_aceptadas": 66
         },
         {
           "umbral": 0.55,
-          "cobertura": 0.9305555555555556,
-          "riesgo_error": 0.16417910447761194,
-          "n_aceptadas": 67
+          "cobertura": 0.855072463768116,
+          "riesgo_error": 0.1016949152542373,
+          "n_aceptadas": 59
         },
         {
           "umbral": 0.6000000000000001,
-          "cobertura": 0.875,
-          "riesgo_error": 0.15873015873015872,
-          "n_aceptadas": 63
+          "cobertura": 0.7971014492753623,
+          "riesgo_error": 0.10909090909090909,
+          "n_aceptadas": 55
         },
         {
           "umbral": 0.65,
-          "cobertura": 0.8333333333333334,
-          "riesgo_error": 0.15,
-          "n_aceptadas": 60
-        },
-        {
-          "umbral": 0.7000000000000001,
-          "cobertura": 0.7361111111111112,
-          "riesgo_error": 0.16981132075471697,
+          "cobertura": 0.7681159420289855,
+          "riesgo_error": 0.09433962264150944,
           "n_aceptadas": 53
         },
         {
+          "umbral": 0.7000000000000001,
+          "cobertura": 0.7391304347826086,
+          "riesgo_error": 0.09803921568627451,
+          "n_aceptadas": 51
+        },
+        {
           "umbral": 0.75,
-          "cobertura": 0.6805555555555556,
-          "riesgo_error": 0.12244897959183673,
-          "n_aceptadas": 49
+          "cobertura": 0.6956521739130435,
+          "riesgo_error": 0.10416666666666667,
+          "n_aceptadas": 48
         },
         {
           "umbral": 0.8,
-          "cobertura": 0.5972222222222222,
-          "riesgo_error": 0.06976744186046512,
+          "cobertura": 0.6231884057971014,
+          "riesgo_error": 0.09302325581395349,
           "n_aceptadas": 43
         },
         {
           "umbral": 0.8500000000000001,
-          "cobertura": 0.5,
-          "riesgo_error": 0.027777777777777776,
-          "n_aceptadas": 36
+          "cobertura": 0.5507246376811594,
+          "riesgo_error": 0.07894736842105263,
+          "n_aceptadas": 38
         },
         {
           "umbral": 0.9,
-          "cobertura": 0.4583333333333333,
-          "riesgo_error": 0.030303030303030304,
-          "n_aceptadas": 33
+          "cobertura": 0.463768115942029,
+          "riesgo_error": 0.09375,
+          "n_aceptadas": 32
         },
         {
           "umbral": 0.9500000000000001,
-          "cobertura": 0.3194444444444444,
+          "cobertura": 0.30434782608695654,
           "riesgo_error": 0.0,
-          "n_aceptadas": 23
+          "n_aceptadas": 21
         },
         {
           "umbral": 1.0,
@@ -341,55 +652,57 @@
       ],
       "fiabilidad_10_bins": [
         {
-          "bin_inicio": 0.30000000000000004,
-          "bin_fin": 0.4,
-          "n": 1,
-          "confianza_media": 0.3518558360999354,
-          "accuracy": 1.0
-        },
-        {
           "bin_inicio": 0.4,
           "bin_fin": 0.5,
-          "n": 1,
-          "confianza_media": 0.4611828097654928,
-          "accuracy": 0.0
+          "n": 3,
+          "confianza_media": 0.45757643027881517,
+          "accuracy": 0.3333333333333333
         },
         {
           "bin_inicio": 0.5,
           "bin_fin": 0.6000000000000001,
-          "n": 7,
-          "confianza_media": 0.5546604317337428,
-          "accuracy": 0.8571428571428571
+          "n": 11,
+          "confianza_media": 0.5372079064062064,
+          "accuracy": 0.8181818181818182
         },
         {
           "bin_inicio": 0.6000000000000001,
           "bin_fin": 0.7000000000000001,
-          "n": 10,
-          "confianza_media": 0.662010983142092,
-          "accuracy": 0.9
+          "n": 4,
+          "confianza_media": 0.6570410624018879,
+          "accuracy": 0.75
         },
         {
           "bin_inicio": 0.7000000000000001,
           "bin_fin": 0.8,
-          "n": 10,
-          "confianza_media": 0.7540372108532248,
-          "accuracy": 0.4
+          "n": 8,
+          "confianza_media": 0.7537226014764675,
+          "accuracy": 0.875
         },
         {
           "bin_inicio": 0.8,
           "bin_fin": 0.9,
-          "n": 10,
-          "confianza_media": 0.8422467341140815,
-          "accuracy": 0.8
+          "n": 11,
+          "confianza_media": 0.8579625328877111,
+          "accuracy": 0.9090909090909091
         },
         {
           "bin_inicio": 0.9,
           "bin_fin": 1.0,
-          "n": 33,
-          "confianza_media": 0.959464629918995,
-          "accuracy": 0.9696969696969697
+          "n": 32,
+          "confianza_media": 0.9604825437823424,
+          "accuracy": 0.90625
         }
-      ]
+      ],
+      "rechazo": {
+        "umbral": 0.8350209109263448,
+        "cobertura": 0.5797101449275363,
+        "n_aceptadas": 40,
+        "n_rechazadas": 29,
+        "riesgo_error_aceptadas": 0.075
+      }
     }
-  }
+  },
+  "test_used_for_selection": false,
+  "selection_status": "not_selected; frozen embeddings baseline scored higher on validation"
 }

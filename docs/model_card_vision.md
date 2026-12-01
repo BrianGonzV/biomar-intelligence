@@ -1,10 +1,13 @@
 # Model card — clasificación visual de recursos hidrobiológicos
 
-**Estado: prototipo entrenado; no aprobado para uso operativo.** Checkpoint
-seleccionado: `eval/vision/modelo.pt`, versionado con
-[DVC](../eval/vision/modelo.pt.dvc). La selección se hizo por validation; los
-artefactos y métricas están en [entrenamiento.json](../eval/vision/entrenamiento.json)
-y [resultados.json](../eval/vision/resultados.json).
+**Estado: prototipo académico; no aprobado para uso operativo.** La interfaz
+carga `eval/vision/modelo.pt`, el checkpoint histórico versionado con
+[DVC](../eval/vision/modelo.pt.dvc). La evaluación de ese checkpoint es
+histórica y usa un split anterior. La experimentación con el dataset y split
+actuales está en [entrenamiento.json](../eval/vision/entrenamiento.json) y
+[02_experimentacion_vision.ipynb](../notebooks/02_experimentacion_vision.ipynb).
+El candidato fine-tuned se conserva en `eval/vision/modelo_transfer_learning.pt`;
+no se seleccionó porque quedó por debajo del baseline de embeddings congelados.
 
 ## Uso previsto y límites
 
@@ -16,14 +19,18 @@ no tienen revisión independiente especializada.
 
 ## Modelo y datos
 
-- **Modelo seleccionado:** ResNet18 ImageNet congelado como extractor de
-  embeddings + regresión logística balanceada.
-- **Comparación:** baseline mayoritario y transfer learning ResNet18 de dos
-  fases. El modelo congelado obtuvo mejor macro-F1 en validation (0,823 frente a
-  0,580 del transfer learning y 0,173 del mayoritario).
-- **Datos:** 376 archivos legibles; 358 incluidos en el experimento: 186 concha
-  de abanico, 97 pota, 46 merluza y 29 jurel. Split por grupos: 214 train,
-  72 validation, 72 test.
+- **Referencia experimental actual:** ResNet18 ImageNet congelado como
+  extractor de embeddings + regresión logística balanceada. Macro-F1: 0,839 en
+  validation y 0,838 en test.
+- **Fine-tuning actual:** entrenamiento con pérdida balanceada por frecuencia
+  de clase y capas `layer3`/`layer4` descongeladas. Con el mismo preprocesamiento
+  de inferencia, Macro-F1: 0,665 en validation y 0,757 en test; no supera la
+  referencia y no es el checkpoint de la interfaz. El registro del ciclo de
+  entrenamiento obtiene 0,673 en validation con su transformación propia.
+- **Datos actuales:** 376 archivos válidos; 345 autorizados para el split:
+  207 train, 69 validation y 69 test. Hay fechas GBIF para 357/376 imágenes;
+  las fechas representan observaciones, no necesariamente el momento de la
+  fotografía. No se inventan las fechas faltantes.
 - **Gobernanza:** 372 etiquetas `owner_curated`; cuatro conflictos merluza/jurel
   pendientes. Se excluyeron 11 fotos por licencias/condiciones no admitidas y
   tres duplicados exactos redundantes. El catálogo de especies sigue pendiente
@@ -33,29 +40,24 @@ no tienen revisión independiente especializada.
 
 ## Resultados
 
-| Métrica | Validation | Test |
-|---|---:|---:|
-| n | 72 | 72 |
-| Macro-F1 | 0,823 | 0,824 |
-| Accuracy | 0,903 | 0,917 |
-| ECE (10 bins) | — | 0,080 |
-| Recall concha de abanico | — | 0,973 |
-| Recall jurel | — | 0,600 (3/5) |
-| Recall merluza | — | 0,700 |
-| Recall pota | — | 1,000 |
+| Candidato | Validation Macro-F1 | Test Macro-F1 | Test accuracy |
+|---|---:|---:|---:|
+| Mayoritario | 0,168 | 0,168 | 0,507 |
+| Embeddings congelados + logística balanceada | 0,839 | 0,838 | 0,928 |
+| ResNet18 fine-tuning balanceado | 0,673 | 0,757 | 0,855 |
 
-El IC bootstrap 95 % agrupado por grupo es amplio y está registrado en el JSON.
-El test tiene solo cinco jureles; las métricas por clase no acreditan desempeño
-de campo.
+El test se utilizó solo para el reporte final. Los intervalos bootstrap y las
+métricas por clase están en los artefactos de evaluación. El tamaño reducido y
+las etiquetas curadas por el responsable no acreditan desempeño de campo.
 
 ## Calibración y rechazo
 
-Temperature Scaling se ajustó en validation: T=1,3821. El usuario eligió para el
-prototipo un máximo de riesgo observado de 5 % y cobertura mínima de 50 %;
-validation seleccionó τ=0,7226 (62/72 aceptadas, 3 errores; riesgo 4,8 %). En test
-el umbral aceptó 59/72 casos (81,9 %) y no tuvo errores entre los aceptados.
-Muestra pequeña; no es una garantía ni una autorización operacional. La
-abstención por confianza tampoco demuestra detección OOD.
+El umbral de confianza del candidato fine-tuned se seleccionó solo en
+validation con riesgo máximo 5 % y cobertura mínima 50 %: τ=0,835, cobertura
+53,6 % y riesgo observado 2,7 %. En test aceptó 40/69 (58,0 %) y el riesgo entre
+aceptados fue 7,5 %. No hay un conjunto externo `NO_IDENTIFICABLE` evaluado; la
+abstención por confianza no demuestra detección OOD ni es una garantía
+operacional.
 
 `NO_IDENTIFICABLE` es una salida de rechazo, no una quinta clase de entrenamiento.
 La visualización [Grad-CAM](../eval/vision/gradcam_test.json) es una atribución

@@ -49,12 +49,6 @@ def _tools(*, species="POTA", documents=True):
             "advertencias": [],
         },
         "buscar_ficha_especie": lambda query, species: search_result,
-        "responder_con_rag": lambda question, docs: {
-            "answer": "Respuesta basada en evidencia.",
-            "sin_respaldo": False,
-            "citations": [],
-            "uncertainty": "",
-        },
         "_forecast_calls": forecast_calls,
     }
 
@@ -88,7 +82,10 @@ def test_scenario_three_calls_all_four_tools_and_requires_human_approval():
     assert pending["tool_invocations"][-1]["arguments"]["query"].startswith(
         "Especie: pota"
     )
+    assert pending["retrieval"]["results"]
+    assert "answer" not in pending
     assert pending["__interrupt__"][0].value["type"] == "human_review"
+    assert "answer" not in pending["__interrupt__"][0].value
     assert pending["status"] == "running"
 
     approved = graph.invoke(
@@ -149,7 +146,8 @@ def test_retrieval_ablation_is_reported_as_unanswered_evidence():
     )
 
     assert "sin_respaldo_documental" in pending["uncertainties"]
-    assert pending["answer"]["sin_respaldo"]
+    assert pending["retrieval"]["sin_respaldo"]
+    assert "answer" not in pending
 
 
 def test_docx_export_requires_approval_and_contains_audit_sections():
@@ -158,13 +156,28 @@ def test_docx_export_requires_approval_and_contains_audit_sections():
         "scenario": "escenario_2",
         "species": "POTA",
         "forecast": {"estado": "estimado", "valor": 10.0},
+        "citations": [
+            {
+                "doc_id": "doc1",
+                "page_number": 2,
+                "chunk_id": "c1",
+                "content": "Evidencia recuperada de prueba.",
+            }
+        ],
         "tool_invocations": [{"name": "pronosticar_desembarque", "status": "ok"}],
     }
 
     document = Document(BytesIO(generar_reporte_docx(report)))
     text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+    text += "\n" + "\n".join(
+        cell.text
+        for table in document.tables
+        for row in table.rows
+        for cell in row.cells
+    )
 
     assert "BioMar Intelligence" in text
+    assert "Evidencia recuperada de prueba." in text
     assert "Revisión humana" in text
     assert "Herramientas ejecutadas" in text
 

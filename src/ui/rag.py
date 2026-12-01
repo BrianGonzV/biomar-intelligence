@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import json
 import os
-import uuid
 from pathlib import Path
 
 import streamlit as st
@@ -28,15 +27,17 @@ def _filtros_chat(filtros):
 
 def asistente(_filtros=None, _datos=None, _corte=None):
     from src.rag.local import crear_retriever_local
-    from src.rag.memory import SessionMemory
     from src.rag.safety import (
         consulta_en_dominio,
         detectar_inyeccion,
         requiere_autoridad_humana,
     )
 
-    st.header("Asistente documental")
-    st.caption("Respuestas basadas en el corpus cientifico disponible.")
+    st.header("Buscador documental (RAG)")
+    st.caption(
+        "Recupera fragmentos del corpus local. No redacta respuestas; "
+        "verifica siempre la fuente y la página."
+    )
     filtros_documentales = _filtros_chat(_filtros)
     contexto = []
     if getattr(_filtros, "puerto", None):
@@ -50,17 +51,14 @@ def asistente(_filtros=None, _datos=None, _corte=None):
                 "El corpus no contiene filtros geográficos; el puerto es contexto "
                 "y la recuperación se filtra por especie."
             )
-    st.session_state.setdefault("biomar_rag_memory", SessionMemory())
-    st.session_state.setdefault("biomar_rag_session_id", uuid.uuid4().hex)
-    memory = st.session_state["biomar_rag_memory"]
-    session_id = st.session_state["biomar_rag_session_id"]
-    for turn in memory.get(session_id):
-        with st.chat_message("user"):
-            st.write(turn["question"])
-        with st.chat_message("assistant"):
-            st.write(turn["answer"])
-    question = st.chat_input("Pregunta sobre especies o documentos del corpus")
+    with st.form("biomar_rag_search"):
+        question = st.text_input("Consulta sobre especies o documentos del corpus")
+        submitted = st.form_submit_button("Buscar pasajes")
+    if not submitted:
+        return
+    question = question.strip()
     if not question:
+        st.warning("Escribe una consulta antes de buscar.")
         return
     if detectar_inyeccion(question):
         st.warning("La consulta fue bloqueada por el control de instrucciones.")
@@ -79,32 +77,27 @@ def asistente(_filtros=None, _datos=None, _corte=None):
     if not chunks:
         st.warning("El corpus no esta indexado; consulta el manual RAG.")
         return
-    history = memory.get(session_id)
-    demo_mode = os.getenv("BIOMAR_DEMO_MODE", "").strip().lower() in {
+    dense_enabled = os.getenv("BIOMAR_RAG_DENSE", "").strip().lower() in {
         "1",
         "true",
         "yes",
     }
-    dense_enabled = (
-        not demo_mode
-        and os.getenv("BIOMAR_RAG_DENSE", "").strip().lower() in {"1", "true", "yes"}
-    )
     retriever, retrieval_warning, _dense_only = crear_retriever_local(
         chunks, dense=dense_enabled
     )
     if retrieval_warning:
         st.warning(retrieval_warning)
-    result = retriever.search(question)
+    result = retriever.search(question, filters=filtros_documentales)
     if result.get("dense_warning"):
         st.warning(result["dense_warning"])
     if result["sin_respaldo"]:
         if result.get("reason") == "umbral_no_calibrado":
             st.info(
-                "No se genera respuesta: el umbral de relevancia espera calibración "
-                "y aprobación humana."
+                "El umbral de relevancia no está calibrado y aprobado; "
+                "estos pasajes no se presentan como evidencia suficiente."
             )
         else:
-            st.info("No se encontro evidencia documental suficiente para responder.")
+            st.info("No se encontró evidencia documental suficiente.")
         candidates = result.get("candidates", [])
         if candidates:
             st.warning("Pasajes candidatos para revisión; no son respaldo aprobado.")
@@ -114,50 +107,17 @@ def asistente(_filtros=None, _datos=None, _corte=None):
                 ):
                     st.write(doc.get("content", ""))
                     st.caption(doc.get("source", ""))
-        memory.add(session_id, question, "Sin respaldo documental")
         return
-    if demo_mode:
-        st.info("Modo demostración sin conexión: solo se muestran pasajes recuperados.")
-        for doc in result["results"]:
-            with st.expander(
-                f"{doc.get('document_title')} - p. {doc.get('page_number')} - {doc.get('doc_id')}"
-            ):
-                st.write(doc.get("content", ""))
-                st.caption(doc.get("source", ""))
-        memory.add(session_id, question, "Pasajes mostrados en modo sin conexión")
-        return
-    try:
-        from src.llm.client import create_chat_model
-        from src.rag.chain import answer_question
-
-        answer = answer_question(
-            question,
-            retriever,
-            create_chat_model(),
-            filters=filtros_documentales,
-            history=history,
-        )
-        st.write(answer.answer)
-        if answer.uncertainty:
-            st.caption(f"Incertidumbre: {answer.uncertainty}")
-        for citation in answer.citations:
-            with st.expander(f"{citation.doc_id} - pagina {citation.page_number}"):
-                st.write(citation.quote)
-                st.caption(citation.source)
-        if answer.sin_respaldo:
-            st.info("El verificador marco la respuesta sin respaldo.")
-        memory.add(session_id, question, answer.answer)
-    except (RuntimeError, ValueError, ImportError, OSError, TimeoutError) as exc:
-        st.warning(
-            "El proveedor LLM no está disponible; se muestran pasajes sin generar respuesta."
-        )
-        st.caption(f"Estado del proveedor: {type(exc).__name__}")
-        for doc in result["results"]:
-            with st.expander(
-                f"{doc.get('document_title')} - p. {doc.get('page_number')} - {doc.get('doc_id')}"
-            ):
-                st.write(doc.get("content", ""))
-                st.caption(doc.get("source", ""))
+    st.info(
+        f"Se recuperaron {len(result['results'])} pasajes. "
+        "La aplicación no genera una respuesta; revisa estas fuentes."
+    )
+    for doc in result["results"]:
+        with st.expander(
+            f"{doc.get('document_title')} - p. {doc.get('page_number')} - {doc.get('doc_id')}"
+        ):
+            st.write(doc.get("content", ""))
+            st.caption(doc.get("source", ""))
 
 
 def limites_etica(_filtros=None, _datos=None, _corte=None):

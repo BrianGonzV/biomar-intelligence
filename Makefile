@@ -1,4 +1,4 @@
-.PHONY: setup vision-setup test lint index-rag test-rag vision-template eval-ml eval-rag eval-rag-dense eval-rag-answers calibrate-rag-threshold eval-vision eval-all demo-offline
+.PHONY: setup vision-setup test lint index-rag test-rag vision-template eval-ml eval-rag eval-rag-dense calibrate-rag-threshold eval-vision eval-all demo-offline
 
 index-rag:
 	uv run --locked --extra rag python -m src.rag.index
@@ -29,9 +29,6 @@ eval-rag:
 
 eval-rag-dense:
 	uv run --locked --extra rag python -m src.rag.benchmark --dense
-
-eval-rag-answers:
-	uv run --locked --extra rag python -m src.rag.answer_benchmark
 
 calibrate-rag-threshold:
 	uv run --locked --extra rag python -m src.rag.calibration

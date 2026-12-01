@@ -1,9 +1,8 @@
 # Model card — clasificación visual de recursos hidrobiológicos
 
 **Estado: prototipo académico; no aprobado para uso operativo.** La interfaz
-carga `eval/vision/modelo.pt`, el checkpoint histórico versionado con
-[DVC](../eval/vision/modelo.pt.dvc). La evaluación de ese checkpoint es
-histórica y usa un split anterior. La experimentación con el dataset y split
+carga `eval/vision/modelo.pt`, el checkpoint histórico local. La evaluación
+de ese checkpoint es histórica y usa un split anterior. La experimentación con el dataset y split
 actuales está en [entrenamiento.json](../eval/vision/entrenamiento.json) y
 [02_experimentacion_vision.ipynb](../notebooks/02_experimentacion_vision.ipynb).
 El candidato fine-tuned se conserva en `eval/vision/modelo_transfer_learning.pt`;
@@ -35,8 +34,9 @@ no tienen revisión independiente especializada.
   pendientes. Se excluyeron 11 fotos por licencias/condiciones no admitidas y
   tres duplicados exactos redundantes. El catálogo de especies sigue pendiente
   de revisión especializada; no hay doble anotación ni Kappa.
-- **Reproducibilidad:** los binarios de imagen son locales. No hay remote DVC;
-  otro clon no puede recuperar imágenes ni checkpoint solo con el puntero.
+- **Reproducibilidad:** los binarios de imagen y el checkpoint son locales; un
+  clon limpio requiere el paquete de datos de la entrega y los artefactos
+  visuales correspondientes.
 
 ## Resultados
 
@@ -70,5 +70,6 @@ exploratoria, no prueba de que el modelo atienda rasgos taxonómicos.
 - Casos independientes fuera de catálogo, borrosos, con varias especies y con
   diferentes ángulos/iluminación.
 - Galería de errores, revisión de atajos de fondo y evaluación externa.
-- Remote DVC reproducible y prueba por una persona en un clon limpio.
+- Probar la preparación desde el paquete local en un clon limpio y validar el
+  procedimiento con otra persona.
 - Validar por especialista el catálogo, el umbral y el uso de la abstención.

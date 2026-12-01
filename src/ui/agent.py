@@ -37,11 +37,6 @@ def _render_result(result: dict) -> None:
     if result.get("retrieval"):
         st.subheader("Evidencia documental")
         st.json(result["retrieval"])
-    if result.get("answer"):
-        st.subheader("Respuesta")
-        st.write(result["answer"].get("answer", ""))
-        if result["answer"].get("uncertainty"):
-            st.warning(result["answer"]["uncertainty"])
     if result.get("uncertainties"):
         st.warning("Incertidumbres: " + "; ".join(result["uncertainties"]))
     if result.get("errors"):
@@ -129,7 +124,7 @@ def agente(_filtros=None, _datos=None, _corte=None):
             "Puerto (opcional)", key=f"biomar_agent_port_{scenario}"
         )
     request["question"] = st.text_input(
-        "Pregunta para el corpus (opcional)",
+        "Consulta documental opcional (solo recuperación de pasajes)",
         key=f"biomar_agent_question_{scenario}",
     )
 

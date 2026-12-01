@@ -28,10 +28,8 @@ if KIOSCO_LIMITE_SEGUNDOS <= 0:
 
 def _reiniciar_sesion():
     modo_kiosco = st.session_state.get("modo_kiosco", False)
-    demo_offline = st.session_state.get("modo_demo_offline", False)
     st.session_state.clear()
     st.session_state["modo_kiosco"] = modo_kiosco
-    st.session_state["modo_demo_offline"] = demo_offline
     st.session_state["biomar_sesion_reiniciada"] = True
     st.session_state["biomar_ultima_actividad"] = time.monotonic()
 
@@ -49,15 +47,10 @@ def _vigilar_inactividad():
 st.session_state["biomar_ultima_actividad"] = time.monotonic()
 st.sidebar.title("BioMar Intelligence")
 st.sidebar.toggle(
-    "Modo demo offline",
-    key="modo_demo_offline",
-    help="Usa solo el corpus y las funciones locales; no invoca proveedores LLM.",
-)
-st.sidebar.toggle(
     "Modo kiosco",
     key="modo_kiosco",
     help=(
-        "Borra filtros, conversación y resultados tras "
+        "Borra filtros y resultados tras "
         f"{KIOSCO_LIMITE_SEGUNDOS} segundos sin interacción."
     ),
 )
@@ -80,25 +73,25 @@ vistas = {
     "Laboratorio ML": laboratorio,
     "Mapa": mapa,
     "Escenario 2": escenario,
-    "Agente integrado": agente,
     "Visión": vision,
     "Laboratorio CV": laboratorio_vision,
     "Agente multimodal": agente,
-    "Asistente": asistente,
+    "Búsqueda documental": asistente,
     "Límites y ética": limites_etica,
 }
 seleccion = st.sidebar.radio("Panel", list(vistas), key="panel")
 if datos is None and seleccion not in {
     "Ingreso tabular (RF1)",
-    "Agente integrado",
     "Visión",
     "Laboratorio CV",
-    "Asistente",
+    "Agente multimodal",
+    "Búsqueda documental",
     "Límites y ética",
 }:
     st.warning(
         "Esta vista necesita el agregado local de desembarques. "
-        "Ejecuta `uv run python -m src.data.monitoreo` cuando el dato DVC esté disponible."
+        "Verifica `data/processed/desembarques.parquet` y ejecuta "
+        "`uv run python -m src.data.monitoreo` para generarlo."
     )
     st.stop()
 vistas[seleccion](filtros, datos, corte)

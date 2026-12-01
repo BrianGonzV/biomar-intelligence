@@ -1,8 +1,8 @@
 # Guion de demostración (3–5 min)
 
-**Estado: guion listo; grabación y ensayo pendientes.** La demo no usa proveedor
-LLM ni remote DVC: presenta resultados y pasajes locales, no una respuesta
-generada. No ocultar errores, advertencias o pausas humanas con cortes.
+**Estado: guion listo; grabación y ensayo pendientes.** La demo usa datos y
+artefactos locales, sin DVC ni generación LLM; presenta pasajes recuperados, no
+una respuesta redactada. No ocultar errores, advertencias o pausas humanas con cortes.
 
 | Tiempo | Acción y frase guía | Evidencia a mostrar |
 |---|---|---|
@@ -11,7 +11,7 @@ generada. No ocultar errores, advertencias o pausas humanas con cortes.
 | 1:05–1:45 | Abrir mapa, mostrar marcadores, animación/3D y tabla de puertos sin coordenadas; señalar cobertura limitada. | Filtros compartidos, cobertura y datos no ubicados. |
 | 1:45–2:30 | Subir una imagen autorizada del test; revisar especie propuesta, confianza y Grad-CAM. | Predicción real y advertencia de que no confirma taxonomía. |
 | 2:30–3:20 | Ejecutar el agente con imagen, puerto y mes. Revisar herramientas, evidencia y advertencias; una persona decide aprobar/corregir/rechazar. | Traza local y decisión real de la persona. No usar aprobación automática como si fuera humana. |
-| 3:20–4:00 | Hacer una consulta sin respaldo o activar modo demo offline; mostrar el rechazo/pasajes y aclarar que no hay respuesta LLM. | Estado visible y fuente/página del fragmento. |
+| 3:20–4:00 | Hacer una consulta sin respaldo; mostrar los pasajes o el rechazo y aclarar que la búsqueda no redacta una respuesta. | Estado visible y fuente/página del fragmento. |
 | 4:00–4:30 | Cerrar con métricas y límites: tamaños de muestra, errores y necesidad de revisión. | Laboratorio CV/ML y model cards. |
 
 ## Antes de grabar

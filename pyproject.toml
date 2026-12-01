@@ -3,7 +3,6 @@ name = "biomar-intelligence"
 version = "0.1.0"
 requires-python = ">=3.12"
 dependencies = [
-    "dvc>=3.67.1",
     "geopandas>=1.2.0",
     "joblib>=1.6.0",
     "kaleido>=1.0",
@@ -45,12 +44,6 @@ vision = [
 corpus = ["pymupdf>=1.26.0"]
 rag = [
     "chromadb>=1.0.0",
-    "httpx>=0.28.1",
-    "langchain>=1.0.0",
-    "langchain-core>=1.0.0",
-    "langchain-ollama>=1.0.0",
-    "langchain-openai>=1.0.0",
-    "openai>=2.0.0",
     "pymupdf>=1.26.0",
     "sentence-transformers>=4.0.0",
 ]

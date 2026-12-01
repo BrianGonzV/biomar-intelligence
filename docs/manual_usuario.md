@@ -8,14 +8,16 @@ experimentales; este manual no acredita aprobación del Gate 3 ni de la Etapa 4.
 Desde la raíz del repositorio:
 
 ```powershell
-uv sync --locked
+uv sync --locked --extra rag --extra corpus --extra vision
 uv run streamlit run app.py --server.address 127.0.0.1
 ```
 
-La app usa artefactos locales. En un clon nuevo pueden faltar imágenes,
-agregados, checkpoint u otros archivos grandes: su recuperación DVC se deja
-pendiente y no se debe interpretar el estado vacío como ausencia de datos en el
-proyecto original.
+La aplicación usa artefactos locales. Descarga el paquete de datos desde la
+[entrega de GitHub](https://github.com/BrianGonzV/biomar-intelligence/releases/tag/datos-piura-2026-07)
+y extráelo desde la raíz del proyecto. No se usa DVC ni hay descarga automática.
+Si falta el agregado, confirma que existe
+`data/processed/desembarques.parquet` y ejecuta
+`uv run python -m src.data.monitoreo`.
 
 ## Vistas principales
 
@@ -37,18 +39,16 @@ proyecto original.
   la fecha exacta de la fotografía. En el conjunto de demo, 357 de 376 imágenes
   tienen fecha; las 19 restantes no se completan artificialmente. Solo imágenes
   con fecha, licencia admisible, calidad y curación confirmadas entran al split.
-- **Agente integrado:** permite foto opcional, especie manual, puerto y mes.
+- **Agente multimodal:** permite foto opcional, especie manual, puerto y mes.
   Ejecuta herramientas locales y detiene el flujo para revisión humana. La
   persona puede aprobar, corregir especie o rechazar; una corrección vuelve a
   ejecutar cálculos. No confundas una prueba automática de esa pausa con una
   aprobación real de usuario.
-- **Asistente:** en modo demo offline muestra pasajes recuperados, no redacta
-  una respuesta LLM. Si no hay proveedor configurado, muestra los pasajes y
-  avisa que no generó respuesta. El corte usa puntaje BM25 y está activo en modo
-  demostración: maximiza recuperación, pero sus etiquetas no tienen verificación
-  humana independiente. La app muestra esta advertencia; no uses el texto
-  recuperado como norma vigente ni presentes el umbral como validación de
-  producción.
+- **Búsqueda documental (RAG):** recupera pasajes del corpus local por BM25 y
+  presenta documento, página y texto; no redacta respuestas. El corte está
+  marcado como demostración y sus etiquetas no tienen verificación humana
+  independiente. No uses los fragmentos como norma vigente ni presentes el
+  umbral como validación de producción.
 - **Límites y ética:** alcance y advertencias del prototipo.
 
 ## Interpretar resultados
@@ -66,11 +66,11 @@ cuotas, fiscalización, sanciones ni decisiones comerciales.
 
 Las fuentes RAG pueden ser incompletas o no corresponder al taxón consultado.
 En el benchmark de recuperación, el corte acepta 13/13 preguntas con soporte y
-rechaza solo 2/7 casos sin soporte (los otros 5 superan el corte). No es una
-evaluación de respuestas completas ni de guardrails de extremo a extremo; estos
-se aplican por separado antes de recuperar. Abre el documento y comprueba la
-página antes de repetir una afirmación. Sin proveedor LLM, la app no genera una
-respuesta conversacional.
+rechaza solo 2/7 casos sin soporte (los otros 5 superan el corte). Las etiquetas
+no están verificadas independientemente. Es una evaluación del ranking, no de
+respuestas completas. La búsqueda bloquea consultas fuera del dominio,
+instrucciones de inyección y solicitudes que requieren autoridad competente.
+Abre el documento y comprueba la página antes de repetir una afirmación.
 
 ## Incidencias frecuentes
 
@@ -79,7 +79,7 @@ respuesta conversacional.
 | Una vista de datos aparece vacía | Comprueba que el agregado local existe y que cargó correctamente. |
 | Visión muestra `modelo_no_cargado` | No hay predicción; no presentes una especie. El checkpoint no se descarga automáticamente. |
 | Visión devuelve abstención | Solicita revisión experta; no fuerces una etiqueta. |
-| RAG muestra solo pasajes | Es el comportamiento esperado sin proveedor LLM o en modo demo offline. |
+| RAG muestra solo pasajes | Es el comportamiento esperado: la demo no redacta respuestas. |
 | El agente solicita revisión | Lee incertidumbres, pronóstico y recuperación; si monitoreo indica que no hay toneladas observadas, no lo interpretes como cero. Registra la decisión real de la persona. |
 | Un puerto no aparece geolocalizado | Consulta la tabla; no inventes coordenadas. |
 

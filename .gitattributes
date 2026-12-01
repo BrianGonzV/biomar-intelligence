@@ -1,12 +1,2 @@
-# Keep the files hashed by the DVC stages byte-identical on checkout.
 * text=auto eol=lf
 uv.lock text eol=lf
-data/raw/noaa_nino12.csv text eol=lf
-data/raw/vedas.csv text eol=lf
-data/splits/ml_split.json -text whitespace=cr-at-eol
-eval/ml/resultados.json -text whitespace=cr-at-eol
-src/data/monitoreo.py text eol=lf
-src/ml/baseline.py text eol=lf
-src/ml/entrenar.py text eol=lf
-src/ml/features.py text eol=lf
-src/ml/pipelines.py text eol=lf

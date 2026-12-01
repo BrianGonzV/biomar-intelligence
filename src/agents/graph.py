@@ -76,7 +76,6 @@ class AgentState(TypedDict, total=False):
     forecast: dict[str, Any]
     monitoring: dict[str, Any]
     retrieval: dict[str, Any]
-    answer: dict[str, Any]
     report: dict[str, Any]
     status: str
     errors: list[str]
@@ -308,44 +307,6 @@ def create_agent_graph(
             "trace": [*state.get("trace", []), "retrieve"],
         }
 
-    def synthesize(state: AgentState) -> dict[str, Any]:
-        request = state["request"]
-        docs = state.get("retrieval", {}).get("results", [])
-        question = request.get("question") or (
-            f"Resume la evidencia disponible sobre {state.get('species')}."
-        )
-        if not docs:
-            return {
-                "answer": {
-                    "answer": "No hay evidencia documental suficiente.",
-                    "sin_respaldo": True,
-                    "citations": [],
-                    "uncertainty": "sin_respaldo_documental",
-                    "llm_status": "not_used",
-                },
-                "trace": [*state.get("trace", []), "synthesize"],
-            }
-        try:
-            answer = _dump(tools["responder_con_rag"](question, docs))
-            answer["llm_status"] = "available"
-        except (RuntimeError, ValueError, ImportError, OSError, TimeoutError, ConnectionError) as exc:
-            answer = {
-                "answer": "Proveedor LLM no disponible; revise los pasajes citados antes de responder.",
-                "sin_respaldo": False,
-                "citations": [],
-                "uncertainty": f"llm_unavailable:{type(exc).__name__}",
-                "llm_status": "unavailable",
-            }
-        return {
-            "answer": answer,
-            "uncertainties": (
-                _append_unique(list(state.get("uncertainties", [])), answer["uncertainty"])
-                if answer.get("uncertainty")
-                else list(state.get("uncertainties", []))
-            ),
-            "trace": [*state.get("trace", []), "synthesize"],
-        }
-
     def human_review(state: AgentState) -> dict[str, Any]:
         review_count = state.get("review_count", 0)
         options = ["approve", "reject"] if review_count else ["approve", "correct", "reject"]
@@ -358,7 +319,6 @@ def create_agent_graph(
                 "forecast": state.get("forecast"),
                 "monitoring": state.get("monitoring"),
                 "retrieval": state.get("retrieval"),
-                "answer": state.get("answer"),
                 "uncertainties": state.get("uncertainties", []),
                 "errors": state.get("errors", []),
                 "allowed_actions": options,
@@ -423,7 +383,7 @@ def create_agent_graph(
             "vision": state.get("vision"),
             "forecast": state.get("forecast"),
             "monitoring": state.get("monitoring"),
-            "answer": state.get("answer"),
+            "retrieval": state.get("retrieval"),
             "citations": state.get("retrieval", {}).get("results", []),
             "uncertainties": state.get("uncertainties", []),
             "errors": state.get("errors", []),
@@ -463,7 +423,6 @@ def create_agent_graph(
     workflow.add_node("forecast", forecast)
     workflow.add_node("monitor", monitor)
     workflow.add_node("retrieve", retrieve)
-    workflow.add_node("synthesize", synthesize)
     workflow.add_node("human_review", human_review)
     workflow.add_node("create_report", create_report)
     workflow.add_edge(START, "validate_request")
@@ -477,8 +436,7 @@ def create_agent_graph(
     )
     workflow.add_edge("forecast", "monitor")
     workflow.add_edge("monitor", "retrieve")
-    workflow.add_edge("retrieve", "synthesize")
-    workflow.add_edge("synthesize", "human_review")
+    workflow.add_edge("retrieve", "human_review")
     workflow.add_conditional_edges(
         "human_review",
         after_review,

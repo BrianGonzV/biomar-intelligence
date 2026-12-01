@@ -34,6 +34,69 @@ def _reiniciar_sesion():
     st.session_state["biomar_ultima_actividad"] = time.monotonic()
 
 
+def _chatbot_flotante(filtros, datos, corte):
+    st.markdown(
+        """
+        <style>
+        div.st-key-biomar-chat-launcher {
+            position: fixed !important;
+            right: 1.25rem;
+            bottom: 1.25rem;
+            z-index: 9999;
+            width: fit-content;
+        }
+        div.st-key-biomar-chat-launcher button {
+            width: 3.75rem;
+            height: 3.75rem;
+            min-width: 3.75rem;
+            min-height: 3.75rem;
+            padding: 0;
+            border-radius: 50%;
+            box-shadow: 0 0.25rem 0.8rem rgba(0, 0, 0, 0.25);
+        }
+        div.st-key-biomar-chat-launcher button p {
+            margin: 0;
+            font-size: 1.6rem;
+            line-height: 1;
+        }
+        div[data-testid="stPopoverBody"][aria-label="🤖"] {
+            position: fixed !important;
+            top: auto !important;
+            right: 1.25rem !important;
+            bottom: 5.5rem !important;
+            left: auto !important;
+            width: min(28rem, calc(100vw - 2rem)) !important;
+            max-width: calc(100vw - 2rem) !important;
+            max-height: min(75vh, 42rem) !important;
+            margin: 0 !important;
+            overflow-y: auto !important;
+            transform: none !important;
+        }
+        @media (max-width: 640px) {
+            div.st-key-biomar-chat-launcher {
+                right: 0.75rem;
+                bottom: 0.75rem;
+            }
+            div[data-testid="stPopoverBody"][aria-label="🤖"] {
+                right: 0.75rem !important;
+                bottom: 5rem !important;
+            }
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
+    with st.popover(
+        "🤖",
+        key="biomar-chat-launcher",
+        type="primary",
+        help="Abrir el chatbot BioMar",
+        on_change="rerun",
+    ) as chatbot:
+        if chatbot.open:
+            asistente(filtros, datos, corte)
+
+
 @st.fragment(run_every="5s")
 def _vigilar_inactividad():
     if not st.session_state.get("modo_kiosco", False):
@@ -76,7 +139,6 @@ vistas = {
     "Visión": vision,
     "Laboratorio CV": laboratorio_vision,
     "Agente multimodal": agente,
-    "Búsqueda documental": asistente,
     "Límites y ética": limites_etica,
 }
 seleccion = st.sidebar.radio("Panel", list(vistas), key="panel")
@@ -85,7 +147,6 @@ if datos is None and seleccion not in {
     "Visión",
     "Laboratorio CV",
     "Agente multimodal",
-    "Búsqueda documental",
     "Límites y ética",
 }:
     st.warning(
@@ -93,5 +154,6 @@ if datos is None and seleccion not in {
         "Verifica `data/processed/desembarques.parquet` y ejecuta "
         "`uv run python -m src.data.monitoreo` para generarlo."
     )
-    st.stop()
-vistas[seleccion](filtros, datos, corte)
+else:
+    vistas[seleccion](filtros, datos, corte)
+_chatbot_flotante(filtros, datos, corte)

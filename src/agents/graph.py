@@ -5,6 +5,7 @@ from __future__ import annotations
 import base64
 import binascii
 import hashlib
+from collections.abc import Callable
 from datetime import UTC, datetime
 from typing import Any, Literal, TypedDict
 
@@ -76,6 +77,7 @@ class AgentState(TypedDict, total=False):
     forecast: dict[str, Any]
     monitoring: dict[str, Any]
     retrieval: dict[str, Any]
+    assistant_response: dict[str, Any] | None
     report: dict[str, Any]
     status: str
     errors: list[str]
@@ -102,6 +104,7 @@ def create_agent_graph(
     tool_overrides: dict[str, Any] | None = None,
     *,
     checkpointer: Any | None = None,
+    response_generator: Callable[..., Any] | None = None,
 ):
     tools = crear_herramientas()
     if tool_overrides:
@@ -307,6 +310,73 @@ def create_agent_graph(
             "trace": [*state.get("trace", []), "retrieve"],
         }
 
+    def synthesize(state: AgentState) -> dict[str, Any]:
+        retrieval = state.get("retrieval", {})
+        evidence_approved = (
+            retrieval.get("threshold_calibrated") is True
+            and not retrieval.get("sin_respaldo", True)
+        )
+        computed_context = {
+            "especie": state.get("species") or state.get("request", {}).get("species"),
+            "vision": state.get("vision"),
+            "pronostico": state.get("forecast"),
+            "monitoreo": state.get("monitoring"),
+        }
+        question = state.get("request", {}).get("question", "")
+        invocation = {
+            "name": "generar_respuesta_gemini",
+            "arguments": {
+                "question_length": len(question),
+                "documents_sent": len(retrieval.get("results", []))
+                if evidence_approved
+                else 0,
+                "evidence_approved": evidence_approved,
+            },
+        }
+        try:
+            if response_generator is None:
+                from src.rag.chatbot import generar_respuesta
+
+                generator = generar_respuesta
+            else:
+                generator = response_generator
+            response = generator(
+                question,
+                computed_context=computed_context,
+                retrieved_documents=retrieval.get("results", []),
+                evidence_approved=evidence_approved,
+                history=[],
+            )
+            response_data = _dump(response)
+        except (
+            ImportError,
+            OSError,
+            RuntimeError,
+            TimeoutError,
+            ConnectionError,
+            TypeError,
+            ValueError,
+        ) as exc:
+            invocation.update(status="error", error=type(exc).__name__)
+            return {
+                "status": "llm_unavailable",
+                "errors": [
+                    *state.get("errors", []),
+                    f"Síntesis Gemini fallida: {type(exc).__name__}.",
+                ],
+                "tool_invocations": [
+                    *state.get("tool_invocations", []),
+                    invocation,
+                ],
+                "trace": [*state.get("trace", []), "synthesize"],
+            }
+        invocation["status"] = "ok"
+        return {
+            "assistant_response": response_data,
+            "tool_invocations": [*state.get("tool_invocations", []), invocation],
+            "trace": [*state.get("trace", []), "synthesize"],
+        }
+
     def human_review(state: AgentState) -> dict[str, Any]:
         review_count = state.get("review_count", 0)
         options = ["approve", "reject"] if review_count else ["approve", "correct", "reject"]
@@ -319,6 +389,7 @@ def create_agent_graph(
                 "forecast": state.get("forecast"),
                 "monitoring": state.get("monitoring"),
                 "retrieval": state.get("retrieval"),
+                "assistant_response": state.get("assistant_response"),
                 "uncertainties": state.get("uncertainties", []),
                 "errors": state.get("errors", []),
                 "allowed_actions": options,
@@ -356,6 +427,7 @@ def create_agent_graph(
             return {
                 "request": request,
                 "species": decision.corrected_species,
+                "assistant_response": None,
                 "review_count": review_count + 1,
                 "human_decision": decision.model_dump(mode="json"),
                 "status": "correction_applied",
@@ -384,6 +456,7 @@ def create_agent_graph(
             "forecast": state.get("forecast"),
             "monitoring": state.get("monitoring"),
             "retrieval": state.get("retrieval"),
+            "assistant_response": state.get("assistant_response"),
             "citations": state.get("retrieval", {}).get("results", []),
             "uncertainties": state.get("uncertainties", []),
             "errors": state.get("errors", []),
@@ -423,6 +496,7 @@ def create_agent_graph(
     workflow.add_node("forecast", forecast)
     workflow.add_node("monitor", monitor)
     workflow.add_node("retrieve", retrieve)
+    workflow.add_node("synthesize", synthesize)
     workflow.add_node("human_review", human_review)
     workflow.add_node("create_report", create_report)
     workflow.add_edge(START, "validate_request")
@@ -436,7 +510,8 @@ def create_agent_graph(
     )
     workflow.add_edge("forecast", "monitor")
     workflow.add_edge("monitor", "retrieve")
-    workflow.add_edge("retrieve", "human_review")
+    workflow.add_edge("retrieve", "synthesize")
+    workflow.add_edge("synthesize", "human_review")
     workflow.add_conditional_edges(
         "human_review",
         after_review,

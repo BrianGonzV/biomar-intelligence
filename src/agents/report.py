@@ -133,6 +133,29 @@ def generar_reporte_docx(report: dict[str, Any]) -> bytes:
     if retrieval.get("retrieval_warning"):
         document.add_paragraph(str(retrieval["retrieval_warning"]))
 
+    document.add_heading("Síntesis Gemini", level=1)
+    assistant_response = report.get("assistant_response") or {}
+    if assistant_response:
+        document.add_paragraph(
+            str(assistant_response.get("respuesta", ""))
+        )
+        for observation in assistant_response.get("observaciones", []):
+            document.add_paragraph(
+                f"{observation.get('tipo', 'observación')}: "
+                f"{observation.get('texto', '')}",
+                style="List Bullet",
+            )
+        for question in assistant_response.get("preguntas_aclaracion", []):
+            document.add_paragraph(
+                f"Pregunta pendiente: {question}",
+                style="List Bullet",
+            )
+        document.add_paragraph(
+            str(assistant_response.get("revision", "Pendiente de revisión humana."))
+        )
+    else:
+        document.add_paragraph("No se generó síntesis Gemini.")
+
     document.add_heading("Revisión humana", level=1)
     decision = report.get("human_decision") or {}
     document.add_paragraph(

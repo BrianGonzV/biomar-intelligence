@@ -37,6 +37,26 @@ def _render_result(result: dict) -> None:
     if result.get("retrieval"):
         st.subheader("Evidencia documental")
         st.json(result["retrieval"])
+    if result.get("assistant_response"):
+        st.subheader("Síntesis Gemini")
+        response = result["assistant_response"]
+        st.markdown(response.get("respuesta", ""))
+        for observation in response.get("observaciones", []):
+            st.markdown(
+                f"**{observation.get('tipo', 'observación')}:** "
+                f"{observation.get('texto', '')}"
+            )
+        for citation in response.get("referencias_cientificas", []):
+            st.caption(
+                f"{citation.get('doc_id')} · p. {citation.get('page_number')} · "
+                f"{citation.get('chunk_id')}: {citation.get('quote')}"
+            )
+        if response.get("preguntas_aclaracion"):
+            for question in response["preguntas_aclaracion"]:
+                st.info("Para continuar: " + question)
+        if response.get("sin_respaldo_documental"):
+            st.warning("No hay respaldo documental aprobado para la síntesis.")
+        st.caption(response.get("revision", "Pendiente de revisión humana."))
     if result.get("uncertainties"):
         st.warning("Incertidumbres: " + "; ".join(result["uncertainties"]))
     if result.get("errors"):
@@ -124,7 +144,7 @@ def agente(_filtros=None, _datos=None, _corte=None):
             "Puerto (opcional)", key=f"biomar_agent_port_{scenario}"
         )
     request["question"] = st.text_input(
-        "Consulta documental opcional (solo recuperación de pasajes)",
+        "Consulta para orientar la síntesis Gemini y la búsqueda documental",
         key=f"biomar_agent_question_{scenario}",
     )
 
@@ -132,12 +152,14 @@ def agente(_filtros=None, _datos=None, _corte=None):
         thread_id = uuid.uuid4().hex
         st.session_state["biomar_agent_thread_id"] = thread_id
         st.session_state["biomar_agent_result"] = start_agent(request, thread_id)
+        _guardar_resumen_agente(st.session_state["biomar_agent_result"])
         st.rerun()
 
     result = st.session_state.get("biomar_agent_result")
     thread_id = st.session_state.get("biomar_agent_thread_id")
     if not result:
         return
+    _guardar_resumen_agente(result)
     _render_result(result)
     _render_human_review(result, thread_id)
     if result.get("status") == "approved" and result.get("report"):
@@ -152,6 +174,7 @@ def agente(_filtros=None, _datos=None, _corte=None):
             clear_agent(thread_id)
             st.session_state.pop("biomar_agent_result", None)
             st.session_state.pop("biomar_agent_thread_id", None)
+            st.session_state.pop("biomar_agent_summary", None)
             st.rerun()
     elif result.get("status") == "rejected":
         st.error("Caso rechazado por revisión humana; no se generó informe.")
@@ -159,6 +182,7 @@ def agente(_filtros=None, _datos=None, _corte=None):
             clear_agent(thread_id)
             st.session_state.pop("biomar_agent_result", None)
             st.session_state.pop("biomar_agent_thread_id", None)
+            st.session_state.pop("biomar_agent_summary", None)
             st.rerun()
     elif result.get("status") in {
         "invalid_request",
@@ -168,4 +192,22 @@ def agente(_filtros=None, _datos=None, _corte=None):
         clear_agent(thread_id)
         st.session_state.pop("biomar_agent_result", None)
         st.session_state.pop("biomar_agent_thread_id", None)
+        st.session_state.pop("biomar_agent_summary", None)
         st.rerun()
+
+
+def _guardar_resumen_agente(result):
+    st.session_state["biomar_agent_summary"] = {
+        key: result.get(key)
+        for key in (
+            "status",
+            "species",
+            "vision",
+            "forecast",
+            "monitoring",
+            "assistant_response",
+            "uncertainties",
+            "errors",
+        )
+        if result.get(key) is not None
+    }

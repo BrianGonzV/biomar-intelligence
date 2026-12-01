@@ -38,6 +38,13 @@ def vision(filtros, datos, corte):
     except (UnidentifiedImageError, OSError, Image.DecompressionBombError):
         st.error("No se pudo leer la imagen. Comprueba el archivo y su formato.")
         return
+    st.session_state["biomar_last_vision"] = {
+        "estado": resultado.estado,
+        "especie": resultado.especie,
+        "confianza_calibrada": resultado.confianza_calibrada,
+        "advertencias": resultado.advertencias,
+        "top_k": [item.model_dump(mode="json") for item in resultado.top_k],
+    }
     st.image(imagen, caption=archivo.name, width="stretch")
     if resultado.estado == "modelo_no_cargado":
         st.warning(

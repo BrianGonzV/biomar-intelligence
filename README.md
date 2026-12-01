@@ -23,6 +23,12 @@ uv run python -m src.data.ingest_tabular
 uv run python -m src.data.monitoreo
 ```
 
+El chatbot usa Gemini. Copia `.env.example` a `.env` en la raíz y configura
+`GOOGLE_API_KEY` localmente; nunca pegues la clave en el chat ni la guardes en
+Git. Las consultas, filtros, resultados resumidos y pasajes recuperados se
+envían a Google. Sin clave, el chatbot no generará respuesta, pero el resto de
+la aplicación puede seguir usándose.
+
 ## Validación y demo
 
 ```powershell
@@ -33,11 +39,18 @@ uv run streamlit run app.py --server.address 127.0.0.1
 ```
 
 `make eval-rag` y `make eval-rag-dense` ejecutan los benchmarks de recuperación.
-La demo RAG es retrieval-only: muestra fragmentos, documento y página; no redacta
-respuestas con un LLM. El umbral actual está marcado como `demo`, y sus etiquetas
-no han tenido revisión independiente. El benchmark recupera 13/13 preguntas con
-soporte y rechaza solo 2/7 preguntas sin soporte, por lo que cinco negativas aún
-pueden pasar el corte.
+El chatbot combina resultados computados con pasajes aprobados por el umbral
+RAG, genera una salida estructurada y comprueba las citas contra el texto local.
+El umbral está marcado como `demo` y sus etiquetas no tienen revisión
+independiente; comprueba las fuentes y revisa cada respuesta. La API de Gemini
+no recibe imágenes ni se usa para la clasificación visual.
+
+Para comparar respuestas sin/con RAG en las 20 consultas, configura la clave
+local y ejecuta `uv run python -m src.rag.answer_benchmark`. Esto puede realizar
+hasta 40 llamadas a Gemini y envía preguntas y pasajes a Google. El JSON guarda
+las dos respuestas, recuperación y coincidencia de citas; fidelidad y cobertura
+de respuestas quedan pendientes de revisión humana, no se inventan como métricas
+automáticas.
 
 El agente multimodal registra llamadas a visión, pronóstico, monitoreo y
 recuperación documental. La persona puede aprobar, corregir o rechazar el

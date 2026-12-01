@@ -23,9 +23,15 @@ def _tools(*, species="POTA", documents=True):
                 }
             ],
             "sin_respaldo": False,
+            "threshold_calibrated": True,
         }
         if documents
-        else {"results": [], "sin_respaldo": True, "reason": "evidencia_insuficiente"}
+        else {
+            "results": [],
+            "sin_respaldo": True,
+            "reason": "evidencia_insuficiente",
+            "threshold_calibrated": True,
+        }
     )
     return {
         "identificar_especie": lambda image, mime: {
@@ -53,6 +59,27 @@ def _tools(*, species="POTA", documents=True):
     }
 
 
+def _chat_response(
+    question,
+    *,
+    computed_context,
+    retrieved_documents,
+    evidence_approved,
+    history,
+):
+    return {
+        "respuesta": "Resumen experimental pendiente de revisión humana.",
+        "especie_probable": computed_context.get("especie"),
+        "confianza": None,
+        "volumen_proyectado": None,
+        "referencias_cientificas": [],
+        "observaciones": [],
+        "preguntas_aclaracion": [],
+        "sin_respaldo_documental": not evidence_approved,
+        "revision": "Pendiente de revisión humana.",
+    }
+
+
 def _run(graph, request, thread="test-thread"):
     return graph.invoke(
         {"request": request},
@@ -62,7 +89,11 @@ def _run(graph, request, thread="test-thread"):
 
 def test_scenario_three_calls_all_four_tools_and_requires_human_approval():
     tools = _tools()
-    graph = create_agent_graph(tools, checkpointer=InMemorySaver())
+    graph = create_agent_graph(
+        tools,
+        checkpointer=InMemorySaver(),
+        response_generator=_chat_response,
+    )
     request = {
         "scenario": "escenario_3",
         "month": "2026-07",
@@ -72,20 +103,26 @@ def test_scenario_three_calls_all_four_tools_and_requires_human_approval():
 
     pending = _run(graph, request)
 
-    assert [call["name"] for call in pending["tool_invocations"]] == [
+    assert [call["name"] for call in pending["tool_invocations"][:4]] == [
         "identificar_especie",
         "pronosticar_desembarque",
         "generar_reporte_monitoreo",
         "buscar_ficha_especie",
     ]
+    assert pending["tool_invocations"][-1]["name"] == "generar_respuesta_gemini"
     assert "image_base64" not in pending["request"]
-    assert pending["tool_invocations"][-1]["arguments"]["query"].startswith(
+    assert pending["tool_invocations"][3]["arguments"]["query"].startswith(
         "Especie: pota"
     )
     assert pending["retrieval"]["results"]
     assert "answer" not in pending
+    assert pending["assistant_response"]["respuesta"].startswith("Resumen")
+    assert "synthesize" in pending["trace"]
     assert pending["__interrupt__"][0].value["type"] == "human_review"
     assert "answer" not in pending["__interrupt__"][0].value
+    assert pending["__interrupt__"][0].value["assistant_response"] == pending[
+        "assistant_response"
+    ]
     assert pending["status"] == "running"
 
     approved = graph.invoke(
@@ -95,11 +132,16 @@ def test_scenario_three_calls_all_four_tools_and_requires_human_approval():
 
     assert approved["status"] == "approved"
     assert approved["report"]["human_decision"]["action"] == "approve"
+    assert approved["report"]["assistant_response"]["respuesta"].startswith("Resumen")
 
 
 def test_human_correction_recomputes_forecast_before_second_approval():
     tools = _tools()
-    graph = create_agent_graph(tools, checkpointer=InMemorySaver())
+    graph = create_agent_graph(
+        tools,
+        checkpointer=InMemorySaver(),
+        response_generator=_chat_response,
+    )
     thread = "correction-thread"
     _run(
         graph,
@@ -124,7 +166,11 @@ def test_human_correction_recomputes_forecast_before_second_approval():
 
 
 def test_invalid_request_stops_without_tool_calls():
-    graph = create_agent_graph(_tools(), checkpointer=InMemorySaver())
+    graph = create_agent_graph(
+        _tools(),
+        checkpointer=InMemorySaver(),
+        response_generator=_chat_response,
+    )
     result = _run(
         graph,
         {"scenario": "escenario_2", "species": "POTA", "month": "July"},
@@ -137,7 +183,9 @@ def test_invalid_request_stops_without_tool_calls():
 
 def test_retrieval_ablation_is_reported_as_unanswered_evidence():
     graph = create_agent_graph(
-        _tools(documents=False), checkpointer=InMemorySaver()
+        _tools(documents=False),
+        checkpointer=InMemorySaver(),
+        response_generator=_chat_response,
     )
     pending = _run(
         graph,
@@ -147,7 +195,29 @@ def test_retrieval_ablation_is_reported_as_unanswered_evidence():
 
     assert "sin_respaldo_documental" in pending["uncertainties"]
     assert pending["retrieval"]["sin_respaldo"]
+    assert pending["assistant_response"]["sin_respaldo_documental"]
     assert "answer" not in pending
+
+
+def test_agent_keeps_human_review_available_when_gemini_is_unconfigured():
+    def fail_generation(*args, **kwargs):
+        raise RuntimeError("missing key")
+
+    graph = create_agent_graph(
+        _tools(),
+        checkpointer=InMemorySaver(),
+        response_generator=fail_generation,
+    )
+    pending = _run(
+        graph,
+        {"scenario": "escenario_2", "species": "POTA", "month": "2026-07"},
+        "gemini-error-thread",
+    )
+
+    assert pending["status"] == "llm_unavailable"
+    assert not pending.get("assistant_response")
+    assert any("Síntesis Gemini fallida" in item for item in pending["errors"])
+    assert pending["__interrupt__"][0].value["type"] == "human_review"
 
 
 def test_docx_export_requires_approval_and_contains_audit_sections():
@@ -164,6 +234,12 @@ def test_docx_export_requires_approval_and_contains_audit_sections():
                 "content": "Evidencia recuperada de prueba.",
             }
         ],
+        "assistant_response": {
+            "respuesta": "Resumen respaldado por la evidencia.",
+            "observaciones": [],
+            "preguntas_aclaracion": [],
+            "revision": "Pendiente de revisión humana.",
+        },
         "tool_invocations": [{"name": "pronosticar_desembarque", "status": "ok"}],
     }
 
@@ -179,6 +255,8 @@ def test_docx_export_requires_approval_and_contains_audit_sections():
     assert "BioMar Intelligence" in text
     assert "Evidencia recuperada de prueba." in text
     assert "Revisión humana" in text
+    assert "Resumen respaldado por la evidencia." in text
+    assert "Síntesis Gemini" in text
     assert "Herramientas ejecutadas" in text
 
 

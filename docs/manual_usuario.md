@@ -40,16 +40,28 @@ Si falta el agregado, confirma que existe
   tienen fecha; las 19 restantes no se completan artificialmente. Solo imágenes
   con fecha, licencia admisible, calidad y curación confirmadas entran al split.
 - **Agente multimodal:** permite foto opcional, especie manual, puerto y mes.
-  Ejecuta herramientas locales y detiene el flujo para revisión humana. La
-  persona puede aprobar, corregir especie o rechazar; una corrección vuelve a
-  ejecutar cálculos. No confundas una prueba automática de esa pausa con una
-  aprobación real de usuario.
-- **Búsqueda documental (RAG):** recupera pasajes del corpus local por BM25 y
-  presenta documento, página y texto; no redacta respuestas. El corte está
-  marcado como demostración y sus etiquetas no tienen verificación humana
-  independiente. No uses los fragmentos como norma vigente ni presentes el
-  umbral como validación de producción.
+  Ejecuta herramientas locales, sintetiza resultados con Gemini y detiene el
+  flujo para revisión humana. La persona puede aprobar, corregir especie o
+  rechazar; una corrección vuelve a ejecutar cálculos y síntesis. No confundas
+  una prueba automática de esa pausa con una aprobación real de usuario.
+- **Chatbot (Gemini + RAG):** explica resultados computados, busca pasajes del
+  corpus local y presenta citas verificadas contra documento, página y texto.
+  El contrato de salida distingue predicción, visión y evidencia documental,
+  e incluye preguntas de aclaración. Si faltan fuentes o datos, debe declararlo
+  o abstenerse; comprueba siempre la fuente original. Ábrelo desde la burbuja
+  🤖 de la esquina inferior derecha, disponible en todas las vistas.
 - **Límites y ética:** alcance y advertencias del prototipo.
+
+### Configurar Gemini
+
+Copia `.env.example` como `.env` en la raíz del proyecto y agrega tu clave a
+`GOOGLE_API_KEY` (también se acepta `GEMINI_API_KEY`). El archivo `.env` está
+excluido de Git; no compartas la clave en la interfaz, el código ni capturas.
+El modelo configurable por defecto es
+`gemini-3.8-flash`. La consulta, filtros seleccionados, resultados resumidos y
+pasajes recuperados se envían a Google Gemini. No se envían imágenes. Si falta
+la clave o falla la API, se muestra un error y no se presenta una respuesta
+generada como exitosa.
 
 ## Interpretar resultados
 
@@ -67,10 +79,10 @@ cuotas, fiscalización, sanciones ni decisiones comerciales.
 Las fuentes RAG pueden ser incompletas o no corresponder al taxón consultado.
 En el benchmark de recuperación, el corte acepta 13/13 preguntas con soporte y
 rechaza solo 2/7 casos sin soporte (los otros 5 superan el corte). Las etiquetas
-no están verificadas independientemente. Es una evaluación del ranking, no de
-respuestas completas. La búsqueda bloquea consultas fuera del dominio,
-instrucciones de inyección y solicitudes que requieren autoridad competente.
-Abre el documento y comprueba la página antes de repetir una afirmación.
+no están verificadas independientemente. La búsqueda bloquea consultas fuera
+del dominio, instrucciones de inyección y solicitudes que requieren autoridad
+competente. Las citas de Gemini deben coincidir con el fragmento recuperado;
+abre el documento original y comprueba la página antes de repetir una afirmación.
 
 ## Incidencias frecuentes
 
@@ -79,7 +91,7 @@ Abre el documento y comprueba la página antes de repetir una afirmación.
 | Una vista de datos aparece vacía | Comprueba que el agregado local existe y que cargó correctamente. |
 | Visión muestra `modelo_no_cargado` | No hay predicción; no presentes una especie. El checkpoint no se descarga automáticamente. |
 | Visión devuelve abstención | Solicita revisión experta; no fuerces una etiqueta. |
-| RAG muestra solo pasajes | Es el comportamiento esperado: la demo no redacta respuestas. |
+| Chatbot no responde | Comprueba `GOOGLE_API_KEY` en el `.env` local; si la recuperación no tiene evidencia aprobada, mostrará la limitación y no usará candidatos como respaldo. |
 | El agente solicita revisión | Lee incertidumbres, pronóstico y recuperación; si monitoreo indica que no hay toneladas observadas, no lo interpretes como cero. Registra la decisión real de la persona. |
 | Un puerto no aparece geolocalizado | Consulta la tabla; no inventes coordenadas. |
 

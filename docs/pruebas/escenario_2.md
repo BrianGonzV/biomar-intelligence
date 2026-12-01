@@ -40,22 +40,3 @@ la pota”.
 **Resultado:** el pronóstico se generó con advertencias y el monitoreo no pudo
 confirmar un valor para el mes consultado. El escenario queda pendiente de
 revisión; la recuperación documental no se considera aprobada.
-=======
-## Reproducibilidad
-
-El CSV oficial local tiene 471.607 bytes y MD5
-`7ada7591fd434855db3673f9d70299ef`, coincidente con su puntero DVC. El Parquet
-regenerado tiene 4.653 filas y MD5 `a649c7faef6042f36d18ac348b0f8d66`, distinto
-del puntero DVC `cd046d58f499ec5eb6156a8fa3db11a5`. Además, no existe remote DVC ni
-objetos en caché; el escenario se puede repetir en este workspace, pero no en un
-clon limpio todavía.
-
-## Tiempos disponibles
-
-La medición local de 30 ejecuciones del grafo reporta mediana 66,55 ms y P95
-107,74 ms (`eval/tiempos_ml.json`). La medición de navegador de 10 ejecuciones
-reporta mediana 414,71 ms y P95 452,04 ms
-(`eval/tiempos_navegador_escenario_2.json`). Son mediciones de este entorno y
-este escenario, no SLA ni comparación entre equipos. No se dispone aún de la
-misma medición para los escenarios 1 y 3.
->>>>>>> c0ace0b (etapa 4)

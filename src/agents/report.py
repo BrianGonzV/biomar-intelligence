@@ -111,14 +111,10 @@ def generar_reporte_docx(report: dict[str, Any]) -> bytes:
         document.add_paragraph("No se generó un reporte de monitoreo.")
 
     document.add_heading("Evidencia documental", level=1)
-    answer = report.get("answer") or {}
-    if answer.get("answer"):
-        document.add_paragraph(str(answer["answer"]))
-        if answer.get("uncertainty"):
-            document.add_paragraph(f"Incertidumbre: {answer['uncertainty']}")
-    citations = answer.get("citations") or []
-    if not citations:
-        citations = report.get("citations", [])
+    retrieval = report.get("retrieval") or {}
+    if retrieval.get("sin_respaldo"):
+        document.add_paragraph("La búsqueda no recuperó evidencia suficiente.")
+    citations = report.get("citations", [])
     if citations:
         table = document.add_table(rows=1, cols=4)
         table.style = "Light Shading Accent 1"
@@ -133,7 +129,32 @@ def generar_reporte_docx(report: dict[str, Any]) -> bytes:
             row[2].text = str(citation.get("chunk_id", ""))
             row[3].text = str(citation.get("quote", citation.get("content", "")))[:1000]
     else:
-        document.add_paragraph("Sin citas documentales verificables.")
+        document.add_paragraph("No se recuperaron pasajes documentales.")
+    if retrieval.get("retrieval_warning"):
+        document.add_paragraph(str(retrieval["retrieval_warning"]))
+
+    document.add_heading("Síntesis Gemini", level=1)
+    assistant_response = report.get("assistant_response") or {}
+    if assistant_response:
+        document.add_paragraph(
+            str(assistant_response.get("respuesta", ""))
+        )
+        for observation in assistant_response.get("observaciones", []):
+            document.add_paragraph(
+                f"{observation.get('tipo', 'observación')}: "
+                f"{observation.get('texto', '')}",
+                style="List Bullet",
+            )
+        for question in assistant_response.get("preguntas_aclaracion", []):
+            document.add_paragraph(
+                f"Pregunta pendiente: {question}",
+                style="List Bullet",
+            )
+        document.add_paragraph(
+            str(assistant_response.get("revision", "Pendiente de revisión humana."))
+        )
+    else:
+        document.add_paragraph("No se generó síntesis Gemini.")
 
     document.add_heading("Revisión humana", level=1)
     decision = report.get("human_decision") or {}

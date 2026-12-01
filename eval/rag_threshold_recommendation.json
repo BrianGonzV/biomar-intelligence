@@ -1,0 +1,126 @@
+{
+  "generated_at": "2026-12-01T14:56:21.598064+00:00",
+  "n_cases": 20,
+  "objective": "sensitivity",
+  "score_type": "bm25",
+  "reviewers": [
+    "Copilot-assisted demo review"
+  ],
+  "labels_independently_verified": false,
+  "demo_only": true,
+  "recommendation_only": true,
+  "must_not_be_applied_without_independent_validation": true,
+  "selected": {
+    "threshold": 9.369467991298631,
+    "sensitivity": 1.0,
+    "specificity": 0.2857142857142857,
+    "balanced_accuracy": 0.6428571428571428,
+    "tp": 13,
+    "tn": 2,
+    "fp": 5,
+    "fn": 0
+  },
+  "case_scores": [
+    {
+      "question_id": "Q01",
+      "score": 16.132883249181873,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q02",
+      "score": 17.737728967797704,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q03",
+      "score": 10.346425569696429,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q04",
+      "score": 9.369467991298631,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q05",
+      "score": 17.944115805468428,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q06",
+      "score": 13.368044935614348,
+      "expected_support": false
+    },
+    {
+      "question_id": "Q07",
+      "score": 8.315566170217258,
+      "expected_support": false
+    },
+    {
+      "question_id": "Q08",
+      "score": 6.943561974250066,
+      "expected_support": false
+    },
+    {
+      "question_id": "Q09",
+      "score": 14.985198192433012,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q10",
+      "score": 22.177995689371077,
+      "expected_support": false
+    },
+    {
+      "question_id": "Q11",
+      "score": 15.13487446842506,
+      "expected_support": false
+    },
+    {
+      "question_id": "Q12",
+      "score": 16.192308835864303,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q13",
+      "score": 21.981673015588107,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q14",
+      "score": 25.91117258205191,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q15",
+      "score": 27.592001686544364,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q16",
+      "score": 30.233835340605452,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q17",
+      "score": 20.65194059401522,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q18",
+      "score": 14.312095168719788,
+      "expected_support": true
+    },
+    {
+      "question_id": "Q19",
+      "score": 10.263533696348848,
+      "expected_support": false
+    },
+    {
+      "question_id": "Q20",
+      "score": 13.373660962680566,
+      "expected_support": false
+    }
+  ],
+  "retrieval_warning": "Umbral RAG de demostración activo; sus etiquetas no tienen validación humana independiente."
+}

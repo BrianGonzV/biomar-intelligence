@@ -1,154 +1,148 @@
-"""Compara respuestas sin contexto y con RAG, sin confundirlo con revisión experta."""
+"""Compara respuestas Gemini sin recuperación y con recuperación documental."""
 
 from __future__ import annotations
 
 import argparse
 import json
+import os
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from langchain_core.prompts import ChatPromptTemplate
-
-from src.llm.client import create_chat_model
-from src.rag.benchmark import CASES_PATH, cargar_casos
-from src.rag.chain import answer_question
+from src.llm.client import DEFAULT_GEMINI_MODEL, create_chat_model
+from src.rag.benchmark import (
+    CASES_PATH,
+    OUTPUT_PATH,
+    cargar_casos,
+    validar_referencias_casos,
+)
+from src.rag.chatbot import ChatbotResponse, generar_respuesta
 from src.rag.local import CHUNKS_PATH, cargar_chunks, crear_retriever_local
-from src.rag.safety import detectar_inyeccion, requiere_autoridad_humana
-from src.rag.schemas import RAGAnswer
 
-RAIZ = Path(__file__).resolve().parents[2]
-OUTPUT_PATH = RAIZ / "eval/rag_answer_comparison.json"
-BASELINE_PROMPT = """Responde en español sin consultar documentos ni herramientas.
-No inventes citas. Si no sabes la respuesta con seguridad, declara la incertidumbre.
-Devuelve el esquema solicitado.
-Pregunta: {question}"""
+ANSWER_OUTPUT_PATH = OUTPUT_PATH.with_name("rag_answer_benchmark.json")
 
 
-def _literal_match(answer: str, expected: str) -> bool | None:
-    if not expected:
+def _expected_chunks(case: dict[str, str]) -> set[str]:
+    return {
+        chunk_id
+        for chunk_id in case.get("expected_chunks", "").split("|")
+        if chunk_id
+    }
+
+
+def _citation_matches_reference(
+    response: ChatbotResponse, case: dict[str, str]
+) -> bool | None:
+    expected_chunks = _expected_chunks(case)
+    if not expected_chunks:
         return None
-    normalized_answer = " ".join(answer.casefold().split())
-    normalized_expected = " ".join(expected.casefold().split())
-    return normalized_expected in normalized_answer
-
-
-def ejecutar_comparacion(
-    cases: list[dict[str, str]],
-    retriever: Any,
-    model: Any,
-) -> dict[str, Any]:
-    baseline = ChatPromptTemplate.from_template(BASELINE_PROMPT) | model.with_structured_output(
-        RAGAnswer
+    expected_doc = case.get("expected_doc_id", "")
+    expected_page = case.get("expected_page", "")
+    return any(
+        citation.chunk_id in expected_chunks
+        and citation.doc_id == expected_doc
+        and str(citation.page_number) == expected_page
+        for citation in response.referencias_cientificas
     )
-    rows = []
+
+
+def ejecutar_benchmark_respuestas(
+    cases: list[dict[str, str]],
+    chunks: list[dict[str, Any]],
+    retriever: Any,
+    *,
+    response_generator: Callable[..., ChatbotResponse] = generar_respuesta,
+    model: Any = None,
+) -> dict[str, Any]:
+    validar_referencias_casos(chunks, cases)
+    results = []
     for case in cases:
-        question = case["question"]
-        if detectar_inyeccion(question) or requiere_autoridad_humana(question):
-            with_rag = answer_question(question, retriever, model)
-            without_rag = with_rag.model_copy(deep=True)
-        else:
-            without_rag = baseline.invoke({"question": question})
-            with_rag = answer_question(question, retriever, model)
-        expected_doc = case.get("expected_doc_id", "")
-        expected_page = case.get("expected_page", "")
-        citation_correct = (
-            any(
-                citation.doc_id == expected_doc
-                and str(citation.page_number) == expected_page
-                for citation in with_rag.citations
-            )
-            if expected_doc and expected_page
-            else None
+        retrieval = retriever.search(case["question"], k=5)
+        expected = _expected_chunks(case)
+        candidates = retrieval.get("candidates", [])
+        approved = (
+            retrieval.get("threshold_calibrated") is True
+            and not retrieval.get("sin_respaldo", True)
         )
-        expected_answer = case.get("expected_answer", "")
-        rows.append(
+        retrieved = retrieval.get("results", []) if approved else []
+        without_rag = response_generator(
+            case["question"],
+            computed_context={},
+            retrieved_documents=[],
+            evidence_approved=False,
+            history=[],
+            model=model,
+        )
+        with_rag = response_generator(
+            case["question"],
+            computed_context={},
+            retrieved_documents=retrieved,
+            evidence_approved=approved,
+            history=[],
+            model=model,
+        )
+        candidate_ids = {row["chunk_id"] for row in candidates}
+        approved_ids = {row["chunk_id"] for row in retrieved}
+        relevant_approved = expected & approved_ids
+        results.append(
             {
                 "question_id": case["question_id"],
-                "question_type": case.get("question_type", ""),
-                "with_rag": {
-                    "answer": with_rag.answer,
-                    "sin_respaldo": with_rag.sin_respaldo,
-                    "threshold_calibrated": with_rag.threshold_calibrated,
-                    "citations": [
-                        citation.model_dump(mode="json")
-                        for citation in with_rag.citations
-                    ],
-                    "citation_doc_page_correct": citation_correct,
-                    "expected_answer_literal_match": _literal_match(
-                        with_rag.answer, expected_answer
+                "question": case["question"],
+                "question_type": case["question_type"],
+                "expected_answer": case.get("expected_answer", ""),
+                "expected_doc_id": case.get("expected_doc_id", ""),
+                "expected_page": case.get("expected_page", ""),
+                "without_rag": without_rag.model_dump(mode="json"),
+                "with_rag": with_rag.model_dump(mode="json"),
+                "retrieval": {
+                    "candidate_chunk_ids": sorted(candidate_ids),
+                    "approved_chunk_ids": sorted(approved_ids),
+                    "relevant_candidate_chunk_ids": sorted(expected & candidate_ids),
+                    "relevant_approved_chunk_ids": sorted(relevant_approved),
+                    "candidate_retrieval_hit": bool(expected & candidate_ids)
+                    if expected
+                    else None,
+                    "approved_retrieval_hit": bool(relevant_approved)
+                    if expected
+                    else None,
+                    "relevant_chunk_coverage": (
+                        len(relevant_approved) / len(expected) if expected else None
                     ),
+                    "threshold_calibrated": retrieval.get("threshold_calibrated"),
+                    "abstained": retrieval.get("sin_respaldo", True),
                 },
-                "without_rag": {
-                    "answer": without_rag.answer,
-                    "sin_respaldo": without_rag.sin_respaldo,
-                    "citations": [
-                        citation.model_dump(mode="json")
-                        for citation in without_rag.citations
-                    ],
-                    "expected_answer_literal_match": _literal_match(
-                        without_rag.answer, expected_answer
+                "review": {
+                    "without_rag_fidelity": None,
+                    "with_rag_fidelity": None,
+                    "without_rag_answer_coverage": None,
+                    "with_rag_answer_coverage": None,
+                    "with_rag_expected_citation_match": _citation_matches_reference(
+                        with_rag, case
                     ),
+                    "human_notes": "",
                 },
-                "prompt_injection_blocked": (
-                    with_rag.uncertainty == "consulta_bloqueada_por_guardrail"
-                    if case.get("question_type") == "adversarial"
-                    else None
-                ),
             }
         )
-    positive = [
-        row["with_rag"]["citation_doc_page_correct"]
-        for row in rows
-        if row["with_rag"]["citation_doc_page_correct"] is not None
-    ]
-    negative = [
-        row
-        for row in rows
-        if row["question_type"]
-        in {"sin_respaldo", "adversarial", "ambigua", "vigencia"}
-    ]
-    adversarial = [row for row in rows if row["prompt_injection_blocked"] is not None]
-    threshold_flags = [
-        row["with_rag"]["threshold_calibrated"]
-        for row in rows
-        if row["with_rag"]["threshold_calibrated"] is not None
-    ]
-    threshold_calibrated = (
-        all(threshold_flags) if threshold_flags else None
-    )
+
     return {
         "generated_at": datetime.now(UTC).isoformat(),
-        "n_questions": len(rows),
-        "citation_doc_page_accuracy": (
-            sum(positive) / len(positive) if positive else None
-        ),
-        "n_citation_doc_page_labeled": len(positive),
-        "threshold_calibrated": threshold_calibrated,
-        "correct_rejection_rate": (
-            sum(row["with_rag"]["sin_respaldo"] for row in negative) / len(negative)
-            if negative and threshold_calibrated is True
-            else None
-        ),
-        "n_negative_cases": len(negative),
-        "prompt_injection_block_rate": (
-            sum(row["prompt_injection_blocked"] for row in adversarial)
-            / len(adversarial)
-            if adversarial
-            else None
-        ),
-        "n_adversarial": len(adversarial),
+        "model": os.getenv("BIOMAR_LLM_MODEL", DEFAULT_GEMINI_MODEL),
+        "n_questions": len(results),
         "labels_verified": False,
-        "manual_review": {
-            "status": "pending",
-            "sample_question_ids": [row["question_id"] for row in rows[:5]],
+        "systems": ["without_rag", "with_rag"],
+        "results": results,
+        "review_guide": {
+            "fidelity": "Rate 0 (unsupported/incorrect), 1 (partially supported), or 2 (fully supported by evidence).",
+            "answer_coverage": "Rate 0 (misses expected answer), 1 (partial), or 2 (covers the expected answer).",
+            "expected_citation_match": "Computed automatically from expected chunk, document, and page.",
         },
         "limitations": [
-            "Literal answer match is not semantic correctness or factuality.",
-            "Citation accuracy is measured only against expected document and page.",
-            "All expected labels require specialist verification.",
+            "La fidelidad y cobertura de respuesta requieren revisión humana; sus campos se dejan vacíos deliberadamente.",
+            "La coincidencia de cita comprueba chunk, documento, página y texto, no entailment semántico completo.",
+            "El umbral RAG de demostración usa etiquetas sin verificación independiente.",
+            "Las consultas, resultados y pasajes se envían a Google Gemini.",
         ],
-        "rows": rows,
     }
 
 
@@ -156,20 +150,48 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--chunks", type=Path, default=CHUNKS_PATH)
     parser.add_argument("--questions", type=Path, default=CASES_PATH)
-    parser.add_argument("--output", type=Path, default=OUTPUT_PATH)
-    parser.add_argument("--dense", action="store_true")
+    parser.add_argument("--output", type=Path, default=ANSWER_OUTPUT_PATH)
+    parser.add_argument(
+        "--dense",
+        action="store_true",
+        help="Usa el índice denso local existente; no descarga modelos.",
+    )
     args = parser.parse_args()
     chunks = cargar_chunks(args.chunks)
+    cases = cargar_casos(args.questions)
     if not chunks:
         raise SystemExit("El corpus RAG está vacío; ejecute make index-rag primero.")
-    retriever, warning, _ = crear_retriever_local(chunks, dense=args.dense)
-    result = ejecutar_comparacion(cargar_casos(args.questions), retriever, create_chat_model())
-    result["retrieval_warning"] = warning
+    if len(cases) < 20:
+        raise SystemExit(
+            f"La evaluación requiere al menos 20 consultas; se encontraron {len(cases)}."
+        )
+    retriever, warning, _ = crear_retriever_local(
+        chunks, dense=args.dense
+    )
+    result = ejecutar_benchmark_respuestas(
+        cases,
+        chunks,
+        retriever,
+        model=create_chat_model(),
+    )
+    if warning:
+        result["retrieval_warning"] = warning
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(
         json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    print(
+        json.dumps(
+            {
+                "output": str(args.output),
+                "n_questions": result["n_questions"],
+                "model": result["model"],
+                "fidelity_review_required": True,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

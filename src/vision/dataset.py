@@ -47,7 +47,9 @@ def cargar_metadata(ruta: Path) -> pd.DataFrame:
             errores.append(f"fila {indice}: {exc}")
     if errores:
         raise ValueError("Metadata inválida:\n" + "\n".join(errores))
-    columnas_salida = list(dict.fromkeys([*tabla.columns, "quality_note"]))
+    columnas_salida = list(
+        dict.fromkeys([*tabla.columns, "capture_date_source", "quality_note"])
+    )
     limpia = pd.DataFrame(filas, columns=columnas_salida)
     if limpia.image_id.duplicated().any():
         duplicados = limpia.loc[limpia.image_id.duplicated(False), "image_id"].tolist()

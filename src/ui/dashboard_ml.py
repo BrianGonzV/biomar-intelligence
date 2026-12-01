@@ -139,6 +139,14 @@ def pronostico(filtros, datos, corte):
     st.header("Pronóstico experimental")
     especie = filtros.especie or st.selectbox("Especie piloto", ESPECIES_OBJETIVO)
     resultado = pronosticar_desembarque(especie, filtros.fin, filtros.puerto)
+    st.session_state["biomar_last_forecast"] = {
+        "filtros": {
+            "especie": especie,
+            "mes": filtros.fin,
+            "puerto": filtros.puerto,
+        },
+        "resultado": resultado.model_dump(mode="json"),
+    }
     if resultado.estado != "estimado":
         st.info(" ".join(resultado.advertencias))
         return

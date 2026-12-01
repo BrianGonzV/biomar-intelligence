@@ -1,13 +1,13 @@
 {
   "metadata_rows": 376,
   "files_valid": 376,
-  "authorized_for_modeling": 358,
+  "authorized_for_modeling": 345,
   "exact_duplicates_excluded": 3,
   "duplicate_pairs_for_review": 7,
   "dataset_status": "audited",
   "split": {
-    "train": 214,
-    "test": 72,
-    "validation": 72
+    "train": 207,
+    "test": 69,
+    "validation": 69
   }
 }

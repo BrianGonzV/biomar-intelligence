@@ -1,9 +1,40 @@
+import io
 from pathlib import Path
 
 import pytest
 from PIL import Image
 
 from src.vision.identificar import identificar_especie
+from src.vision.inference import identificar_especie as identificar_especie_legacy
+
+
+def _imagen_valida(ruta: Path) -> None:
+    Image.new("RGB", (12, 8), color=(10, 20, 30)).save(ruta)
+
+
+def test_extension_incorrecta_devuelve_noevaluable(tmp_path):
+    ruta = tmp_path / "image.txt"
+    ruta.write_bytes(_png())
+    assert identificar_especie_legacy(ruta).estado == "noevaluable"
+
+    resultado = identificar_especie(ruta)
+
+def test_imagen_corrupta_en_ruta_devuelve_noevaluable(tmp_path):
+    ruta = tmp_path / "image.jpg"
+    ruta.write_bytes(b"bad data")
+    assert identificar_especie_legacy(ruta).estado == "noevaluable"
+
+
+def test_mime_declarado_incorrecto_devuelve_noevaluable():
+    resultado = identificar_especie_legacy(_png(), mime_type="image/webp")
+    assert resultado.estado == "noevaluable"
+
+
+def test_archivo_valido_sin_checkpoint_no_falla():
+    resultado = identificar_especie_legacy(
+        _png(), model_path="eval/vision/no-model.pt"
+    )
+    assert resultado.estado == "modelo_no_cargado"
 
 
 def _imagen_valida(ruta: Path) -> None:

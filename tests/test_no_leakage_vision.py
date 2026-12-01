@@ -1,8 +1,5 @@
 import pytest
 
-<<<<<<< HEAD
-from src.vision.splits import asignar_splits_agrupados, validar_sin_fuga
-=======
 from src.vision.dataset import (
     crear_split_grupal,
     validar_no_fuga,
@@ -86,7 +83,6 @@ def test_split_insuficiente_no_inventa_particiones():
     datos = _metadata().groupby("species_label", group_keys=False).head(2)
     with pytest.raises(ValueError, match="grupos independientes"):
         crear_split_grupal(datos)
->>>>>>> c0ace0b (etapa 4)
 
 
 @pytest.fixture

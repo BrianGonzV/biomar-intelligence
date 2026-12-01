@@ -1,37 +1,27 @@
 # Manual técnico de datos y ML (E4-P1-05)
 
-## Datos y DVC
+## Datos locales
 
-Se usa Python 3.12 y `uv.lock`. Ejecuta los comandos desde la raíz. Los punteros
-DVC fijan el CSV original, el Parquet procesado y el agregado. El split y los
-insumos exógenos pequeños se guardan en Git y sus huellas quedan en el lock
-de DVC y el manifiesto de evaluación.
-
-```powershell
-uv sync --locked
-uv run dvc checkout
-uv run dvc status
-```
-
-En un clon nuevo, descarga `biomar-piura-2026-07.zip` de la
-[entrega de datos de GitHub](https://github.com/BrianGonzV/biomar-intelligence/releases/tag/datos-piura-2026-07)
-con una cuenta que tenga acceso al repositorio. El ZIP incluye el CSV original,
-los dos Parquet en sus rutas del proyecto y sus tres objetos de caché DVC.
-Extráelo desde la raíz y verifica las huellas.
+Se usa Python 3.12 y `uv.lock`. Ejecuta los comandos desde la raíz. No se usa
+DVC ni hay un remote para recuperar archivos automáticamente. En un clon limpio,
+descarga el paquete de datos de la
+[entrega de GitHub](https://github.com/BrianGonzV/biomar-intelligence/releases/tag/datos-piura-2026-07)
+y extráelo desde la raíz:
 
 ```powershell
+uv sync --locked --extra rag --extra corpus --extra vision --group dev
 uv run python -m zipfile -e ruta/al/biomar-piura-2026-07.zip .
-uv run dvc status
 ```
 
-Para reconstruir los derivados, usa el CSV del ZIP o descarga el [CSV oficial de julio de 2026](https://www.datosabiertos.gob.pe/dataset/volumen-de-desembarque-mensual-de-recursos-hidrobiol%C3%B3gicos-por-puerto-y-por-especie-en-la-2)
-y guárdalo como `data/raw/piura_desembarque_2026-07.csv`. Compara su MD5 con
-`data/raw/piura_desembarque_2026-07.csv.dvc`. GitHub hospeda el ZIP como activo de la
-entrega. Los punteros y el lock quedan en Git.
+Para reconstruir los derivados, verifica que esté disponible el CSV en
+`data/raw/piura_desembarque_2026-07.csv`. También puedes obtener el [CSV oficial
+de julio de 2026](https://www.datosabiertos.gob.pe/dataset/volumen-de-desembarque-mensual-de-recursos-hidrobiol%C3%B3gicos-por-puerto-y-por-especie-en-la-2)
+y guardarlo en esa ruta. La ingesta valida y crea el Parquet procesado; el
+módulo de monitoreo crea el agregado que usa la interfaz:
 
 ```powershell
 uv run python -m src.data.ingest_tabular
-uv run dvc repro agregados
+uv run python -m src.data.monitoreo
 uv run pytest --cov=src.data --cov=src.ml --cov-report=term-missing
 ```
 
@@ -47,9 +37,10 @@ los meses ya observados durante el test. El gap evita que ese mes entre en el aj
 del fold. El protocolo supone la disponibilidad de las observaciones anteriores a
 cada objetivo y utiliza el mismo supuesto en los tres modelos.
 
-La etapa DVC `evaluacion_ml` queda congelada. Para una reproducción independiente usa
-una carpeta vacía. El script conserva la salida anterior y comprueba que la carpeta
-elegida carece de un resultado reservado previo.
+Para una reproducción independiente del experimento usa una carpeta vacía. El
+script conserva la salida anterior y comprueba que la carpeta elegida carece de
+un resultado reservado previo. No ejecutes entrenamiento sobre el test final
+antes de cerrar la comparación.
 
 ```powershell
 uv run python -m src.ml.entrenar --salida eval/reproduccion --trials 16
@@ -155,10 +146,32 @@ comparación de dos puertos, vista 3D y límite departamental referencial. La ú
 geometría regional es Piura; no soporta coropletas por puerto. Las vistas usan
 datos locales, pero no se ha ejecutado una prueba de aislamiento de red.
 
-## Modulo documental RAG (Integrante 3)
+## Módulo documental RAG
 
-Entorno base/corpus: `uv sync --extra corpus`. Preparar paginas: `uv run python -m src.rag.extraction`. Regenerar fragmentos: `uv run python -m src.rag.chunking` (300/500/800 tokens). Instalar adaptadores opcionales: `uv sync --extra rag`; definir `BIOMAR_LLM_PROVIDER` (`openai` u `ollama`), `BIOMAR_LLM_MODEL` y, solo para proveedor OpenAI, `OPENAI_API_KEY` fuera del repositorio. Construir Chroma y embeddings con `make index-rag` (en Windows sin GNU Make, ejecutar `uv run python -m src.rag.index`). La descarga de pesos puede requerir varios GB y GPU/CPU compatible.
+Instala el corpus y el recuperador local con `uv sync --extra corpus --extra rag`.
+Para reconstruir texto y fragmentos, usa `uv run python -m src.rag.extraction` y
+`uv run python -m src.rag.chunking`; el índice vectorial opcional se prepara con
+`uv run python -m src.rag.index`. La burbuja flotante Chatbot BioMar combina
+fragmentos locales con Gemini mediante LangChain y valida la salida Pydantic.
+Se verifica cada cita contra chunk, documento, página y texto recuperados; esa
+comprobación no prueba entailment semántico completo. La consulta, filtros,
+resultados resumidos y pasajes aprobados se envían a Google; no se envían
+imágenes. Configura
+`GOOGLE_API_KEY` o `GEMINI_API_KEY` en el `.env` local, nunca en el código.
 
-El corpus se encuentra en `data/corpus`, el manifest en `data/corpus/manifest.csv`, texto por pagina en `data/corpus_text/` y variantes de chunks en `data/corpus_chunks/`. Asistente muestra pasajes si no hay LLM. La verificacion comprueba cita literal, documento y pagina, no entailment semantico completo. No se indexa normativa actual; consulta regulatoria debe abstenerse. Ejecutar suite con `uv run pytest -q --basetemp=tests/.pytest-tmp` si el directorio temporal de Windows no permite lectura.
+El corpus está en `data/corpus`, el manifest en `data/corpus/manifest.csv`, el
+texto por página en `data/corpus_text/` y los fragmentos en `data/corpus_chunks/`.
+El umbral de BM25 de `configs/rag_threshold.json` está en modo `demo`; las
+etiquetas no se han verificado independientemente. El benchmark de ranking no
+demuestra exactitud semántica. El agente sintetiza resultados antes de la pausa
+de revisión humana; sin clave o ante un fallo de Gemini, registra el error y
+mantiene disponible la revisión de los resultados computados. No se indexa
+normativa actual; las preguntas de vigencia o decisión administrativa deben
+abstenerse. Ejecuta `uv run python -m src.rag.answer_benchmark` para comparar
+sin/con RAG en 20 consultas; puede enviar hasta 40 solicitudes a Google. El
+reporte deja fidelidad y cobertura de respuesta para valoración humana y verifica
+localmente la coincidencia de citas. Ejecuta las pruebas con
+`uv run pytest -q --basetemp=tests/.pytest-tmp` si el directorio temporal de
+Windows no permite lectura.
 
 Ver `docs/metodologia_rag.md`, `docs/datasheet_corpus.md`, `docs/analisis_riesgos_rag.md` y `docs/auditoria_integrante3.md` para alcance y limitaciones.

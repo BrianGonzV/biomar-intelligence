@@ -33,6 +33,20 @@ def _validar_clases_entrenables(etiquetas) -> None:
         )
 
 
+def _calcular_pesos_clase(etiquetas: list[str], clases: list[str]) -> np.ndarray:
+    conteos = pd.Series(etiquetas).value_counts()
+    faltantes = set(clases) - set(conteos.index)
+    if faltantes:
+        raise ValueError(
+            "Faltan ejemplos de entrenamiento para clases: "
+            + ", ".join(sorted(faltantes))
+        )
+    return np.asarray(
+        [len(etiquetas) / (len(clases) * conteos[clase]) for clase in clases],
+        dtype=np.float32,
+    )
+
+
 def entrenar(
     metadata: pd.DataFrame,
     split: pd.DataFrame,
@@ -98,6 +112,14 @@ def entrenar(
     torch.manual_seed(semilla)
     np.random.seed(semilla)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    etiquetas_entrenamiento = datos.loc[
+        datos.split.eq("train"), "species_label"
+    ].tolist()
+    pesos_clase = torch.tensor(
+        _calcular_pesos_clase(etiquetas_entrenamiento, clases),
+        dtype=torch.float32,
+        device=device,
+    )
 
     class Imagenes(Dataset):
         def __init__(self, subset, training):
@@ -160,13 +182,13 @@ def entrenar(
         if es_cabeza(nombre):
             return True
         if arquitectura == "resnet18":
-            return nombre.startswith("layer4.")
+            return nombre.startswith(("layer3.", "layer4."))
         return nombre.startswith(("features.6.", "features.7."))
 
     for nombre, param in modelo.named_parameters():
         param.requires_grad = es_cabeza(nombre)
 
-    perdida = nn.CrossEntropyLoss(label_smoothing=0.05)
+    perdida = nn.CrossEntropyLoss(weight=pesos_clase, label_smoothing=0.05)
     historial, mejor_estado, mejor_loss = (
         [],
         copy.deepcopy(modelo.state_dict()),
@@ -282,7 +304,12 @@ def entrenar(
                 "learning_rate_head": lr_cabeza,
                 "learning_rate_backbone": lr_backbone,
                 "weight_decay": weight_decay,
-                "fine_tuned_stages": ["layer4"]
+                "class_weighting": "balanced_inverse_frequency",
+                "class_weights": {
+                    clase: float(peso)
+                    for clase, peso in zip(clases, pesos_clase.cpu().tolist())
+                },
+                "fine_tuned_stages": ["layer3", "layer4"]
                 if arquitectura == "resnet18"
                 else ["features.6", "features.7"],
                 "historial": historial,
@@ -291,6 +318,12 @@ def entrenar(
                 "annotation_status_counts": {
                     str(k): int(v)
                     for k, v in metadata.annotation_status.value_counts().items()
+                },
+                "capture_date_source_counts": {
+                    str(k): int(v)
+                    for k, v in metadata.capture_date_source.fillna("missing")
+                    .value_counts()
+                    .items()
                 },
                 "split_counts": {
                     str(k): int(v) for k, v in datos.split.value_counts().items()

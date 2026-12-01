@@ -32,6 +32,7 @@ COLUMNAS_PLANTILLA = [
     "license",
     "consent_status",
     "capture_date",
+    "capture_date_source",
     "image_quality",
     "quality_note",
 ]
@@ -80,6 +81,7 @@ def crear_plantilla_metadata(
                     "license": "pending",
                     "consent_status": "pending",
                     "capture_date": "",
+                    "capture_date_source": "",
                     "image_quality": "pending",
                     "quality_note": "Plantilla autogenerada; verificar y completar antes de entrenar.",
                 }

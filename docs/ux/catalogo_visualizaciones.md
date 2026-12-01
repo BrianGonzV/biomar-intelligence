@@ -28,20 +28,12 @@ usa el agregado mensual de DIREPRO, con unidad TMB y fecha de corte visible.
 
 | ID | Pregunta que responde | Artefacto o fuente | Estado y límite actual |
 |---|---|---|---|
-<<<<<<< HEAD
-| MAP-01 | ¿Qué puertos tienen volumen geolocalizable en el periodo/especie filtrados y qué parte queda sin coordenadas? | `src/ui/maps.py:figura_puertos`, `tabla_puertos`, `resumen_cobertura`; agregado mensual y geografía local | Implementado como figura y tabla. Distingue cero observado de ausencia; no está integrado en la vista final ni sustituye coordenadas faltantes. |
-| MAP-02 | ¿Cómo cambia mensualmente el volumen por puerto y la cobertura geográfica? | `figura_puertos_mensual`, `series_mensuales` | Implementado con cuadros, botones y deslizador. La escala es fija para comparación; faltan controles de la aplicación y prueba offline de la vista completa. |
-| MAP-03 | ¿Cómo se comparan dos puertos seleccionados sin ocultar meses ausentes? | `figura_comparacion` | Implementado como series temporales. La elección de puertos debe ser visible y accesible en la interfaz final. |
-| MAP-04 | ¿Qué contraste espacial ofrece una columna 3D sin mapa base externo? | `mapa_columnas_3d` y resumen de cobertura | Implementado como especificación pydeck sin tiles. La altura es visual, no física; la capa necesita integración y revisión de legibilidad. |
-| MAP-05 | ¿Qué figura estática reproducible puede incorporarse al informe? | `figura_mapa_informe`, `png_mapa_informe` | Implementado y exportado con Kaleido. El PNG debe acompañarse de fuente, periodo, especie y cobertura; no reemplaza la tabla de puertos sin ubicación. |
-=======
 | MAP-01 | ¿Qué puertos tienen volumen geolocalizable en el periodo/especie filtrados y qué parte queda sin coordenadas? | `src/ui/maps.py:figura_puertos`, `tabla_puertos`, `resumen_cobertura`; agregado mensual y geografía local | Integrado en el panel Mapa con filtros compartidos, marcadores y tabla/cobertura. La selección de un puerto sincroniza el filtro; no imputa coordenadas ausentes. |
 | MAP-02 | ¿Cómo cambia mensualmente el volumen por puerto y la cobertura geográfica? | `figura_puertos_mensual`, `series_mensuales` | Animación y exportación HTML offline integradas. Prueba local con tres meses; la cobertura espacial depende de los puertos con coordenadas. |
 | MAP-03 | ¿Cómo se comparan dos puertos seleccionados sin ocultar meses ausentes? | `figura_comparacion` | Función implementada; no está expuesta como vista independiente del panel Mapa. |
 | MAP-04 | ¿Qué contraste espacial ofrece una columna 3D sin mapa base externo? | `mapa_columnas_3d` y resumen de cobertura | Vista 3D integrada, sin tiles externos. La altura es visual, no física; la evidencia probó dos capas, no el requisito completo de tres capas sustantivas. |
 | MAP-05 | ¿Qué figura estática reproducible puede incorporarse al informe? | `figura_mapa_informe`, `png_mapa_informe` | Exportación implementada con Kaleido. El PNG debe acompañarse de fuente, periodo, especie y cobertura; no reemplaza la tabla de puertos sin ubicación. |
 | MAP-06 | ¿Qué diferencia regional muestra la variable elegida? | Polígonos oficiales y agregado regional | Fuera de alcance mientras solo haya un polígono departamental de Piura; no permite comparar puertos como áreas. |
->>>>>>> c0ace0b (etapa 4)
 
 ### Visión artificial
 

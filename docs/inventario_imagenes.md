@@ -1,102 +1,39 @@
-# Inventario de fuentes de imágenes
+# Inventario preliminar de fuentes de imágenes
 
-<<<<<<< HEAD
-**Actualizado:** 2026-12-01. Este documento separa las imágenes locales del
-dataset de las fuentes externas candidatas; no presenta las candidatas externas
-como imágenes descargadas o incorporadas.
-=======
 **Estado: experimento visual local ejecutado; etiquetas pendientes de validación especializada.** `data/raw/images/metadata.csv` registra 376 archivos presentes: 192 concha de abanico, 48 merluza, 101 pota y 35 jurel. La auditoría abre los 376. El usuario confirmó control de calidad y consentimiento de autores; esas confirmaciones constan en las filas, pero no se publican pruebas individuales. La calidad visual y el consentimiento no verifican la etiqueta taxonómica. Hay 372 etiquetas `owner_curated` y cuatro conflictos merluza/jurel pendientes; no hubo doble anotación ni revisión especializada. Once registros se excluyeron por licencia/condiciones no admitidas y tres duplicados exactos del mismo taxón por redundancia; el experimento incluyó 358 fotos. Se detectaron siete pares candidatos (cinco exactos por SHA-256); los pares conflictivos quedaron excluidos y no se borró ninguna imagen. Tres derivados reducidos están registrados en `eval/vision/imagenes_redimensionadas.json`; los originales se conservaron. Los binarios están localmente, ignorados por Git, sin remoto DVC configurado.
 
 Las licencias declaradas son: 333 CC BY-NC 4.0, 20 CC BY 4.0, 12 CC0 1.0, 5 CC BY-NC-SA 4.0, 1 CC BY-NC-ND 4.0, 2 “Usage Conditions Apply” y 3 desconocidas. La política provisional admite CC BY-NC, CC BY y CC0; excluye los 11 casos con condiciones no admitidas o desconocidas. En las 35 filas de JUREL figuran 31 CC BY-NC 4.0, 2 CC BY-NC-SA 4.0 y 2 “Usage Conditions Apply”; revisar cada ficha antes de considerar la afirmación general de código abierto como autorización para redistribuir o desplegar.
->>>>>>> c0ace0b (etapa 4)
 
-## Dataset local
+## Fuentes candidatas
 
-La inspección de `data/raw/images/` encontró 379 archivos de imagen:
-
-| Ubicación/clase | Archivos |
-|---|---:|
-| `darwin_core_archive/concha_de_abanico` | 192 |
-| `darwin_core_archive/merluccius_gayi` | 48 |
-| `darwin_core_archive/pota` | 101 |
-| `darwin_core_archive/trachurus_murphyi` | 35 |
-| `reducidas/darwin_core_archive/concha_de_abanico` | 3 |
-| **Total en disco** | **379** |
-
-Los 3 archivos de `reducidas/` son derivados y no deben contarse como
-ejemplares independientes. Estas cifras cuentan archivos, no imágenes únicas:
-la deduplicación y la agrupación por ejemplar/sesión deben verificarse antes de
-crear particiones.
-
-El usuario confirmó que las imágenes locales están autorizadas y pasaron su
-control de calidad. La confirmación no completa por sí sola el registro
-individual de procedencia: al 2026-12-01, `data/raw/images/metadata.csv`
-contiene solo la cabecera. `metadata_template.csv` tiene 379 filas autogeneradas
-con campos por completar, incluidos `source`, `license`, `consent_status`,
-`capture_date` y los IDs de ejemplar/sesión. No usar esos valores pendientes
-como metadatos verificados ni como prueba de falta de autorización.
-
-La fuente local corresponde al archivo Darwin Core organizado por clase. Para
-cada imagen, completar el inventario según el esquema de
-[`metadata_template.csv`](../data/raw/images/metadata_template.csv) y el
-[`protocolo de captura`](protocolo_captura.md). Registrar origen y licencia
-exactos; si la imagen es de terceros, añadir URL del medio y de su ficha,
-autoría, atribución, fecha de consulta y permisos de entrenamiento y
-redistribución. No incluir consentimientos firmados ni datos personales en el
-repositorio.
-
-## Fuentes externas candidatas
-
-Estas plataformas permiten localizar material, pero la presencia de una imagen
-no acredita su licencia, pertinencia para las condiciones de Piura ni
-identificación taxonómica.
-
-| Fuente | Verificación necesaria antes de usar |
-|---|---|
-| Captura propia | Revisar el [formato de consentimiento](formato_consentimiento_imagenes.md), permisos del lugar y titularidad del ejemplar. Registrar por separado cada permiso y sus usos. |
-| [iNaturalist](https://www.inaturalist.org/) ([uso de fotos](https://help.inaturalist.org/en/support/solutions/articles/151000169918), [términos](https://www.inaturalist.org/pages/terms)) | Comprobar licencia, autor y ficha de cada foto; la licencia de una observación no debe asumirse como permiso de redistribución de su imagen. |
-| [GBIF](https://www.gbif.org/) ([uso de datos](https://www.gbif.org/terms/data-user), [medios](https://techdocs.gbif.org/en/data-publishing/multimedia-publishing)) | Abrir la fuente original de cada medio y comprobar su licencia y atribución; no inferir los derechos de la imagen a partir de la licencia de un registro agregado. |
-| [Wikimedia Commons](https://commons.wikimedia.org/wiki/Commons:Reuse) | Revisar la ficha del archivo, autor, licencia, atribución y restricciones de cada imagen. |
-| [FishBase](https://www.fishbase.se/search.php) ([fotografías](https://fishbase.se/contribu.htm)) | Verificar los derechos indicados por el titular en cada foto. La disponibilidad en el portal no concede una licencia general para entrenamiento o redistribución. |
-
-## Candidatas documentadas, no incorporadas
-
-Las siguientes fichas se anotaron en la versión consultada el 2026-11-29. No
-son parte del conteo del dataset local. Revisar de nuevo la ficha y la fuente
-original antes de descargar o usar; las licencias y atribuciones se registran
-como declaraciones de esas fichas, no como una validación independiente actual.
-
-| ID | Ficha y licencia declarada | Limitación / decisión |
+| Fuente | Qué aporta y condiciones verificadas | Decisión antes de usar |
 |---|---|---|
-| IMG-CAND-001 | [Tentáculos y pico de *Dosidicus gigas*](https://commons.wikimedia.org/w/index.php?title=File:Humbolt_squid_tentacles_and_beak.jpg&oldid=1305178398), atribuida a ZoologicalLee / Leanne Elder; CC BY 4.0 según la ficha. | Vista parcial y de otra localidad; revisar pertinencia con especialista. No incorporada. |
-| IMG-CAND-002 | [Valva atribuida a *Argopecten purpuratus*](https://commons.wikimedia.org/w/index.php?title=File:Argopecten_purpuratus_(purple_scallop)_1.jpg&oldid=1034226111), James St. John; CC BY 2.0 según la ficha. | Es una valva y no necesariamente representa el ejemplar completo; localidad no especificada. No incorporada. |
-| IMG-CAND-003 | [*Dosidicus gigas* Alaska 1](https://commons.wikimedia.org/w/index.php?title=File:Dosidicus_gigas_Alaska_1.jpg&oldid=1037359932), atribuida a stevestevens; la ficha declara CC0 1.0. | **Retener:** el título/descripción y los datos estructurados discrepan sobre el taxón. Verificar la fuente y obtener revisión especialista antes de cualquier uso. No incorporada. |
-| IMG-CAND-004 | [*Merluccius gayi*](https://commons.wikimedia.org/wiki/File:Merluccius_gayi.jpg), ilustración histórica atribuida en la ficha a Paul Louis Oudart, Claudio Gay y Christophe Annedouche. | La ficha la marca como dominio público bajo sus condiciones; es ilustración, no fotografía de captura. No propuesta para entrenamiento. |
+| Captura propia en caleta, terminal o mercado | Fotos cercanas a las condiciones del piloto. Todavía no hay campaña ni autorizaciones registradas. | Aplicar el [protocolo](protocolo_captura.md), obtener autorizaciones aplicables y acordar almacenamiento. |
+| [iNaturalist: licencias](https://help.inaturalist.org/en/support/solutions/articles/151000175695) | La licencia de las fotos se consulta por foto y puede ser distinta de la licencia de los datos de la observación; puede haber material con derechos reservados. | Comprobar autor, licencia y términos de cada foto; contrastar identificación y registrar observación original. |
+| [GBIF: publicación multimedia](https://techdocs.gbif.org/en/data-publishing/multimedia-publishing) | Permite localizar observaciones y medios. Algunas formas de publicación solo enlazan medios sin metadatos individuales de licencia o autor. | Abrir la fuente de cada medio y comprobar derechos y procedencia; una licencia del conjunto de observaciones no basta para confirmar la de la imagen. |
+| [Wikimedia Commons: reutilización](https://commons.wikimedia.org/wiki/Commons:Reuse) | Cada archivo tiene ficha con autor, procedencia y condiciones; la propia guía recomienda verificar la información. | Revisar licencia y atribución de cada archivo, restricciones adicionales y pertinencia de la imagen. |
+| [FishBase: contribución de fotografías](https://fishbase.se/contribu.htm) | Puede servir para buscar referencias de peces; indica que el copyright de las imágenes aportadas permanece con su titular. No se verificó una licencia general que autorice usar sus fotografías para entrenamiento. | Revisar ficha y permiso específicos o solicitar autorización al titular antes de usar. No asumir que disponibilidad equivale a licencia abierta. |
 
-<<<<<<< HEAD
-Para cualquier candidata, registrar fuente, titular, licencia exacta, atribución
-requerida, transformaciones permitidas y decisión motivada de inclusión,
-retención o exclusión. Las licencias `NC` restringen el uso comercial y las
-`ND` pueden limitar la distribución de derivados; revisar su compatibilidad con
-el uso previsto. Ante licencia ausente, procedencia dudosa o identidad
-conflictiva, retener la imagen hasta resolverlo.
-=======
 El dataset local proviene de archivos Darwin Core/iNaturalist; los conteos de arriba son fotos presentes, no ejemplares únicos ni una muestra representativa de condiciones de Piura. La presencia en una plataforma no demuestra por sí sola la identidad de especie ni el permiso para entrenar.
->>>>>>> c0ace0b (etapa 4)
 
-## Antecedentes metodológicos
+## Fichas individuales revisadas
 
-Estas publicaciones orientan la metodología; no son evidencia del rendimiento
-del dataset ni del modelo BioMar.
+Las siguientes fichas son **candidatas para revisión**, no elementos aprobados del dataset. Los taxones citados son los descritos por sus fuentes; la correspondencia con las clases comerciales del proyecto debe confirmar el especialista.
 
-1. Villon, S. et al. (2018). *A deep learning method for accurate and fast
-   identification of coral reef fishes in underwater images*. Ecological
-   Informatics, 48, 238–244. [DOI 10.1016/j.ecoinf.2018.09.007](https://doi.org/10.1016/j.ecoinf.2018.09.007).
-   Su entorno submarino no equivale a ejemplares fotografiados en desembarcaderos.
-2. Salman, A. et al. (2016). *Fish species classification in unconstrained
-   underwater environments based on deep learning*. Limnology and Oceanography:
-   Methods, 14(9), 570–585. [DOI 10.1002/lom3.10113](https://doi.org/10.1002/lom3.10113).
-   Sus resultados corresponden a sus propios benchmarks y no se extrapolan a BioMar.
+| ID | Ficha y autor indicado | Licencia o estado que declara la ficha | Limitación y decisión |
+|---|---|---|---|
+| IMG-CAND-001 | [Tentáculos y pico de *Dosidicus gigas*](https://commons.wikimedia.org/w/index.php?title=File:Humbolt_squid_tentacles_and_beak.jpg&oldid=1305178398), ZoologicalLee / Leanne Elder | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): atribución, enlace a licencia e indicación de cambios según la ficha. | Vista parcial tomada en el mar de Cortés; revisar utilidad y etiqueta con especialista. No incorporada. |
+| IMG-CAND-002 | [Valva atribuida a *Argopecten purpuratus*](https://commons.wikimedia.org/w/index.php?title=File:Argopecten_purpuratus_(purple_scallop)_1.jpg&oldid=1034226111), James St. John | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/): atribución, enlace a licencia e indicación de cambios según la ficha. | Es una valva, no necesariamente una imagen representativa del producto completo del piloto; localidad no especificada. No incorporada. |
+| IMG-CAND-003 | [*Dosidicus gigas* Alaska 1](https://commons.wikimedia.org/w/index.php?title=File:Dosidicus_gigas_Alaska_1.jpg&oldid=1037359932), stevestevens | La ficha identifica [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). | **Retener:** el título y la descripción dicen *Dosidicus gigas*, pero los datos estructurados de la misma ficha indican *Berryteuthis magister*. Exige revisión taxonómica en la observación original y por especialista antes de cualquier uso. No incorporada. |
+| IMG-CAND-004 | [*Merluccius gayi*](https://commons.wikimedia.org/wiki/File:Merluccius_gayi.jpg), ilustración atribuida a Paul Louis Oudart, Claudio Gay y Christophe Annedouche | La ficha marca dominio público, con condiciones de jurisdicción y fecha descritas allí. | Es una **ilustración histórica**, no una fotografía de captura. Puede considerarse referencia documental tras verificar procedencia, pero no se propone como foto de entrenamiento. No incorporada. |
+
+Las licencias indicadas corresponden a las fichas consultadas en la fecha anterior. Antes de descargar o utilizar cada archivo, revisar nuevamente la ficha y la fuente original, verificar atribución, permisos y posibles restricciones de privacidad, e identificar si permite el uso académico, redistribución y transformaciones previstas. Las condiciones de entrenamiento y distribución deben revisarse para el caso concreto; no se interpreta una licencia como validación taxonómica.
+
+## Ficha de incorporación por imagen
+
+Cuando se seleccione una imagen, registrar como mínimo: ID local; URL de la ficha y de la imagen original; fuente original y autor; fecha de consulta; licencia exacta y enlace; texto de atribución; permisos adicionales y restricciones; taxón de origen y responsable de su revisión; especie propuesta en el catálogo; descripción visual y calidad; ejemplar/sesión o incertidumbre sobre estos; duplicados conocidos; usos aprobados; modificaciones; y decisión motivada de incluir, retener o excluir. Relacionar este registro con el esquema de metadatos del [protocolo](protocolo_captura.md).
+
+En caso de licencia ausente, procedencia dudosa, identidad conflictiva o autorización insuficiente, retener la imagen hasta resolverlo. El especialista debe revisar las etiquetas; las fotos sin agrupación fiable necesitan una decisión documentada antes de crear particiones. No se deben subir imágenes ni formularios firmados al repositorio antes de acordar el almacenamiento.
 
 ## Registro estructurado y resumen
 

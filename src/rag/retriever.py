@@ -168,29 +168,16 @@ class HybridRetriever:
         if filters:
             dense = [d for d in dense if _matches(d, filters)]
         candidates = reciprocal_rank_fusion(lexical, dense, k=self.rrf_k, limit=k)
+        threshold_score = max(
+            (float(document.get("retrieval_score", 0.0) or 0.0) for document in lexical),
+            default=0.0,
+        )
         supported = bool(
             candidates
             and self.threshold_calibrated
             and self.threshold is not None
-            and candidates[0].get("rrf_score", 0) >= self.threshold
+            and threshold_score >= self.threshold
         )
-=======
-        search_filters = _expand_filters(filters)
-        lexical = self.bm25.search(
-            query, k=max(k * 3, 10), filters=search_filters
-        )
-        dense = (
-            self.dense_search(query, max(k * 3, 10), search_filters)
-            if self.dense_search
-            else []
-        )
-        if filters:
-            dense = [d for d in dense if _matches(d, search_filters)]
-        results = reciprocal_rank_fusion(lexical, dense, k=self.rrf_k, limit=k)
-        if results:
-            results = [dict(d, sin_respaldo=False) for d in results]
-        supported = bool(results and results[0].get("rrf_score", 0) >= self.threshold)
->>>>>>> c0ace0b (etapa 4)
         return {
             "results": candidates if supported else [],
             "candidates": candidates,
@@ -205,5 +192,6 @@ class HybridRetriever:
             "query": query,
             "dense_warning": self.dense_warning,
             "threshold": self.threshold,
+            "threshold_score": threshold_score,
             "threshold_calibrated": self.threshold_calibrated,
         }

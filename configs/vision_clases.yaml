@@ -1,4 +1,3 @@
-# Propuesta técnica basada en la selección del usuario. No usar como etiquetas confirmadas.
 version: 2
 estado: pendiente_revision_especialista
 idioma: es
@@ -31,35 +30,24 @@ clases:
   - id: JUREL
     nombre_comun: Jurel
     nombre_cientifico: Trachurus murphyi
-<<<<<<< HEAD
     referencia_taxonomica: pendiente_de_verificacion
     estado_taxonomico: propuesto
     rasgos_diagnosticos: pendiente_de_fuente_taxonomica_y_especialista
     especies_similares: pendiente_de_revision
     casos_ambiguos: ejemplar juvenil, dañado, parcialmente oculto o sin caracteres diagnósticos visibles
-  - id: NO_IDENTIFICABLE
-    nombre_comun: No identificable
-    nombre_cientifico: null
-    estado_taxonomico: clase_operativa_propuesta
-    rasgos_diagnosticos: imagen no evaluable o ejemplar sin caracteres visibles suficientes para una asignación responsable
-    especies_similares: []
-    casos_ambiguos: registrar causa como calidad, oclusion, angulo, multiples_ejemplares o desacuerdo
-=======
-    referencia_taxonomica: https://www.marinespecies.org/aphia.php?id=126426&p=taxdetails
-    estado_taxonomico: propuesto
-    rasgos_diagnosticos: pendiente_de_fuente_taxonomica_y_especialista
-    especies_similares: pendiente_de_revision
-    casos_ambiguos: ejemplar juvenil, dañado, sin vista lateral completa o con caracteres ocultos
-
 rechazo:
   id: NO_IDENTIFICABLE
-  tipo: salida_abstencion
+  nombre_comun: No identificable
   clase_entrenable: false
-  criterio: confianza inferior al umbral calibrado o especie fuera del catálogo
+  estado_taxonomico: clase_operativa_propuesta
+  rasgos_diagnosticos: imagen no evaluable o ejemplar sin caracteres visibles suficientes para una asignación responsable
+  especies_similares: []
+  casos_ambiguos:
+    - calidad insuficiente
+    - oclusion
+    - angulo no diagnostico
+    - multiples_ejemplares
+    - desacuerdo entre revisores
+    - probable fuera del catalogo
   umbral_confianza: 0.7225787898335284
   estado_umbral: provisional_validacion
-  criterio_umbral: riesgo_observado_maximo_5_por_ciento_cobertura_minima_50_por_ciento
->>>>>>> c0ace0b (etapa 4)
-
-# Una predicción de especie fuera de este catálogo se representa como estado
-# fuerade_catalogo; no se convierte automáticamente en una clase taxonómica.

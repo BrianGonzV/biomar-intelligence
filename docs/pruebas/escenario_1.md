@@ -1,6 +1,5 @@
 # Escenario 1 — identificación visual y respaldo documental
 
-<<<<<<< HEAD
 **Estado: EJECUTADO EN LA APP; pendiente de revisión humana.** La ejecución
 técnica no valida por sí sola la etiqueta taxonómica ni aprueba la respuesta.
 
@@ -19,26 +18,6 @@ técnica no valida por sí sola la etiqueta taxonómica ni aprueba la respuesta.
 **Resultado:** el flujo de visión y la abstención documental se ejecutaron. El
 escenario no queda aprobado: una persona especialista debe verificar la especie
 predicha y el umbral RAG continúa pendiente de calibración y aprobación.
-=======
-**Estado: escenario integral parcial; revisión humana y cierre pendientes.** El
-conjunto local se auditó y dividió por ejemplar/sesión; se entrenaron dos
-candidatos y se seleccionó el baseline de embeddings por macro-F1 de validación.
-Además de la evaluación visual aislada, se ejecutó el agente local con fotos
-reales de test de Pota y concha de abanico. Ambas trazas llegaron a la pausa de
-revisión humana, sin decisión humana ni informe final.
-
-## Evidencia visual
-
-| Campo | Resultado |
-|---|---|
-| Inventario | 376 archivos legibles; 358 elegibles bajo la política provisional de licencia, curación y deduplicación. |
-| Split | 214 train, 72 validation y 72 test; agrupación sin fuga por ejemplar/sesión y candidatos visuales. |
-| Modelo seleccionado | ResNet18 ImageNet congelado + regresión logística balanceada; selección por validation, no por test. |
-| Referencia de comparación | Macro-F1 en validation: mayoritaria 0,173; embeddings congelados 0,823; transfer learning 0,580. |
-| Test del modelo seleccionado | n=72; accuracy 0,917; macro-F1 0,824. Recall: concha 0,973, jurel 0,600 (3/5), merluza 0,700 y pota 1,000. |
-| Rechazo | Temperature scaling T=1,3821. Umbral experimental τ=0,723: validation acepta 62/72 (86,1 %) con riesgo observado 3/62 (4,8 %); test acepta 59/72 (81,9 %) con 0 errores aceptados. |
-| Ejemplo real | Foto de concha de abanico, predicción correcta y confianza 0,870; Grad-CAM 224×224. La salida `identificar_especie` queda en estado `ok` con el umbral seleccionado. |
->>>>>>> c0ace0b (etapa 4)
 
 El umbral de riesgo máximo 5 % y cobertura mínima 50 % fue elegido por el usuario
 para el prototipo. No es aprobación especialista ni garantía de riesgo fuera de

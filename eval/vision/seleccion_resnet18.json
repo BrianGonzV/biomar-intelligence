@@ -1,0 +1,15 @@
+{
+  "architecture": "resnet18",
+  "selection_metric": "validation_macro_f1",
+  "best_validation_macro_f1": 0.5763531004346071,
+  "best_parameters": {
+    "tamano": 288,
+    "intensidad_aumento": 0.7008362588074066,
+    "lr_cabeza": 0.0002607024758370766,
+    "lr_backbone": 1.0994335574766194e-06,
+    "weight_decay": 0.0008123245085588687
+  },
+  "trials": 3,
+  "seed": 42,
+  "test_used_for_selection": false
+}

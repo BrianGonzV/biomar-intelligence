@@ -20,6 +20,9 @@ LICENCIAS_ADMISIBLES_MODELO = {
     "cc by 4.0",
     "cc by-nc 4.0",
 }
+_LICENCIAS_ADMISIBLES_NORMALIZADAS = {
+    licencia.strip().lower().rstrip("/") for licencia in LICENCIAS_ADMISIBLES_MODELO
+}
 
 
 class MetadataImagen(BaseModel):
@@ -40,6 +43,7 @@ class MetadataImagen(BaseModel):
         "granted", "not_required_license_verified", "pending", "restricted"
     ]
     capture_date: date | None
+    capture_date_source: str | None = None
     image_quality: Literal["pending", "evaluable", "noevaluable"]
     annotation_status: Literal["pending", "verified", "owner_curated"] = "pending"
     duplicate_of: str | None = None
@@ -48,7 +52,24 @@ class MetadataImagen(BaseModel):
     @field_validator("capture_date", mode="before")
     @classmethod
     def fecha_desconocida(cls, valor):
-        return None if valor in (None, "") else valor
+        return (
+            None
+            if valor in (None, "")
+            or isinstance(valor, float)
+            and isnan(valor)
+            else valor
+        )
+
+    @field_validator("capture_date_source", mode="before")
+    @classmethod
+    def fuente_fecha_desconocida(cls, valor):
+        return (
+            None
+            if valor in (None, "")
+            or isinstance(valor, float)
+            and isnan(valor)
+            else valor
+        )
 
     @field_validator("duplicate_of", mode="before")
     @classmethod
@@ -85,22 +106,17 @@ class MetadataImagen(BaseModel):
         return (
             self.image_quality == "evaluable"
             and self.consent_status in {"granted", "not_required_license_verified"}
-<<<<<<< HEAD
-            and self.license.lower()
-            not in {"unknown", "desconocida", "pending", "pendiente"}
-            and self.species_label != "PENDIENTE_REVISION"
+            and self.license.strip().lower().rstrip("/")
+            in _LICENCIAS_ADMISIBLES_NORMALIZADAS
+            and self.annotation_status in {"verified", "owner_curated"}
+            and self.duplicate_of is None
+            and self.species_label
+            not in {"PENDIENTE_REVISION", "NO_IDENTIFICABLE"}
             and self.source.lower() not in {"pending", "pendiente", "pendiente_documentacion"}
             and not self.specimen_id.lower().startswith(("pending", "pendiente"))
             and not self.session_id.lower().startswith(("pending", "pendiente"))
             and self.capture_date is not None
-=======
-            and self.annotation_status in {"verified", "owner_curated"}
-            and self.duplicate_of is None
-            and self.license.casefold().rstrip("/")
-            in LICENCIAS_ADMISIBLES_MODELO
-            and self.species_label.upper()
-            not in {"PENDIENTE_REVISION", "NO_IDENTIFICABLE"}
->>>>>>> c0ace0b (etapa 4)
+            and self.capture_date_source is not None
         )
 
 

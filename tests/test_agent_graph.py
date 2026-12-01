@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 import base64
 from io import BytesIO
 
@@ -24,9 +23,15 @@ def _tools(*, species="POTA", documents=True):
                 }
             ],
             "sin_respaldo": False,
+            "threshold_calibrated": True,
         }
         if documents
-        else {"results": [], "sin_respaldo": True, "reason": "evidencia_insuficiente"}
+        else {
+            "results": [],
+            "sin_respaldo": True,
+            "reason": "evidencia_insuficiente",
+            "threshold_calibrated": True,
+        }
     )
     return {
         "identificar_especie": lambda image, mime: {
@@ -50,13 +55,28 @@ def _tools(*, species="POTA", documents=True):
             "advertencias": [],
         },
         "buscar_ficha_especie": lambda query, species: search_result,
-        "responder_con_rag": lambda question, docs: {
-            "answer": "Respuesta basada en evidencia.",
-            "sin_respaldo": False,
-            "citations": [],
-            "uncertainty": "",
-        },
         "_forecast_calls": forecast_calls,
+    }
+
+
+def _chat_response(
+    question,
+    *,
+    computed_context,
+    retrieved_documents,
+    evidence_approved,
+    history,
+):
+    return {
+        "respuesta": "Resumen experimental pendiente de revisión humana.",
+        "especie_probable": computed_context.get("especie"),
+        "confianza": None,
+        "volumen_proyectado": None,
+        "referencias_cientificas": [],
+        "observaciones": [],
+        "preguntas_aclaracion": [],
+        "sin_respaldo_documental": not evidence_approved,
+        "revision": "Pendiente de revisión humana.",
     }
 
 
@@ -69,7 +89,11 @@ def _run(graph, request, thread="test-thread"):
 
 def test_scenario_three_calls_all_four_tools_and_requires_human_approval():
     tools = _tools()
-    graph = create_agent_graph(tools, checkpointer=InMemorySaver())
+    graph = create_agent_graph(
+        tools,
+        checkpointer=InMemorySaver(),
+        response_generator=_chat_response,
+    )
     request = {
         "scenario": "escenario_3",
         "month": "2026-07",
@@ -79,98 +103,26 @@ def test_scenario_three_calls_all_four_tools_and_requires_human_approval():
 
     pending = _run(graph, request)
 
-    assert [call["name"] for call in pending["tool_invocations"]] == [
-=======
-from langgraph.checkpoint.memory import InMemorySaver
-from langgraph.types import Command
-
-from src.agents.graph import crear_grafo_agente
-
-
-def _dependencias(
-    *,
-    especie_vision="POTA",
-    error_pronostico=None,
-    resultado_monitoreo=None,
-):
-    observadas = {"pronosticos": [], "informes_monitoreo": [], "busquedas": []}
-
-    def identificar(_imagen):
-        return {"estado": "ok", "especie": especie_vision, "confianza_calibrada": 0.95}
-
-    def pronosticar(especie, mes, puerto):
-        observadas["pronosticos"].append((especie, mes, puerto))
-        if error_pronostico:
-            raise error_pronostico
-        return {
-            "estado": "estimado",
-            "especie": especie,
-            "valor": 15.0,
-            "intervalo_90": [10.0, 20.0],
-        }
-
-    def buscar(especie):
-        observadas["busquedas"].append(especie)
-        return {
-            "sin_respaldo": False,
-            "results": [{"chunk_id": "c1", "doc_id": "d1", "page_number": 2}],
-        }
-
-    def monitorear(inicio, fin, puerto, especie):
-        observadas["informes_monitoreo"].append((inicio, fin, puerto, especie))
-        if resultado_monitoreo is not None:
-            return resultado_monitoreo
-        return {"toneladas": 12.0, "referencia_anual": 10.0}
-
-    return (
-        {
-            "identificar_especie": identificar,
-            "pronosticar_desembarque": pronosticar,
-            "buscar_ficha_especie": buscar,
-            "generar_reporte_monitoreo": monitorear,
-        },
-        observadas,
-    )
-
-
-def _config(thread_id):
-    return {"configurable": {"thread_id": thread_id}}
-
-
-def _arrancar(grafo, *, thread_id="test", imagen=b"contenido"):
-    return grafo.invoke(
-        {
-            "imagen": imagen,
-            "especie_solicitada": None,
-            "puerto": "DPA PAITA",
-            "mes": "2025-10",
-        },
-        _config(thread_id),
-    )
-
-
-def test_grafo_ejecuta_cuatro_herramientas_y_espera_aprobacion_humana():
-    dependencias, observadas = _dependencias()
-    grafo = crear_grafo_agente(dependencias, checkpointer=InMemorySaver())
-
-    pendiente = _arrancar(grafo)
-
-    pausa = pendiente["__interrupt__"][0].value
-    assert pausa["especie"] == "POTA"
-    assert "imagen" not in pausa
-    assert [x["nombre"] for x in pendiente["llamadas_herramientas"]] == [
->>>>>>> c0ace0b (etapa 4)
+    assert [call["name"] for call in pending["tool_invocations"][:4]] == [
         "identificar_especie",
         "pronosticar_desembarque",
         "generar_reporte_monitoreo",
         "buscar_ficha_especie",
     ]
-<<<<<<< HEAD
+    assert pending["tool_invocations"][-1]["name"] == "generar_respuesta_gemini"
     assert "image_base64" not in pending["request"]
-    assert pending["tool_invocations"][-1]["arguments"]["query"].startswith(
+    assert pending["tool_invocations"][3]["arguments"]["query"].startswith(
         "Especie: pota"
     )
+    assert pending["retrieval"]["results"]
+    assert "answer" not in pending
+    assert pending["assistant_response"]["respuesta"].startswith("Resumen")
+    assert "synthesize" in pending["trace"]
     assert pending["__interrupt__"][0].value["type"] == "human_review"
+    assert "answer" not in pending["__interrupt__"][0].value
+    assert pending["__interrupt__"][0].value["assistant_response"] == pending[
+        "assistant_response"
+    ]
     assert pending["status"] == "running"
 
     approved = graph.invoke(
@@ -180,11 +132,16 @@ def test_grafo_ejecuta_cuatro_herramientas_y_espera_aprobacion_humana():
 
     assert approved["status"] == "approved"
     assert approved["report"]["human_decision"]["action"] == "approve"
+    assert approved["report"]["assistant_response"]["respuesta"].startswith("Resumen")
 
 
 def test_human_correction_recomputes_forecast_before_second_approval():
     tools = _tools()
-    graph = create_agent_graph(tools, checkpointer=InMemorySaver())
+    graph = create_agent_graph(
+        tools,
+        checkpointer=InMemorySaver(),
+        response_generator=_chat_response,
+    )
     thread = "correction-thread"
     _run(
         graph,
@@ -209,7 +166,11 @@ def test_human_correction_recomputes_forecast_before_second_approval():
 
 
 def test_invalid_request_stops_without_tool_calls():
-    graph = create_agent_graph(_tools(), checkpointer=InMemorySaver())
+    graph = create_agent_graph(
+        _tools(),
+        checkpointer=InMemorySaver(),
+        response_generator=_chat_response,
+    )
     result = _run(
         graph,
         {"scenario": "escenario_2", "species": "POTA", "month": "July"},
@@ -222,7 +183,9 @@ def test_invalid_request_stops_without_tool_calls():
 
 def test_retrieval_ablation_is_reported_as_unanswered_evidence():
     graph = create_agent_graph(
-        _tools(documents=False), checkpointer=InMemorySaver()
+        _tools(documents=False),
+        checkpointer=InMemorySaver(),
+        response_generator=_chat_response,
     )
     pending = _run(
         graph,
@@ -231,7 +194,30 @@ def test_retrieval_ablation_is_reported_as_unanswered_evidence():
     )
 
     assert "sin_respaldo_documental" in pending["uncertainties"]
-    assert pending["answer"]["sin_respaldo"]
+    assert pending["retrieval"]["sin_respaldo"]
+    assert pending["assistant_response"]["sin_respaldo_documental"]
+    assert "answer" not in pending
+
+
+def test_agent_keeps_human_review_available_when_gemini_is_unconfigured():
+    def fail_generation(*args, **kwargs):
+        raise RuntimeError("missing key")
+
+    graph = create_agent_graph(
+        _tools(),
+        checkpointer=InMemorySaver(),
+        response_generator=fail_generation,
+    )
+    pending = _run(
+        graph,
+        {"scenario": "escenario_2", "species": "POTA", "month": "2026-07"},
+        "gemini-error-thread",
+    )
+
+    assert pending["status"] == "llm_unavailable"
+    assert not pending.get("assistant_response")
+    assert any("Síntesis Gemini fallida" in item for item in pending["errors"])
+    assert pending["__interrupt__"][0].value["type"] == "human_review"
 
 
 def test_docx_export_requires_approval_and_contains_audit_sections():
@@ -240,14 +226,37 @@ def test_docx_export_requires_approval_and_contains_audit_sections():
         "scenario": "escenario_2",
         "species": "POTA",
         "forecast": {"estado": "estimado", "valor": 10.0},
+        "citations": [
+            {
+                "doc_id": "doc1",
+                "page_number": 2,
+                "chunk_id": "c1",
+                "content": "Evidencia recuperada de prueba.",
+            }
+        ],
+        "assistant_response": {
+            "respuesta": "Resumen respaldado por la evidencia.",
+            "observaciones": [],
+            "preguntas_aclaracion": [],
+            "revision": "Pendiente de revisión humana.",
+        },
         "tool_invocations": [{"name": "pronosticar_desembarque", "status": "ok"}],
     }
 
     document = Document(BytesIO(generar_reporte_docx(report)))
     text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+    text += "\n" + "\n".join(
+        cell.text
+        for table in document.tables
+        for row in table.rows
+        for cell in row.cells
+    )
 
     assert "BioMar Intelligence" in text
+    assert "Evidencia recuperada de prueba." in text
     assert "Revisión humana" in text
+    assert "Resumen respaldado por la evidencia." in text
+    assert "Síntesis Gemini" in text
     assert "Herramientas ejecutadas" in text
 
 
@@ -258,121 +267,3 @@ def test_docx_export_rejects_unapproved_report():
         assert "aprobación humana" in str(exc)
     else:
         raise AssertionError("El informe sin aprobación debió rechazarse.")
-=======
-    assert observadas["pronosticos"] == [("POTA", "2025-10", "DPA PAITA")]
-
-    aprobado = grafo.invoke(
-        Command(resume={"accion": "aprobar"}), _config("test")
-    )
-
-    assert aprobado["estado"] == "aprobado"
-    assert aprobado["informe"]["decision_humana"] == "aprobar"
-    assert aprobado["informe"]["especie"] == "POTA"
-
-
-def test_grafo_termina_sin_informe_si_revisor_rechaza():
-    dependencias, _ = _dependencias()
-    grafo = crear_grafo_agente(dependencias, checkpointer=InMemorySaver())
-    _arrancar(grafo, thread_id="rechazo")
-
-    rechazado = grafo.invoke(
-        Command(resume={"accion": "rechazar"}), _config("rechazo")
-    )
-
-    assert rechazado["estado"] == "rechazado_por_revisor"
-    assert "informe" not in rechazado
-
-
-def test_correccion_humana_recalcula_pronostico_y_requiere_aprobacion():
-    dependencias, observadas = _dependencias(especie_vision="JUREL")
-    grafo = crear_grafo_agente(dependencias, checkpointer=InMemorySaver())
-    _arrancar(grafo, thread_id="correccion")
-
-    segunda_revision = grafo.invoke(
-        Command(
-            resume={"accion": "corregir_especie", "especie": "POTA"}
-        ),
-        _config("correccion"),
-    )
-
-    assert segunda_revision["__interrupt__"][0].value["especie"] == "POTA"
-    assert observadas["pronosticos"] == [
-        ("JUREL", "2025-10", "DPA PAITA"),
-        ("POTA", "2025-10", "DPA PAITA"),
-    ]
-
-    aprobado = grafo.invoke(
-        Command(resume={"accion": "aprobar"}), _config("correccion")
-    )
-    assert aprobado["informe"]["origen_especie"] == "correccion_humana"
-    assert aprobado["informe"]["especie"] == "POTA"
-
-
-def test_error_de_herramienta_se_registra_y_no_se_oculta():
-    dependencias, _ = _dependencias(error_pronostico=FileNotFoundError("modelo ausente"))
-    grafo = crear_grafo_agente(dependencias, checkpointer=InMemorySaver())
-    _arrancar(grafo, thread_id="error")
-
-    aprobado = grafo.invoke(
-        Command(resume={"accion": "aprobar"}), _config("error")
-    )
-
-    assert aprobado["estado"] == "aprobado"
-    assert aprobado["informe"]["errores"] == [
-        {
-            "herramienta": "pronosticar_desembarque",
-            "tipo": "FileNotFoundError",
-            "mensaje": "modelo ausente",
-        }
-    ]
-    assert aprobado["informe"]["pronostico"]["estado"] == "error"
-
-
-def test_grafo_normaliza_id_de_vision_antes_de_invocar_herramientas():
-    dependencias, observadas = _dependencias(especie_vision="CONCHA_DE_ABANICO")
-    grafo = crear_grafo_agente(dependencias, checkpointer=InMemorySaver())
-
-    pendiente = _arrancar(grafo, thread_id="concha")
-
-    assert observadas["pronosticos"] == [
-        ("CONCHA DE ABANICO", "2025-10", "DPA PAITA")
-    ]
-    assert observadas["informes_monitoreo"] == [
-        ("2025-10", "2025-10", "DPA PAITA", "CONCHA DE ABANICO")
-    ]
-    assert observadas["busquedas"] == ["CONCHA DE ABANICO"]
-    assert pendiente["__interrupt__"][0].value["especie"] == "CONCHA_DE_ABANICO"
-
-
-def test_grafo_expone_falta_de_datos_de_monitoreo_en_revision_humana():
-    dependencias, _ = _dependencias(
-        resultado_monitoreo={
-            "toneladas": None,
-            "observaciones": [{"mes": "2025-10", "toneladas": None}],
-        }
-    )
-    grafo = crear_grafo_agente(dependencias, checkpointer=InMemorySaver())
-
-    pendiente = _arrancar(grafo, thread_id="sin-datos-monitoreo")
-
-    incertidumbres = pendiente["__interrupt__"][0].value["incertidumbres"]
-    assert "El monitoreo no encontró toneladas observadas para el periodo." in incertidumbres
-
-
-def test_grafo_advierte_meses_sin_datos_en_monitoreo_parcial():
-    dependencias, _ = _dependencias(
-        resultado_monitoreo={
-            "toneladas": 12.0,
-            "observaciones": [
-                {"mes": "2025-09", "toneladas": 12.0},
-                {"mes": "2025-10", "toneladas": None},
-            ],
-        }
-    )
-    grafo = crear_grafo_agente(dependencias, checkpointer=InMemorySaver())
-
-    pendiente = _arrancar(grafo, thread_id="datos-parciales")
-
-    incertidumbres = pendiente["__interrupt__"][0].value["incertidumbres"]
-    assert "El monitoreo tiene meses sin datos observados." in incertidumbres
->>>>>>> c0ace0b (etapa 4)

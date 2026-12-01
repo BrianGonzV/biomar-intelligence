@@ -10,8 +10,12 @@ esquema_desembarques = pa.DataFrameSchema(
         "anio": pa.Column(int, pa.Check.in_range(1990, 2100)),
         "mes": pa.Column(int, pa.Check.in_range(1, 12)),
         "toneladas": pa.Column(float, pa.Check.ge(0), nullable=True),
-        "fuente": pa.Column(str, nullable=False),
-        "fecha_descarga": pa.Column(str, nullable=False),
+        "fuente": pa.Column(
+            str, pa.Check.str_length(min_value=1), nullable=False
+        ),
+        "fecha_descarga": pa.Column(
+            str, pa.Check.str_length(min_value=1), nullable=False
+        ),
     },
     unique=["puerto", "especie", "anio", "mes", "fuente"],
     coerce=True,

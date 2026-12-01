@@ -1,1 +1,1 @@
-"""Integración configurable de modelos de lenguaje."""
+"""Integraciones opcionales con modelos de lenguaje."""

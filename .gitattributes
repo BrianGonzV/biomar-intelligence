@@ -1,4 +1,5 @@
 # Keep the files hashed by the DVC stages byte-identical on checkout.
+* text=auto eol=lf
 uv.lock text eol=lf
 data/raw/noaa_nino12.csv text eol=lf
 data/raw/vedas.csv text eol=lf

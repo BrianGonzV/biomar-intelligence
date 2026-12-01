@@ -17,14 +17,16 @@ class MetadataImagen(BaseModel):
     species_label: str = Field(min_length=1, max_length=100)
     specimen_id: str = Field(min_length=1, max_length=100)
     session_id: str = Field(min_length=1, max_length=100)
-    angle: Literal["lateral", "dorsal", "head_detail", "fin_detail", "other"]
-    lighting: Literal["diffuse", "mixed", "low", "glare"]
+    angle: Literal[
+        "lateral", "dorsal", "head_detail", "fin_detail", "other", "unknown"
+    ]
+    lighting: Literal["diffuse", "mixed", "low", "glare", "unknown"]
     source: str = Field(min_length=1, max_length=500)
     license: str = Field(min_length=1, max_length=200)
     consent_status: Literal[
         "granted", "not_required_license_verified", "pending", "restricted"
     ]
-    capture_date: date
+    capture_date: date | None
     image_quality: Literal["pending", "evaluable", "noevaluable"]
     quality_note: str | None = Field(default=None, max_length=500)
 
@@ -34,6 +36,11 @@ class MetadataImagen(BaseModel):
         if any(char.isspace() for char in valor):
             raise ValueError("Los identificadores no deben contener espacios.")
         return valor
+
+    @field_validator("capture_date", mode="before")
+    @classmethod
+    def fecha_desconocida(cls, valor):
+        return None if valor == "" else valor
 
     @field_validator("file_path")
     @classmethod
@@ -54,6 +61,10 @@ class MetadataImagen(BaseModel):
             and self.license.lower()
             not in {"unknown", "desconocida", "pending", "pendiente"}
             and self.species_label != "PENDIENTE_REVISION"
+            and self.source.lower() not in {"pending", "pendiente", "pendiente_documentacion"}
+            and not self.specimen_id.lower().startswith(("pending", "pendiente"))
+            and not self.session_id.lower().startswith(("pending", "pendiente"))
+            and self.capture_date is not None
         )
 
 

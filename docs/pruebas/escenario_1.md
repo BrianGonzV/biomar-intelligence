@@ -1,18 +1,21 @@
 # Escenario 1 — identificación visual y respaldo documental
 
-**Estado: BLOQUEADO por ausencia de fotografía real autorizada, modelo visual y traza de integración.** Esta plantilla no declara una prueba ejecutada.
+**Estado: EJECUTADO EN LA APP; pendiente de revisión humana.** La ejecución
+técnica no valida por sí sola la etiqueta taxonómica ni aprueba la respuesta.
 
-| Campo | Evidencia a registrar |
+**Ejecución observada:** 2026-12-01, aplicación local en `http://127.0.0.1:8501`.
+
+| Campo | Evidencia observada |
 |---|---|
-| Fecha/versión | Pendiente |
-| ID de imagen y procedencia | Pendiente; no copiar imagen sin licencia/consentimiento |
-| Etiqueta de referencia y quién la verificó | Pendiente de revisión taxonómica |
-| Input recibido y validación MIME/tamaño | Pendiente de ejecución |
-| Nodos/herramientas ejecutados | Pendiente; no inventar trazas de RAG/agente |
-| Estado, especie, top-k, confianza calibrada | No disponible; no hay checkpoint |
-| Incertidumbre/rechazo | Pendiente de resultado real |
-| Grad-CAM | No disponible |
-| Fragmentos RAG y URL | Pendiente de integración con Integrantes 3 y 4 |
-| Pantalla/log/captura | Pendiente de ejecución y captura |
-| Resultado final y decisión humana | Pendiente |
+| Imagen | `data/raw/images/darwin_core_archive/concha_de_abanico/photo_004e541ae306042e.jpg` |
+| SHA-256 | `4c28051db2e38c8a21063fa42fa989cbc809b3da1182181672fa07e83742d06a` |
+| Predicción visual | `CONCHA_DE_ABANICO`, confianza calibrada `0.8698`; top-k: concha `0.8698`, pota `0.0808`, jurel `0.0349` |
+| Modelo / estado | `resnet18-frozen-0c417c06b4cf` / `ok` |
+| Grad-CAM | `null` |
+| Recuperación y respuesta | Sin resultados ni candidatos; abstención `umbral_no_calibrado`; respuesta: “No hay evidencia documental suficiente.” |
+| Revisión humana | La pantalla solicitó revisión; no se envió decisión |
+
+**Resultado:** el flujo de visión y la abstención documental se ejecutaron. El
+escenario no queda aprobado: una persona especialista debe verificar la especie
+predicha y el umbral RAG continúa pendiente de calibración y aprobación.
 

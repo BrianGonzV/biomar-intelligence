@@ -18,10 +18,12 @@ class RAGAnswer(BaseModel):
     citations: list[Citation] = Field(default_factory=list)
     sin_respaldo: bool = False
     uncertainty: str = ""
+    threshold_calibrated: bool | None = None
 
 
 def verify_citations(answer: RAGAnswer, retrieved: list[dict]) -> RAGAnswer:
     allowed = {d["chunk_id"]: d for d in retrieved}
+    original_count = len(answer.citations)
     valid = []
     for citation in answer.citations:
         chunk = allowed.get(citation.chunk_id)
@@ -33,9 +35,14 @@ def verify_citations(answer: RAGAnswer, retrieved: list[dict]) -> RAGAnswer:
         ):
             valid.append(citation)
     answer.citations = valid
-    if answer.claims and not valid:
+    if not answer.sin_respaldo and answer.answer.strip() and (
+        not valid or len(valid) != original_count
+    ):
         answer.sin_respaldo = True
         answer.answer = (
             "No encontré evidencia documental suficiente para respaldar esta respuesta."
         )
+        answer.claims = []
+        answer.citations = []
+        answer.uncertainty = "citas_ausentes_o_no_verificables"
     return answer

@@ -1,0 +1,178 @@
+import base64
+from io import BytesIO
+
+from docx import Document
+from langgraph.checkpoint.memory import InMemorySaver
+from langgraph.types import Command
+
+from src.agents.graph import create_agent_graph
+from src.agents.report import generar_reporte_docx
+
+
+def _tools(*, species="POTA", documents=True):
+    forecast_calls = []
+    search_result = (
+        {
+            "results": [
+                {
+                    "chunk_id": "c1",
+                    "doc_id": "doc1",
+                    "page_number": 1,
+                    "content": "Dosidicus gigas es la pota.",
+                    "quote": "Dosidicus gigas",
+                }
+            ],
+            "sin_respaldo": False,
+        }
+        if documents
+        else {"results": [], "sin_respaldo": True, "reason": "evidencia_insuficiente"}
+    )
+    return {
+        "identificar_especie": lambda image, mime: {
+            "estado": "ok",
+            "especie": species,
+            "confianza_calibrada": 0.82,
+            "advertencias": [],
+        },
+        "pronosticar_desembarque": lambda item, month, port: (
+            forecast_calls.append(item)
+            or {
+                "estado": "estimado",
+                "especie": item,
+                "mes": month,
+                "valor": 10.0,
+                "advertencias": [],
+            }
+        ),
+        "generar_reporte_monitoreo": lambda period: {
+            "toneladas": 10.0,
+            "advertencias": [],
+        },
+        "buscar_ficha_especie": lambda query, species: search_result,
+        "responder_con_rag": lambda question, docs: {
+            "answer": "Respuesta basada en evidencia.",
+            "sin_respaldo": False,
+            "citations": [],
+            "uncertainty": "",
+        },
+        "_forecast_calls": forecast_calls,
+    }
+
+
+def _run(graph, request, thread="test-thread"):
+    return graph.invoke(
+        {"request": request},
+        config={"configurable": {"thread_id": thread}},
+    )
+
+
+def test_scenario_three_calls_all_four_tools_and_requires_human_approval():
+    tools = _tools()
+    graph = create_agent_graph(tools, checkpointer=InMemorySaver())
+    request = {
+        "scenario": "escenario_3",
+        "month": "2026-07",
+        "image_base64": base64.b64encode(b"image-bytes").decode("ascii"),
+        "image_mime": "image/png",
+    }
+
+    pending = _run(graph, request)
+
+    assert [call["name"] for call in pending["tool_invocations"]] == [
+        "identificar_especie",
+        "pronosticar_desembarque",
+        "generar_reporte_monitoreo",
+        "buscar_ficha_especie",
+    ]
+    assert "image_base64" not in pending["request"]
+    assert pending["tool_invocations"][-1]["arguments"]["query"].startswith(
+        "Especie: pota"
+    )
+    assert pending["__interrupt__"][0].value["type"] == "human_review"
+    assert pending["status"] == "running"
+
+    approved = graph.invoke(
+        Command(resume={"action": "approve", "note": "Revisado"}),
+        config={"configurable": {"thread_id": "test-thread"}},
+    )
+
+    assert approved["status"] == "approved"
+    assert approved["report"]["human_decision"]["action"] == "approve"
+
+
+def test_human_correction_recomputes_forecast_before_second_approval():
+    tools = _tools()
+    graph = create_agent_graph(tools, checkpointer=InMemorySaver())
+    thread = "correction-thread"
+    _run(
+        graph,
+        {
+            "scenario": "escenario_2",
+            "species": "POTA",
+            "month": "2026-07",
+        },
+        thread,
+    )
+    corrected = graph.invoke(
+        Command(resume={"action": "correct", "corrected_species": "MERLUZA"}),
+        config={"configurable": {"thread_id": thread}},
+    )
+
+    assert corrected["species"] == "MERLUZA"
+    assert corrected["__interrupt__"][0].value["allowed_actions"] == [
+        "approve",
+        "reject",
+    ]
+    assert tools["_forecast_calls"] == ["POTA", "MERLUZA"]
+
+
+def test_invalid_request_stops_without_tool_calls():
+    graph = create_agent_graph(_tools(), checkpointer=InMemorySaver())
+    result = _run(
+        graph,
+        {"scenario": "escenario_2", "species": "POTA", "month": "July"},
+    )
+
+    assert result["status"] == "invalid_request"
+    assert not result.get("tool_invocations")
+    assert not result.get("__interrupt__")
+
+
+def test_retrieval_ablation_is_reported_as_unanswered_evidence():
+    graph = create_agent_graph(
+        _tools(documents=False), checkpointer=InMemorySaver()
+    )
+    pending = _run(
+        graph,
+        {"scenario": "escenario_2", "species": "POTA", "month": "2026-07"},
+        "ablation-thread",
+    )
+
+    assert "sin_respaldo_documental" in pending["uncertainties"]
+    assert pending["answer"]["sin_respaldo"]
+
+
+def test_docx_export_requires_approval_and_contains_audit_sections():
+    report = {
+        "human_decision": {"action": "approve", "note": "revisado"},
+        "scenario": "escenario_2",
+        "species": "POTA",
+        "forecast": {"estado": "estimado", "valor": 10.0},
+        "tool_invocations": [{"name": "pronosticar_desembarque", "status": "ok"}],
+    }
+
+    document = Document(BytesIO(generar_reporte_docx(report)))
+    text = "\n".join(paragraph.text for paragraph in document.paragraphs)
+
+    assert "BioMar Intelligence" in text
+    assert "Revisión humana" in text
+    assert "Herramientas ejecutadas" in text
+
+
+def test_docx_export_rejects_unapproved_report():
+    try:
+        generar_reporte_docx({"human_decision": {"action": "reject"}})
+    except ValueError as exc:
+        assert "aprobación humana" in str(exc)
+    else:
+        raise AssertionError("El informe sin aprobación debió rechazarse.")

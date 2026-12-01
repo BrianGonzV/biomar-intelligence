@@ -2,6 +2,7 @@
 
 import streamlit as st
 
+from src.ui.agent import agente
 from src.ui.dashboard_ml import (
     desembarques,
     escenario,
@@ -25,6 +26,7 @@ vistas = {
     "Escenario 2": escenario,
     "Visión": vision,
     "Laboratorio CV": laboratorio_vision,
+    "Agente multimodal": agente,
     "Asistente": asistente,
     "Límites y ética": limites_etica,
 }

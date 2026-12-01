@@ -28,6 +28,14 @@ clases:
     rasgos_diagnosticos: pendiente_de_fuente_taxonomica_y_especialista
     especies_similares: pendiente_de_revision
     casos_ambiguos: ejemplar juvenil, dañado, sin vista lateral completa o con caracteres ocultos
+  - id: JUREL
+    nombre_comun: Jurel
+    nombre_cientifico: Trachurus murphyi
+    referencia_taxonomica: pendiente_de_verificacion
+    estado_taxonomico: propuesto
+    rasgos_diagnosticos: pendiente_de_fuente_taxonomica_y_especialista
+    especies_similares: pendiente_de_revision
+    casos_ambiguos: ejemplar juvenil, dañado, parcialmente oculto o sin caracteres diagnósticos visibles
   - id: NO_IDENTIFICABLE
     nombre_comun: No identificable
     nombre_cientifico: null

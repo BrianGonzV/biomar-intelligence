@@ -91,7 +91,8 @@ class HybridRetriever:
         documents: list[dict],
         dense_search: Callable | None = None,
         *,
-        threshold: float = 0.012,
+        threshold: float | None = None,
+        threshold_calibrated: bool = False,
         rrf_k: int = 60,
     ):
         self.documents, self.bm25, self.dense_search = (
@@ -99,24 +100,45 @@ class HybridRetriever:
             BM25Index(documents),
             dense_search,
         )
-        self.threshold, self.rrf_k = threshold, rrf_k
+        self.threshold = threshold
+        self.threshold_calibrated = threshold_calibrated
+        self.rrf_k = rrf_k
+        self.dense_warning = None
 
     def search(self, query: str, *, k: int = 5, filters: dict | None = None) -> dict:
         lexical = self.bm25.search(query, k=max(k * 3, 10), filters=filters)
-        dense = (
-            self.dense_search(query, max(k * 3, 10), filters)
-            if self.dense_search
-            else []
-        )
+        dense = []
+        self.dense_warning = None
+        if self.dense_search:
+            try:
+                dense = self.dense_search(query, max(k * 3, 10), filters)
+            except (ImportError, OSError, RuntimeError) as exc:
+                self.dense_warning = (
+                    f"Búsqueda densa no disponible ({type(exc).__name__}); "
+                    "se usó BM25."
+                )
         if filters:
             dense = [d for d in dense if _matches(d, filters)]
-        results = reciprocal_rank_fusion(lexical, dense, k=self.rrf_k, limit=k)
-        if results:
-            results = [dict(d, sin_respaldo=False) for d in results]
-        supported = bool(results and results[0].get("rrf_score", 0) >= self.threshold)
+        candidates = reciprocal_rank_fusion(lexical, dense, k=self.rrf_k, limit=k)
+        supported = bool(
+            candidates
+            and self.threshold_calibrated
+            and self.threshold is not None
+            and candidates[0].get("rrf_score", 0) >= self.threshold
+        )
         return {
-            "results": results if supported else [],
+            "results": candidates if supported else [],
+            "candidates": candidates,
             "sin_respaldo": not supported,
-            "reason": None if supported else "evidencia_insuficiente",
+            "reason": (
+                None
+                if supported
+                else "evidencia_insuficiente"
+                if self.threshold_calibrated
+                else "umbral_no_calibrado"
+            ),
             "query": query,
+            "dense_warning": self.dense_warning,
+            "threshold": self.threshold,
+            "threshold_calibrated": self.threshold_calibrated,
         }

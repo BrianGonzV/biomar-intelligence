@@ -1,0 +1,365 @@
+{
+  "generated_at": "2026-12-01T05:23:50.791177+00:00",
+  "n_questions": 20,
+  "n_labeled_questions": 13,
+  "n_unique_relevant_chunks": 5,
+  "labels_verified": false,
+  "answers_with_llm": "not_run",
+  "systems": {
+    "bm25": {
+      "n": 20,
+      "n_ranking": 13,
+      "ranking_metrics": {
+        "hit@5": 0.8461538461538461,
+        "recall@5": 0.8461538461538461,
+        "mrr": 0.75,
+        "ndcg@5": 0.773969716280373
+      },
+      "n_negative_cases": 7,
+      "threshold_calibrated": false,
+      "decision_metrics_status": "unavailable_until_threshold_approved",
+      "positive_acceptance_rate": null,
+      "rechazo_correcto_rate": null,
+      "candidate_retrieval_rate_positive": 1.0,
+      "candidate_retrieval_rate_negative": 1.0,
+      "rows": [
+        {
+          "question_id": "Q01",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "question_id": "Q02",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q03",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "question_id": "Q04",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q05",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q06",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "question_id": "Q10",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q13",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q14",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q15",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q16",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q17",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q18",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "question_id": "Q19",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q20",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        }
+      ],
+      "warning": "Solo interpretable si las etiquetas fueron verificadas; no es resultado de evaluación automática."
+    },
+    "hybrid": {
+      "n": 20,
+      "n_ranking": 13,
+      "ranking_metrics": {
+        "hit@5": 0.8461538461538461,
+        "recall@5": 0.8461538461538461,
+        "mrr": 0.75,
+        "ndcg@5": 0.773969716280373
+      },
+      "n_negative_cases": 7,
+      "threshold_calibrated": false,
+      "decision_metrics_status": "unavailable_until_threshold_approved",
+      "positive_acceptance_rate": null,
+      "rechazo_correcto_rate": null,
+      "candidate_retrieval_rate_positive": 1.0,
+      "candidate_retrieval_rate_negative": 1.0,
+      "rows": [
+        {
+          "question_id": "Q01",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "question_id": "Q02",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q03",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "question_id": "Q04",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q05",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q06",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q07",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q08",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q09",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "question_id": "Q10",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q11",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q12",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q13",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q14",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q15",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q16",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q17",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q18",
+          "sin_respaldo": true,
+          "candidate_count": 5,
+          "hit@5": 0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "question_id": "Q19",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        },
+        {
+          "question_id": "Q20",
+          "sin_respaldo": true,
+          "candidate_count": 5
+        }
+      ],
+      "warning": "Solo interpretable si las etiquetas fueron verificadas; no es resultado de evaluación automática."
+    },
+    "dense": {
+      "status": "not_available",
+      "reason": "La opción --dense no fue solicitada."
+    }
+  },
+  "hybrid_mode": "bm25",
+  "retrieval_warning": "Umbral RAG pendiente de calibración y aprobación humana.",
+  "limitations": [
+    "Las métricas de ranking dependen de expected_chunks y sus etiquetas no están verificadas.",
+    "El rechazo semántico no está calibrado; el indicador de respaldo denso solo detecta si hubo resultados.",
+    "No se ejecutaron respuestas con/sin LLM, exactitud de citas ni revisión manual."
+  ]
+}

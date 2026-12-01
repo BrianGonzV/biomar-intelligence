@@ -77,9 +77,14 @@ def test_filtros_persisten_al_cambiar_de_panel():
         Path(__file__).resolve().parents[1] / "app.py", default_timeout=30
     ).run()
     assert not app.exception
-    app.selectbox[0].select("DPA YACILA").run()
+    next(widget for widget in app.selectbox if widget.label == "Puerto").select(
+        "DPA YACILA"
+    ).run()
     assert "DPA YACILA" in app.metric[3].value
     app.radio[0].set_value("Mapa").run()
     assert not app.exception
-    assert app.selectbox[0].value == "DPA YACILA"
+    assert next(widget for widget in app.selectbox if widget.label == "Puerto").value == "DPA YACILA"
     assert app.header[0].value == "Puntos de desembarque"
+    app.radio[0].set_value("Agente multimodal").run()
+    assert not app.exception
+    assert any("Agente multimodal BioMar" in header.value for header in app.header)

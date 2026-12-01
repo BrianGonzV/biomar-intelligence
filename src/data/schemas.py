@@ -28,7 +28,7 @@ def reporte_calidad(df):
     """Resumen simple de faltantes y duplicados para el informe."""
     claves = ["puerto", "especie", "anio", "mes"]
     return {
-        "filas": int(len(df)),
+        "filas": len(df),
         "faltantes_por_columna": df.isna().sum().to_dict(),
         "duplicados_por_clave": int(df.duplicated(subset=claves).sum()),
         "toneladas_negativas": int((df["toneladas"] < 0).sum()),

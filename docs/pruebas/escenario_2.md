@@ -19,3 +19,23 @@ resultado del escenario.
 [Fuente PRODUCE](https://www.gob.pe/institucion/produce/normas-legales/7133366-00162-2025-produce-dgsfs-pa)
 
 ![Ejecución en el navegador](escenario_2.png)
+
+## Verificación interactiva adicional
+
+**Fecha:** 2026-12-01. **Estado:** ejecutado en la app local; pendiente de
+revisión humana. Esta ejecución consulta octubre de 2025; no sustituye la
+observación histórica de octubre de 2024 descrita arriba.
+
+**Entradas:** Pota, `2025-10`, DPA Paita; pregunta opcional “Ficha biológica de
+la pota”.
+
+| Nodo | Salida observada |
+|---|---|
+| Pronóstico | RF, Piura regional: `7.815,94 TMB`; intervalos 80 % `[500,43, 10.453,01]` y 90 % `[48,28, 10.453,01]`. Baseline regional `1.977,50 TMB`; referencia histórica DPA Paita `252,71 TMB` (3 observaciones). |
+| Monitoreo | Sin dato para octubre de 2025 en DPA Paita (`toneladas: null`); advierte meses sin dato. |
+| Recuperación y respuesta | Sin resultados ni candidatos; abstención `umbral_no_calibrado`; respuesta: “No hay evidencia documental suficiente.” |
+| Revisión humana | Solicitada por la app; no se envió decisión |
+
+**Resultado:** el pronóstico se generó con advertencias y el monitoreo no pudo
+confirmar un valor para el mes consultado. El escenario queda pendiente de
+revisión; la recuperación documental no se considera aprobada.

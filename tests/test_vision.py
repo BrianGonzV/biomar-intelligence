@@ -19,6 +19,8 @@ from src.vision.dataset import (
     inspeccionar_imagen,
 )
 from src.vision.inference import MAX_BYTES, identificar_especie
+from src.vision.prepare import crear_plantilla_metadata
+from src.vision.schemas import MetadataImagen
 
 
 def _png(path, color=(20, 50, 90)):
@@ -30,6 +32,23 @@ def test_metadata_template_is_empty_and_valid():
         __import__("pathlib").Path("data/raw/images/metadata.csv")
     )
     assert metadata.empty
+
+
+def test_generated_metadata_template_never_authorizes_unverified_images(tmp_path):
+    images = tmp_path / "images"
+    (images / "jurel").mkdir(parents=True)
+    (images / "otra_especie").mkdir()
+    _png(images / "jurel" / "j1.png")
+    _png(images / "otra_especie" / "x1.png")
+    template = crear_plantilla_metadata(images, tmp_path / "metadata_template.csv")
+    metadata = cargar_metadata(template)
+
+    assert metadata.species_label.tolist() == ["JUREL", "PENDIENTE_REVISION"]
+    assert metadata.capture_date.isna().all()
+    assert not metadata.apply(
+        lambda row: MetadataImagen.model_validate(row.to_dict()).autorizada_para_modelado,
+        axis=1,
+    ).any()
 
 
 def test_inspecciona_imagen_y_hashes_sin_modificar(tmp_path):

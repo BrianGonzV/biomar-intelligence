@@ -8,13 +8,21 @@ MODELOS = {"bge-m3": "BAAI/bge-m3", "multilingual-e5": "intfloat/multilingual-e5
 
 
 class SentenceTransformerEmbedder:
-    def __init__(self, model_name: str, *, device: str | None = None):
+    def __init__(
+        self,
+        model_name: str,
+        *,
+        device: str | None = None,
+        local_files_only: bool = False,
+    ):
         try:
             from sentence_transformers import SentenceTransformer
         except ImportError as exc:
             raise RuntimeError("Instala el extra RAG: uv sync --extra rag") from exc
         self.model_name = MODELOS.get(model_name, model_name)
-        self.model = SentenceTransformer(self.model_name, device=device)
+        self.model = SentenceTransformer(
+            self.model_name, device=device, local_files_only=local_files_only
+        )
 
     def encode(self, texts: list[str], *, query: bool = False) -> list[list[float]]:
         prefix = (

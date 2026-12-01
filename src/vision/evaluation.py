@@ -226,8 +226,24 @@ def main():
     args = parser.parse_args()
     from src.vision.dataset import cargar_metadata
 
+    if not args.metadata.is_file():
+        raise SystemExit(f"No existe el metadata visual: {args.metadata}")
+    metadata = cargar_metadata(args.metadata)
+    if metadata.empty:
+        raise SystemExit(
+            "Evaluación visual bloqueada: metadata.csv no contiene imágenes. "
+            "Genere metadata_template.csv y complete los datos verificables."
+        )
+    if not args.split.is_file():
+        raise SystemExit(
+            f"No existe el split visual {args.split}; ejecute la auditoría y resuelva sus bloqueos."
+        )
+    if not args.modelo.is_file():
+        raise SystemExit(
+            f"No existe el checkpoint visual {args.modelo}; no se entrenará automáticamente."
+        )
     resultado = evaluar_checkpoint(
-        cargar_metadata(args.metadata),
+        metadata,
         pd.read_csv(args.split),
         args.imagenes,
         args.modelo,

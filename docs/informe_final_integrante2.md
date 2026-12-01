@@ -5,6 +5,12 @@
 **Fecha:** 30 de noviembre de 2026  
 **Alcance:** funcionalidades de visión artificial y ampliaciones cartográficas solicitadas en el Prompt Maestro. El Plan Maestro se utilizó como contexto, no como instrucción para ampliar este alcance.
 
+> **Snapshot histórico:** el estado de datos descrito aquí es anterior a la
+> incorporación local de las fotografías. El estado actual y sus bloqueos se
+> mantienen en [datasheet_imagenes.md](datasheet_imagenes.md),
+> [inventario_imagenes.md](inventario_imagenes.md) y
+> [gate_3_estado.md](pruebas/gate_3_estado.md).
+
 ## Resumen de entrega
 
 Se incorporó un paquete modular de visión artificial, flujos de preparación/anotación, contratos defensivos de inferencia, entrenamiento y evaluación reproducibles, paneles Streamlit, ampliaciones del mapa existente y documentación de metodología y límites. Los módulos están preparados para operar cuando exista un corpus autorizado.

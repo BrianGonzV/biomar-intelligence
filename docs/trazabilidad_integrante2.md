@@ -2,6 +2,12 @@
 
 Fuente: Plan Maestro v3, tablas de las etapas 1 a 4 (págs. 14, 19, 24 y 29), y auditoría local. Estado revisado en `Celeste2`. Los puntos son los asignados por el plan, no puntos obtenidos. Ninguna fila pendiente se considera cumplida por preparar infraestructura. Las rutas futuras son propuestas; los archivos existentes están marcados como tales.
 
+> **Snapshot histórico:** los estados de imágenes y mapas reflejan una línea base
+> anterior a las correcciones actuales. Consultar
+> [datasheet de imágenes](datasheet_imagenes.md),
+> [inventario de imágenes](inventario_imagenes.md) y
+> [estado del Gate 3](pruebas/gate_3_estado.md) antes de usarla como estado actual.
+
 Clave: **Pendiente** = sin entregable verificable; **Parcial** = existe una parte y faltan criterios. Las pruebas futuras indicadas son previstas, no resultados ejecutados. Un commit propuesto puede dividirse; no implica autorización para instalar paquetes. En tareas de campo o revisión humana, la evidencia requiere participación real.
 
 ## Etapa 1 — 24 puntos

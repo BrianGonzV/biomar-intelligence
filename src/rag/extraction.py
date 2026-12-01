@@ -128,14 +128,14 @@ def main() -> None:
         help="Solicita OCR a Tesseract en páginas escaneadas.",
     )
     args = parser.parse_args()
-    from src.rag.ingestion import cargar_manifest
+    from src.rag.ingestion import cargar_manifest, documento_aprobado
 
     manifest = cargar_manifest(args.manifest)
     for columna in ("extraction_status", "extraction_path"):
         if columna not in manifest:
             manifest[columna] = ""
     for indice, fila in manifest.iterrows():
-        if fila.download_status != "descargado":
+        if not documento_aprobado(fila):
             continue
         ruta_salida = args.output / f"{fila.doc_id}.jsonl"
         try:

@@ -64,6 +64,15 @@ def _url_aprobada(url: str, dominios: set[str]) -> bool:
     )
 
 
+def documento_aprobado(fila) -> bool:
+    """Un documento solo entra al corpus tras validar derechos y descarga."""
+    return (
+        fila["verification_status"] == "verificado"
+        and fila["download_approved"].strip().lower() == "true"
+        and fila["download_status"] in {"descargado", "existente_no_sobrescrito"}
+    )
+
+
 def descargar_documentos(
     manifest_path: Path,
     directorio: Path,

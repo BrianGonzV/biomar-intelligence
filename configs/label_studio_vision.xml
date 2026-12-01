@@ -2,12 +2,13 @@
   <Header value="Clasificación de imagen BioMar — borrador pendiente de especialista" />
   <Image name="imagen" value="$image" zoom="true" />
 
-  <Header value="Taxón propuesto (una sola opción)" />
+  <Header value="Taxón de referencia (no_identificable se reserva para evaluación, no entrenamiento)" />
   <Choices name="taxon" toName="imagen" choice="single-radio" required="true"
            requiredMessage="Seleccione una etiqueta taxonómica.">
     <Choice value="pota" />
     <Choice value="concha_de_abanico" />
     <Choice value="merluza" />
+    <Choice value="jurel" />
     <Choice value="no_identificable" />
   </Choices>
 

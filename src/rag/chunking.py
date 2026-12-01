@@ -11,6 +11,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from src.rag.ingestion import documento_aprobado
+
 
 @lru_cache(maxsize=1)
 def _encoding():
@@ -109,6 +111,8 @@ def generar_configuraciones(
         cantidad = 0
         with archivo_salida.open("w", encoding="utf-8", newline="\n") as writer:
             for fila in manifest.to_dict("records"):
+                if not documento_aprobado(fila):
+                    continue
                 ruta = Path(pages_dir) / f"{fila['doc_id']}.jsonl"
                 if not ruta.is_file():
                     continue

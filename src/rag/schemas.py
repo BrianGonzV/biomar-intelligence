@@ -1,5 +1,7 @@
 """Contratos estructurados para citas y respuestas auditables."""
 
+from html import unescape
+
 from pydantic import BaseModel, Field
 
 
@@ -27,13 +29,14 @@ def verify_citations(answer: RAGAnswer, retrieved: list[dict]) -> RAGAnswer:
     valid = []
     for citation in answer.citations:
         chunk = allowed.get(citation.chunk_id)
+        quote = unescape(citation.quote).strip()
         if (
             chunk
             and citation.doc_id == chunk.get("doc_id")
             and citation.page_number == int(chunk.get("page_number", -1))
-            and citation.quote.strip() in chunk.get("content", "")
+            and quote in chunk.get("content", "")
         ):
-            valid.append(citation)
+            valid.append(citation.model_copy(update={"quote": quote}))
     answer.citations = valid
     if not answer.sin_respaldo and answer.answer.strip() and (
         not valid or len(valid) != original_count

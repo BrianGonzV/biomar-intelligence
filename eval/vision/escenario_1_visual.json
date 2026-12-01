@@ -1,0 +1,34 @@
+{
+  "scenario": "1-vision-only",
+  "input": {
+    "image_id": "darwin_core_archive__concha_de_abanico__photo_004e541ae306042e.jpg",
+    "image_sha256": "4c28051db2e38c8a21063fa42fa989cbc809b3da1182181672fa07e83742d06a"
+  },
+  "reference_label_for_evaluation": "CONCHA_DE_ABANICO",
+  "inference": {
+    "especie": "CONCHA_DE_ABANICO",
+    "confianza_calibrada": 0.869776291585743,
+    "top_k": [
+      {
+        "especie": "CONCHA_DE_ABANICO",
+        "probabilidad": 0.869776291585743
+      },
+      {
+        "especie": "POTA",
+        "probabilidad": 0.08076528092927429
+      },
+      {
+        "especie": "JUREL",
+        "probabilidad": 0.034855844935263634
+      }
+    ],
+    "estado": "ok",
+    "gradcam": null,
+    "model_id": "resnet18-frozen-0c417c06b4cf",
+    "image_sha256": "4c28051db2e38c8a21063fa42fa989cbc809b3da1182181672fa07e83742d06a",
+    "advertencias": []
+  },
+  "checkpoint_sha256": "f63817bf54a5c3683e3a55dc44b6ce891dbcdc8f08a8ed51471a0eab63953888",
+  "threshold_selection": "5% validation risk, minimum 50% coverage; provisional per user choice",
+  "note": "This is a vision-only test path, not a full agent scenario; no RAG or human review was exercised."
+}

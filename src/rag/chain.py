@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+<<<<<<< HEAD
 import json
 
 from httpx import HTTPError
@@ -10,6 +11,15 @@ from openai import APIError
 
 from src.llm.client import LLMUnavailableError
 from src.rag.safety import detectar_inyeccion, requiere_autoridad_humana
+=======
+from html import escape
+
+import httpx
+from langchain_core.prompts import ChatPromptTemplate
+from openai import OpenAIError
+
+from src.llm.client import LLMUnavailableError
+>>>>>>> c0ace0b (etapa 4)
 from src.rag.schemas import RAGAnswer, verify_citations
 
 PROMPT = """Eres el asistente documental de BioMar Intelligence. Responde en español usando exclusivamente el contexto documental.
@@ -78,6 +88,7 @@ def answer_question(
             ),
             threshold_calibrated=True,
         )
+<<<<<<< HEAD
     context = json.dumps(
         [
             {
@@ -89,13 +100,21 @@ def answer_question(
             for d in retrieved
         ],
         ensure_ascii=False,
+=======
+    context = "\n\n".join(
+        f"[chunk_id={d['chunk_id']} doc_id={d['doc_id']} página={d['page_number']}]\n"
+        f"{escape(str(d['content']), quote=False)}"
+        for d in result["results"]
+>>>>>>> c0ace0b (etapa 4)
     )
     conversation = "\n".join(
-        f"Usuario: {turn['question']}\nAsistente: {turn['answer']}"
+        f"Usuario: {escape(str(turn['question']), quote=False)}\n"
+        f"Asistente: {escape(str(turn['answer']), quote=False)}"
         for turn in (history or [])[-4:]
     )
     try:
         answer = build_rag_chain(model).invoke(
+<<<<<<< HEAD
             {"question": question, "context": context, "history": conversation}
         )
     except (APIError, HTTPError, TimeoutError, ConnectionError) as exc:
@@ -107,3 +126,16 @@ def answer_question(
     if excluded and not verified.uncertainty:
         verified.uncertainty = "Se excluyeron documentos con instrucciones sospechosas."
     return verified
+=======
+            {
+                "question": escape(question, quote=False),
+                "context": context,
+                "history": conversation,
+            }
+        )
+    except (httpx.HTTPError, OpenAIError, TimeoutError, OSError) as exc:
+        raise LLMUnavailableError(
+            f"El proveedor LLM no pudo completar la solicitud ({type(exc).__name__})."
+        ) from exc
+    return verify_citations(answer, result["results"])
+>>>>>>> c0ace0b (etapa 4)

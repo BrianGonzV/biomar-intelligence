@@ -83,8 +83,92 @@ def test_filtros_persisten_al_cambiar_de_panel():
     assert "DPA YACILA" in app.metric[3].value
     app.radio[0].set_value("Mapa").run()
     assert not app.exception
+<<<<<<< HEAD
     assert next(widget for widget in app.selectbox if widget.label == "Puerto").value == "DPA YACILA"
     assert app.header[0].value == "Puntos de desembarque"
     app.radio[0].set_value("Agente multimodal").run()
     assert not app.exception
     assert any("Agente multimodal BioMar" in header.value for header in app.header)
+=======
+    assert app.session_state["filtro_puerto"] == "DPA YACILA"
+    assert app.header[0].value == "Puntos de desembarque"
+
+
+def test_app_mantiene_visibles_las_vistas_sin_agregado(monkeypatch, tmp_path):
+    from streamlit.testing.v1 import AppTest
+
+    import src.ui.dashboard_ml as dashboard
+
+    monkeypatch.setattr(dashboard, "AGREGADOS", tmp_path / "faltante.parquet")
+    app = AppTest.from_file(
+        Path(__file__).resolve().parents[1] / "app.py", default_timeout=30
+    ).run()
+
+    assert not app.exception
+    app.radio[0].set_value("Límites y ética").run()
+    assert not app.exception
+    assert app.header[0].value == "Limites y etica"
+
+
+def test_vista_mapa_renderiza_con_los_componentes_compartidos(
+    monkeypatch, tmp_path, observaciones
+):
+    import geopandas as gpd
+    from shapely.geometry import Point
+    from streamlit.testing.v1 import AppTest
+
+    import src.ui.dashboard_ml as dashboard
+
+    agregado = tmp_path / "desembarques.parquet"
+    agregado.touch()
+    geografia = gpd.GeoDataFrame(
+        {
+            "puerto": ["DPA PAITA", "DPA YACILA"],
+            "provincia": ["Paita", "Paita"],
+            "distrito": ["Paita", "Paita"],
+            "fuente_coordenadas": ["Fuente local", "Fuente local"],
+            "longitud": [-81.1, -81.2],
+            "latitud": [-5.1, -5.2],
+        },
+        geometry=[Point(-81.1, -5.1), Point(-81.2, -5.2)],
+        crs="EPSG:4326",
+    )
+    monkeypatch.setattr(dashboard, "AGREGADOS", agregado)
+    monkeypatch.setattr(dashboard, "cargar_agregados", lambda _: observaciones)
+    monkeypatch.setattr(dashboard, "cargar_puertos", lambda: geografia)
+    monkeypatch.setattr(dashboard, "LIMITE_PIURA", tmp_path / "sin_limite.geojson")
+    app = AppTest.from_file(
+        Path(__file__).resolve().parents[1] / "app.py", default_timeout=30
+    ).run()
+
+    app.radio[0].set_value("Mapa").run()
+
+    assert not app.exception
+    assert app.header[0].value == "Puntos de desembarque"
+    assert app.get("plotly_chart")
+
+
+def test_seleccion_de_mapa_retorna_el_puerto_para_filtrado_cruzado():
+    from types import SimpleNamespace
+
+    from src.ui.dashboard_ml import _puerto_seleccionado
+
+    evento = SimpleNamespace(
+        selection=SimpleNamespace(
+            points=[
+                {"text": ""},
+                {
+                    "customdata": [
+                        "Paita",
+                        "Paita",
+                        "Fuente",
+                        12,
+                        "DPA PAITA",
+                    ]
+                },
+            ]
+        )
+    )
+
+    assert _puerto_seleccionado(evento) == "DPA PAITA"
+>>>>>>> c0ace0b (etapa 4)

@@ -1,0 +1,47 @@
+{
+  "executed_at_local": "2026-11-30",
+  "mode": "direct local probes of the forecast and RAG tools; not a full agent run",
+  "expected_vision_label": "CONCHA_DE_ABANICO",
+  "forecast_target_labels": [
+    "POTA",
+    "CONCHA DE ABANICO",
+    "MERLUZA"
+  ],
+  "forecast_with_vision_label": {
+    "status": "sin_historial",
+    "warning": "Especie fuera del piloto regional."
+  },
+  "forecast_with_catalog_label": {
+    "input_species": "CONCHA DE ABANICO",
+    "status": "estimated",
+    "value": 2943.4638831625375,
+    "interval_80": [
+      481.46395384010526,
+      5976.137552470181
+    ],
+    "interval_90": [
+      48.28358357087803,
+      5976.137552470181
+    ],
+    "regional_historical_observations": 3,
+    "port_historical_observations": 0
+  },
+  "rag_with_vision_label": {
+    "species_filter": "CONCHA_DE_ABANICO",
+    "no_support": true,
+    "result_count": 0
+  },
+  "rag_with_display_label": {
+    "species_filter": "CONCHA DE ABANICO",
+    "no_support": false,
+    "result_count": 5,
+    "document_ids": [
+      "IMARPE-CONCHA-PROTOCOLO-2011"
+    ],
+    "scientific_name": "Argopecten purpuratus"
+  },
+  "root_cause": "The vision enum uses underscores, while the forecast target and RAG alias use the display name with spaces. The integration forwards the vision enum unchanged.",
+  "impact": "The forecast returns sin_historial for concha because it treats the enum as outside the pilot; the RAG species filter returns no passages despite the concha protocol being indexed.",
+  "status_after_fix": "The graph now normalizes the vision enum before calling forecast, monitoring and RAG. A real concha image run retrieved the concha protocol and reached the human-review pause; a human decision remains pending. See eval/escenario_1_concha.json.",
+  "not_done": "No human decision or final report was recorded. No model retraining was performed."
+}

@@ -22,27 +22,36 @@ usa el agregado mensual de DIREPRO, con unidad TMB y fecha de corte visible.
 
 ## Extensión de Integrante 2: visión y mapas
 
-**Estado: catálogo de diseño y trazabilidad; no inventario de pantallas integradas.** Relacionado con E1-P2-12. Cada entrada identifica la pregunta que pretende responder, el artefacto disponible y su límite actual. La implementación en `app.py` y la navegación final requieren coordinación con el Integrante 4.
+**Estado: catálogo de diseño, implementación y límites actuales.** Relacionado con E1-P2-12. Cada entrada identifica la pregunta que responde, el artefacto disponible y su límite. El panel Mapa y los paneles de visión están en la navegación de `app.py`; no todas las figuras de este catálogo tienen una interfaz integrada.
 
 ### Mapas
 
 | ID | Pregunta que responde | Artefacto o fuente | Estado y límite actual |
 |---|---|---|---|
+<<<<<<< HEAD
 | MAP-01 | ¿Qué puertos tienen volumen geolocalizable en el periodo/especie filtrados y qué parte queda sin coordenadas? | `src/ui/maps.py:figura_puertos`, `tabla_puertos`, `resumen_cobertura`; agregado mensual y geografía local | Implementado como figura y tabla. Distingue cero observado de ausencia; no está integrado en la vista final ni sustituye coordenadas faltantes. |
 | MAP-02 | ¿Cómo cambia mensualmente el volumen por puerto y la cobertura geográfica? | `figura_puertos_mensual`, `series_mensuales` | Implementado con cuadros, botones y deslizador. La escala es fija para comparación; faltan controles de la aplicación y prueba offline de la vista completa. |
 | MAP-03 | ¿Cómo se comparan dos puertos seleccionados sin ocultar meses ausentes? | `figura_comparacion` | Implementado como series temporales. La elección de puertos debe ser visible y accesible en la interfaz final. |
 | MAP-04 | ¿Qué contraste espacial ofrece una columna 3D sin mapa base externo? | `mapa_columnas_3d` y resumen de cobertura | Implementado como especificación pydeck sin tiles. La altura es visual, no física; la capa necesita integración y revisión de legibilidad. |
 | MAP-05 | ¿Qué figura estática reproducible puede incorporarse al informe? | `figura_mapa_informe`, `png_mapa_informe` | Implementado y exportado con Kaleido. El PNG debe acompañarse de fuente, periodo, especie y cobertura; no reemplaza la tabla de puertos sin ubicación. |
+=======
+| MAP-01 | ¿Qué puertos tienen volumen geolocalizable en el periodo/especie filtrados y qué parte queda sin coordenadas? | `src/ui/maps.py:figura_puertos`, `tabla_puertos`, `resumen_cobertura`; agregado mensual y geografía local | Integrado en el panel Mapa con filtros compartidos, marcadores y tabla/cobertura. La selección de un puerto sincroniza el filtro; no imputa coordenadas ausentes. |
+| MAP-02 | ¿Cómo cambia mensualmente el volumen por puerto y la cobertura geográfica? | `figura_puertos_mensual`, `series_mensuales` | Animación y exportación HTML offline integradas. Prueba local con tres meses; la cobertura espacial depende de los puertos con coordenadas. |
+| MAP-03 | ¿Cómo se comparan dos puertos seleccionados sin ocultar meses ausentes? | `figura_comparacion` | Función implementada; no está expuesta como vista independiente del panel Mapa. |
+| MAP-04 | ¿Qué contraste espacial ofrece una columna 3D sin mapa base externo? | `mapa_columnas_3d` y resumen de cobertura | Vista 3D integrada, sin tiles externos. La altura es visual, no física; la evidencia probó dos capas, no el requisito completo de tres capas sustantivas. |
+| MAP-05 | ¿Qué figura estática reproducible puede incorporarse al informe? | `figura_mapa_informe`, `png_mapa_informe` | Exportación implementada con Kaleido. El PNG debe acompañarse de fuente, periodo, especie y cobertura; no reemplaza la tabla de puertos sin ubicación. |
+| MAP-06 | ¿Qué diferencia regional muestra la variable elegida? | Polígonos oficiales y agregado regional | Fuera de alcance mientras solo haya un polígono departamental de Piura; no permite comparar puertos como áreas. |
+>>>>>>> c0ace0b (etapa 4)
 
 ### Visión artificial
 
 | ID | Pregunta que responde | Artefacto o fuente | Estado y límite actual |
 |---|---|---|---|
-| VIS-01 | ¿Qué debe informar una identificación: propuesta, rechazo, estado del modelo o necesidad de revisión? | Contrato y criterios en `src/vision/metadatos.py`, `configs/criterios_vision.yaml` | Diseñado; no existe modelo ni vista de identificación. No se mostrará una especie como certeza taxonómica. |
-| VIS-02 | ¿Qué clases se confunden y qué errores generan mayor riesgo? | `src/vision/metricas.py`: matriz de confusión, Macro-F1, recall y riesgos | Preparado con datos sintéticos. Requiere test visual real, catálogo validado y umbrales aprobados. |
-| VIS-03 | ¿Cómo cambian las métricas por ángulo y luz? | Metadatos de imagen y política de métricas | Planeado. No hay fotos ni estratos reales, por lo que no existe gráfica ni conclusión. |
-| VIS-04 | ¿Qué ejemplos explican fallos, rechazos o activaciones del modelo? | Futuro mosaico de errores y Grad-CAM | Bloqueado por fotos autorizadas, modelo y evaluación real. No se generan explicaciones visuales sintéticas. |
-| VIS-05 | ¿Cuánta cobertura se pierde al rechazar casos difíciles y qué riesgo queda? | Futura curva cobertura-riesgo, confianza y casos fuera de catálogo | Planeado. El evaluador actual no calcula confianza porque todavía no hay modelo. |
+| VIS-01 | ¿Qué debe informar una identificación: propuesta, rechazo, estado del modelo o necesidad de revisión? | Contrato y criterios en `src/vision/inference.py`, `configs/vision_clases.yaml` | El panel puede proponer clase y confianza o abstenerse con el checkpoint local. Resultado experimental; no es certeza taxonómica ni aprobación operativa. |
+| VIS-02 | ¿Qué clases se confunden y qué errores generan mayor riesgo? | `src/vision/metricas.py`: matriz de confusión, Macro-F1, recall y riesgos | Hay evaluación de test real (n=72; macro-F1 0,824), pero catálogo y etiquetas esperan revisión especialista; jurel tiene n=5. |
+| VIS-03 | ¿Cómo cambian las métricas por ángulo y luz? | Metadatos de imagen y política de métricas | No disponible: los metadatos de ángulo/iluminación son `unknown`; no se infieren estratos. |
+| VIS-04 | ¿Qué ejemplos explican fallos, rechazos o activaciones del modelo? | Grad-CAM y futura galería de errores | Hay un Grad-CAM demostrativo; no hay galería adjudicada de errores/OOD ni se publican imágenes. |
+| VIS-05 | ¿Cuánta cobertura se pierde al rechazar casos difíciles y qué riesgo queda? | Resultados de cobertura-riesgo en `eval/vision/resultados.json` | Umbral provisional τ=0,7226: validation 62/72 con riesgo 4,8 %; test 59/72 sin error aceptado. Muestras pequeñas; no implica riesgo cero. |
 
 ### Reglas de presentación
 
@@ -56,4 +65,4 @@ usa el agregado mensual de DIREPRO, con unidad TMB y fecha de corte visible.
 
 - Integrante 2 entrega funciones, contratos y este catálogo; Integrante 4 integra vistas, navegación y AppTest de estados reales/vacíos.
 - La coropleta queda fuera de esta v0 hasta contar con polígonos y soporte adecuados.
-- La galería de errores, Grad-CAM y la curva cobertura-riesgo requieren evidencia visual y resultados de evaluación reales.
+- La galería adjudicada de errores/OOD y revisión de shortcut learning requieren evaluación especializada; el Grad-CAM existente es ilustrativo.

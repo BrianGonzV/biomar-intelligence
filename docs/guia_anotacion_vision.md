@@ -4,6 +4,8 @@
 
 La configuración legible por máquina está en `configs/anotacion_vision.yaml`. Sus clases proceden de `configs/clases.yaml` y deben cambiarse juntas solamente después del acta del especialista. El alcance actual es **clasificación de imagen**, no segmentación ni cajas delimitadoras.
 
+`no_identificable` es una etiqueta de referencia para revisión/evaluación, no una clase que se entrena. En la aplicación, la salida de no identificación se activa por abstención con el umbral calibrado del modelo o por fuera de catálogo.
+
 ## Preparación del proyecto
 
 1. Usar la plataforma seleccionada, Label Studio, y crear el proyecto `biomar-vision-v0` solo después de contar con imágenes autorizadas y metadatos validados. La decisión y su condición de reversión están en `docs/decision_plataforma_anotacion.md`.
@@ -19,7 +21,7 @@ Primero observe la imagen completa y sus metadatos no sensibles. Registre un ún
 | Opción | Cuándo usarla |
 |---|---|
 | `pota`, `concha_de_abanico`, `merluza` | Solo cuando los rasgos definidos y validados por el especialista permiten proponer una de esas clases. La salida sigue siendo provisional, no una identificación científica definitiva. |
-| `no_identificable` | No hay rasgos suficientes, la vista es insuficiente, hay múltiples especies o el ejemplar está fuera del catálogo actual. |
+| `no_identificable` | El anotador no puede asignar una especie de referencia con la evidencia visible; reservar estos casos para revisión y evaluación del rechazo, no para el entrenamiento supervisado de especies. |
 
 Luego registre `angulo`, `luz`, `calidad` y una o más `dificultades`. Seleccione únicamente `ninguna` cuando no aplique ninguna otra dificultad. Si hay una duda taxonómica o se detecta un caso no descrito, active `requiere_revision_especialista` y explique el motivo sin incorporar datos personales en el comentario.
 
@@ -34,7 +36,7 @@ Las dos personas anotan de forma independiente las mismas imágenes de la muestr
 3. Registrar el tamaño de muestra, la fecha, el software y las discrepancias, sin sustituir los archivos de anotación originales.
 4. Solo después del cálculo, revisar desacuerdos con el especialista y generar una versión conciliada trazable a las dos rondas.
 
-No hay un umbral de aceptación en este borrador: debe ser acordado y documentado por el especialista y el equipo antes de seleccionar datos para entrenamiento.
+No hay un umbral de aceptación en este borrador: debe calibrarse con datos de validación representativos y documentarse antes de usar el rechazo en una evaluación final.
 
 ## Salida y control de calidad
 

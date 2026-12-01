@@ -34,7 +34,7 @@ def test_catalogo_relaciona_pregunta_artefacto_y_limite():
         assert artefacto in contenido
 
 
-def test_catalogo_no_afirma_integracion_ni_resultados_vision_inexistentes():
+def test_catalogo_refleja_integracion_y_limites_de_vision():
     ruta = (
         Path(__file__).resolve().parents[1]
         / "docs"
@@ -43,7 +43,7 @@ def test_catalogo_no_afirma_integracion_ni_resultados_vision_inexistentes():
     )
     contenido = ruta.read_text(encoding="utf-8")
 
-    assert "no está integrado en la vista final" in contenido
-    assert "no existe modelo ni vista de identificación" in contenido
-    assert "No hay fotos ni estratos reales" in contenido
-    assert "No se generan explicaciones visuales sintéticas" in contenido
+    assert "Integrado en el panel Mapa" in contenido
+    assert "El panel puede proponer clase y confianza" in contenido
+    assert "los metadatos de ángulo/iluminación son `unknown`" in contenido
+    assert "Grad-CAM existente es ilustrativo" in contenido

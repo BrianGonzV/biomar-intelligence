@@ -6,7 +6,11 @@ import os
 
 
 class LLMUnavailableError(RuntimeError):
+<<<<<<< HEAD
     """Error de configuración o conectividad del proveedor LLM."""
+=======
+    """El proveedor LLM no está configurado o no puede atender la solicitud."""
+>>>>>>> c0ace0b (etapa 4)
 
 
 def create_chat_model():

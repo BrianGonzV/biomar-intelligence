@@ -7,9 +7,36 @@ import re
 from collections import Counter
 from collections.abc import Callable
 
+_ALIAS_ESPECIES = {
+    alias.casefold(): tags
+    for tags in (
+        ("POTA", "Dosidicus gigas"),
+        ("CONCHA DE ABANICO", "Argopecten purpuratus"),
+        ("MERLUZA", "Merluccius gayi", "Merluccius gayi peruanus", "PECES"),
+        ("JUREL", "Trachurus murphyi", "PECES"),
+    )
+    for alias in tags
+}
+
 
 def _tokens(text: str) -> list[str]:
     return re.findall(r"[\wáéíóúüñ]+", text.lower(), flags=re.UNICODE)
+
+
+def _species_tags(value) -> tuple[str, ...]:
+    return _ALIAS_ESPECIES.get(str(value).strip().casefold(), (str(value),))
+
+
+def _expand_filters(filters: dict | None) -> dict | None:
+    if not filters or not filters.get("species"):
+        return filters
+    tags = _species_tags(filters["species"])
+    if len(tags) == 1:
+        return filters
+    expanded = dict(filters)
+    expanded.pop("species")
+    expanded["$or"] = [{"species": tag} for tag in tags]
+    return expanded
 
 
 class BM25Index:
@@ -61,9 +88,29 @@ class BM25Index:
 def _matches(doc: dict, filters: dict | None) -> bool:
     if not filters:
         return True
+    alternatives = filters.get("$or", [])
+    if alternatives and not any(_matches(doc, alternative) for alternative in alternatives):
+        return False
     for key, value in filters.items():
-        if value is not None and value != "" and doc.get(key) != value:
+        if key == "$or":
+            continue
+        if (
+            key != "species"
+            and value is not None
+            and value != ""
+            and doc.get(key) != value
+        ):
             return False
+        if key == "species" and value is not None and value != "":
+            actual = doc.get(key, [])
+            actual_tags = (
+                actual.split("|")
+                if isinstance(actual, str)
+                else [str(tag) for tag in actual]
+            )
+            accepted = {tag.casefold() for tag in _species_tags(value)}
+            if not any(tag.strip().casefold() in accepted for tag in actual_tags):
+                return False
     return True
 
 
@@ -106,6 +153,7 @@ class HybridRetriever:
         self.dense_warning = None
 
     def search(self, query: str, *, k: int = 5, filters: dict | None = None) -> dict:
+<<<<<<< HEAD
         lexical = self.bm25.search(query, k=max(k * 3, 10), filters=filters)
         dense = []
         self.dense_warning = None
@@ -126,6 +174,23 @@ class HybridRetriever:
             and self.threshold is not None
             and candidates[0].get("rrf_score", 0) >= self.threshold
         )
+=======
+        search_filters = _expand_filters(filters)
+        lexical = self.bm25.search(
+            query, k=max(k * 3, 10), filters=search_filters
+        )
+        dense = (
+            self.dense_search(query, max(k * 3, 10), search_filters)
+            if self.dense_search
+            else []
+        )
+        if filters:
+            dense = [d for d in dense if _matches(d, search_filters)]
+        results = reciprocal_rank_fusion(lexical, dense, k=self.rrf_k, limit=k)
+        if results:
+            results = [dict(d, sin_respaldo=False) for d in results]
+        supported = bool(results and results[0].get("rrf_score", 0) >= self.threshold)
+>>>>>>> c0ace0b (etapa 4)
         return {
             "results": candidates if supported else [],
             "candidates": candidates,

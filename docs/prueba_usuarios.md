@@ -1,8 +1,10 @@
-# Sesión 1 · Prueba de usuarios (E4-P1-09)
+# Pruebas con usuarios (E4-P1-09 y E4-P2-08)
 
-La sesión con participantes está pendiente. Esta guía deja listos los ejercicios
-para el piloto de Datos y ML. Conservar las respuestas anonimizadas y pedir
-consentimiento antes de registrar observaciones o grabar.
+**Estado: protocolo preparado; sesiones no ejecutadas.** No introducir resultados
+ni puntajes hasta probar con participantes reales. Obtener consentimiento,
+anonimizar respuestas y no grabar sin autorización.
+
+## Sesión 1 · Datos y ML
 
 | Tarea guiada | Evidencia a registrar |
 |---|---|
@@ -11,10 +13,20 @@ consentimiento antes de registrar observaciones o grabar.
 | Interpreta la banda del 90 % y abre el documento obtenido. | Identifica la revisión humana y la fuente oficial |
 | Abre Laboratorio ML con todos los puertos. Compara RF con el baseline y revisa la cobertura. | Identifica un límite del resultado |
 
-Tras las tareas, aplica el SUS estándar de diez ítems con escala 1 a 5 y calcula
-por participante `2,5 × (suma de impares menos 5 + 25 menos suma de pares)`.
-Registra código anónimo, fecha, respuestas, puntuación, dificultades observadas
-y cambios acordados. La métrica queda pendiente hasta la sesión real.
+## Sesión 2 · Visión y comprensión (mapa, semáforo y Grad-CAM)
+
+| Tarea guiada | Evidencia a registrar |
+|---|---|
+| Sube una foto autorizada y explica qué significa la especie propuesta y su confianza. | Éxito, tiempo, ayuda y si entiende que no es confirmación taxonómica |
+| Presenta una foto difícil o pide interpretar una abstención. | Si la persona deriva el caso a revisión humana, sin forzar una clase |
+| Observa Grad-CAM y explica qué representa y qué no demuestra. | Si evita interpretarlo como prueba de rasgos taxonómicos |
+| Usa el mapa con un puerto y periodo; localiza puertos sin coordenadas. | Comprensión de filtros, unidad, cobertura y ausencia de ubicación |
+| Revisa un informe del agente y toma una decisión en la pausa HITL. | Decisión, incertidumbres consultadas y comprensión de la responsabilidad humana |
+
+Aplicar SUS estándar de 10 ítems (escala 1–5). Por participante:
+`2,5 × (suma de impares − 5 + 25 − suma de pares)`. Registrar también éxito,
+tiempo, ayudas y errores observados. No combinar las puntuaciones de ambas
+sesiones sin identificarlas.
 
 ## Registro de sesión
 
@@ -26,6 +38,10 @@ y cambios acordados. La métrica queda pendiente hasta la sesión real.
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | | | | | | | | | | | | |
 
-**Fecha y versión probada:**
+**Fecha y versión probada (sesión 1):**
 
-**Dificultades y cambios acordados:**
+**Fecha y versión probada (sesión 2):**
+
+**Consentimientos y tratamiento de datos (sin nombres):**
+
+**Dificultades, cambios acordados y responsable:**

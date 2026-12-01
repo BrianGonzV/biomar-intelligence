@@ -1,8 +1,14 @@
 # Inventario de fuentes de imágenes
 
+<<<<<<< HEAD
 **Actualizado:** 2026-12-01. Este documento separa las imágenes locales del
 dataset de las fuentes externas candidatas; no presenta las candidatas externas
 como imágenes descargadas o incorporadas.
+=======
+**Estado: experimento visual local ejecutado; etiquetas pendientes de validación especializada.** `data/raw/images/metadata.csv` registra 376 archivos presentes: 192 concha de abanico, 48 merluza, 101 pota y 35 jurel. La auditoría abre los 376. El usuario confirmó control de calidad y consentimiento de autores; esas confirmaciones constan en las filas, pero no se publican pruebas individuales. La calidad visual y el consentimiento no verifican la etiqueta taxonómica. Hay 372 etiquetas `owner_curated` y cuatro conflictos merluza/jurel pendientes; no hubo doble anotación ni revisión especializada. Once registros se excluyeron por licencia/condiciones no admitidas y tres duplicados exactos del mismo taxón por redundancia; el experimento incluyó 358 fotos. Se detectaron siete pares candidatos (cinco exactos por SHA-256); los pares conflictivos quedaron excluidos y no se borró ninguna imagen. Tres derivados reducidos están registrados en `eval/vision/imagenes_redimensionadas.json`; los originales se conservaron. Los binarios están localmente, ignorados por Git, sin remoto DVC configurado.
+
+Las licencias declaradas son: 333 CC BY-NC 4.0, 20 CC BY 4.0, 12 CC0 1.0, 5 CC BY-NC-SA 4.0, 1 CC BY-NC-ND 4.0, 2 “Usage Conditions Apply” y 3 desconocidas. La política provisional admite CC BY-NC, CC BY y CC0; excluye los 11 casos con condiciones no admitidas o desconocidas. En las 35 filas de JUREL figuran 31 CC BY-NC 4.0, 2 CC BY-NC-SA 4.0 y 2 “Usage Conditions Apply”; revisar cada ficha antes de considerar la afirmación general de código abierto como autorización para redistribuir o desplegar.
+>>>>>>> c0ace0b (etapa 4)
 
 ## Dataset local
 
@@ -67,12 +73,16 @@ como declaraciones de esas fichas, no como una validación independiente actual.
 | IMG-CAND-003 | [*Dosidicus gigas* Alaska 1](https://commons.wikimedia.org/w/index.php?title=File:Dosidicus_gigas_Alaska_1.jpg&oldid=1037359932), atribuida a stevestevens; la ficha declara CC0 1.0. | **Retener:** el título/descripción y los datos estructurados discrepan sobre el taxón. Verificar la fuente y obtener revisión especialista antes de cualquier uso. No incorporada. |
 | IMG-CAND-004 | [*Merluccius gayi*](https://commons.wikimedia.org/wiki/File:Merluccius_gayi.jpg), ilustración histórica atribuida en la ficha a Paul Louis Oudart, Claudio Gay y Christophe Annedouche. | La ficha la marca como dominio público bajo sus condiciones; es ilustración, no fotografía de captura. No propuesta para entrenamiento. |
 
+<<<<<<< HEAD
 Para cualquier candidata, registrar fuente, titular, licencia exacta, atribución
 requerida, transformaciones permitidas y decisión motivada de inclusión,
 retención o exclusión. Las licencias `NC` restringen el uso comercial y las
 `ND` pueden limitar la distribución de derivados; revisar su compatibilidad con
 el uso previsto. Ante licencia ausente, procedencia dudosa o identidad
 conflictiva, retener la imagen hasta resolverlo.
+=======
+El dataset local proviene de archivos Darwin Core/iNaturalist; los conteos de arriba son fotos presentes, no ejemplares únicos ni una muestra representativa de condiciones de Piura. La presencia en una plataforma no demuestra por sí sola la identidad de especie ni el permiso para entrenar.
+>>>>>>> c0ace0b (etapa 4)
 
 ## Antecedentes metodológicos
 
@@ -92,4 +102,4 @@ del dataset ni del modelo BioMar.
 
 El archivo [inventario_imagenes.json](../data/inventario_imagenes.json) contiene las cuatro fichas anteriores, sin imágenes. Cada entrada conserva el taxón descrito en la fuente, la vista, el estado y las revisiones pendientes. `excluida` se refiere al conjunto fotográfico de entrenamiento y no impide evaluar una ilustración como referencia documental. Para una decisión `aprobada`, el registro exige revisión taxonómica y de derechos verificadas, un código de revisor y un alcance de uso. Esta validación comprueba que se registraron esos datos; no certifica que las revisiones hayan sucedido ni reemplaza su evidencia.
 
-Desde la raíz, ejecutar `python -m src.vision.inventario` con el entorno del proyecto imprime un resumen por estado, taxón de la fuente y vista. Son recuentos de fichas revisadas, **no** estimaciones del total de imágenes disponibles ni del dataset. El campo de taxón conflictivo se conserva como tal y no se reparte entre especies. Al ampliar el registro, documentar los permisos adicionales, atribuciones, duplicados y evidencia de revisión antes de incorporar archivos; el JSON actual no reemplaza un manifiesto completo del dataset.
+Desde la raíz, ejecutar `python -m src.vision.inventario` con el entorno del proyecto imprime un resumen por estado, taxón de la fuente y vista. Son recuentos de fichas candidatas, **no** estimaciones del total de imágenes disponibles ni del dataset local. El campo de taxón conflictivo se conserva como tal y no se reparte entre especies. Para el dataset incorporado, consultar `data/raw/images/metadata.csv` y los artefactos generados por `uv run python -m src.vision.prepare`; mantener atribuciones y evidencia de revisión asociadas al uso. La selección de 358 imágenes ya se utilizó en un experimento, pero las etiquetas no se consideran validadas para un despliegue.

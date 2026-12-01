@@ -8,6 +8,7 @@ from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import yaml
 from PIL import Image
 from sklearn.metrics import f1_score
 
@@ -15,6 +16,21 @@ from src.vision.augmentations import crear_transformaciones
 from src.vision.calibration import ajustar_temperature
 from src.vision.inference import crear_modelo
 from src.vision.schemas import MetadataImagen
+
+
+def _validar_clases_entrenables(etiquetas) -> None:
+    ruta_catalogo = Path(__file__).resolve().parents[2] / "configs/vision_clases.yaml"
+    catalogo = yaml.safe_load(ruta_catalogo.read_text(encoding="utf-8"))
+    clases = {clase["id"] for clase in catalogo["clases"]}
+    rechazo = catalogo["rechazo"]["id"]
+    if rechazo in clases:
+        raise ValueError("El catálogo no puede declarar la salida de rechazo como clase.")
+    no_entrenables = {str(etiqueta).upper() for etiqueta in etiquetas} - clases
+    if no_entrenables:
+        raise ValueError(
+            "El split contiene etiquetas de rechazo o fuera del catálogo entrenable: "
+            + ", ".join(sorted(no_entrenables))
+        )
 
 
 def entrenar(
@@ -42,6 +58,7 @@ def entrenar(
     Solo consume archivos `autorizada_para_modelado` ya auditados y un split
     independiente con train/validation/test. El test no interviene en el ajuste.
     """
+    _validar_clases_entrenables(metadata["species_label"].unique())
     try:
         import torch
         from torch import nn
@@ -234,7 +251,7 @@ def entrenar(
     ajuste = datos.loc[datos.split.eq("train")].sort_values("image_id")
     for row in ajuste.itertuples(index=False):
         digest = hashlib.sha256((Path(raiz) / row.file_path).read_bytes()).hexdigest()
-        hashes.append((row.image_id, digest))
+        hashes.append((row.image_id, row.species_label, row.annotation_status, digest))
     dataset_hash = hashlib.sha256(repr(hashes).encode("utf-8")).hexdigest()
     model_id = f"{arquitectura}-{dataset_hash[:12]}"
     macro_f1_validacion = float(
@@ -271,6 +288,10 @@ def entrenar(
                 "historial": historial,
                 "best_validation_loss": mejor_loss,
                 "validation_macro_f1": macro_f1_validacion,
+                "annotation_status_counts": {
+                    str(k): int(v)
+                    for k, v in metadata.annotation_status.value_counts().items()
+                },
                 "split_counts": {
                     str(k): int(v) for k, v in datos.split.value_counts().items()
                 },

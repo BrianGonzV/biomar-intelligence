@@ -228,5 +228,6 @@ __marimo__/
 .ipynb_checkpoints/
 /eval/ml/mlflow.db*
 /eval/ml/mlartifacts/
+/data/vectorstore/
 /mlartifacts/
 /mlruns/

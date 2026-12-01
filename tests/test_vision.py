@@ -1,4 +1,5 @@
 import io
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
@@ -18,8 +19,13 @@ from src.vision.dataset import (
     cargar_metadata,
     inspeccionar_imagen,
 )
+<<<<<<< HEAD
 from src.vision.inference import MAX_BYTES, identificar_especie
 from src.vision.prepare import crear_plantilla_metadata
+=======
+from src.vision.import_dwc import crear_metadata_candidata
+from src.vision.inference import MAX_BYTES, _decidir_salida, identificar_especie
+>>>>>>> c0ace0b (etapa 4)
 from src.vision.schemas import MetadataImagen
 
 
@@ -27,11 +33,136 @@ def _png(path, color=(20, 50, 90)):
     Image.new("RGB", (32, 24), color).save(path, format="PNG")
 
 
-def test_metadata_template_is_empty_and_valid():
-    metadata = cargar_metadata(
-        __import__("pathlib").Path("data/raw/images/metadata.csv")
+def test_metadata_candidates_reflect_owner_curated_labels_and_modeling_policy():
+    metadata = cargar_metadata(Path("data/raw/images/metadata.csv"))
+    assert not metadata.empty
+    assert set(metadata.species_label) == {
+        "CONCHA_DE_ABANICO",
+        "JUREL",
+        "MERLUZA",
+        "POTA",
+    }
+    assert metadata.consent_status.eq("granted").all()
+    assert metadata.annotation_status.value_counts().to_dict() == {
+        "owner_curated": 372,
+        "pending": 4,
+    }
+    assert metadata.duplicate_of.notna().sum() == 3
+    assert sum(
+        MetadataImagen.model_validate(row).autorizada_para_modelado
+        for row in metadata.to_dict("records")
+    ) == 358
+
+
+def test_etiqueta_no_identificable_no_se_autoriza_para_entrenamiento():
+    registro = {
+        "image_id": "unknown-1",
+        "file_path": "unknown.png",
+        "species_label": "NO_IDENTIFICABLE",
+        "specimen_id": "specimen-1",
+        "session_id": "session-1",
+        "angle": "unknown",
+        "lighting": "unknown",
+        "source": "test",
+        "license": "consent",
+        "consent_status": "granted",
+        "capture_date": None,
+        "image_quality": "evaluable",
+        "annotation_status": "verified",
+    }
+    assert not MetadataImagen.model_validate(registro).autorizada_para_modelado
+
+
+def test_modelado_permite_curacion_del_responsable_solo_con_licencia_admisible():
+    registro = {
+        "image_id": "curada-1",
+        "file_path": "curada.png",
+        "species_label": "POTA",
+        "specimen_id": "specimen-1",
+        "session_id": "session-1",
+        "angle": "unknown",
+        "lighting": "unknown",
+        "source": "test",
+        "license": "http://creativecommons.org/licenses/by-nc/4.0/",
+        "consent_status": "granted",
+        "capture_date": None,
+        "image_quality": "evaluable",
+        "annotation_status": "owner_curated",
+    }
+
+    assert MetadataImagen.model_validate(registro).autorizada_para_modelado
+
+    for licencia in (
+        "Usage Conditions Apply",
+        "unknown",
+        "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+        "http://creativecommons.org/licenses/by-nc-sa/4.0/",
+    ):
+        registro["license"] = licencia
+        assert not MetadataImagen.model_validate(registro).autorizada_para_modelado
+
+    registro["license"] = "http://creativecommons.org/licenses/by-nc/4.0/"
+    registro["annotation_status"] = "pending"
+    assert not MetadataImagen.model_validate(registro).autorizada_para_modelado
+
+    registro["annotation_status"] = "owner_curated"
+    registro["duplicate_of"] = "original-1"
+    assert not MetadataImagen.model_validate(registro).autorizada_para_modelado
+    registro["duplicate_of"] = float("nan")
+    assert MetadataImagen.model_validate(registro).autorizada_para_modelado
+
+
+def test_importa_darwin_core_sin_inferir_datos_faltantes(tmp_path):
+    root = tmp_path / "images"
+    image = root / "darwin_core_archive" / "pota" / "photo.jpg"
+    image.parent.mkdir(parents=True)
+    _png(image)
+    manifest = tmp_path / "manifest.csv"
+    pd.DataFrame(
+        [
+            {
+                "path": "pota/photo.jpg",
+                "requested_species": "Dosidicus gigas",
+                "gbif_id": "123",
+                "source_archive": "archive.zip",
+                "identifier": "https://example.test/photo.jpg",
+                "final_url": "https://example.test/photo.jpg",
+                "license": "",
+                "status": "downloaded",
+            },
+            {
+                "path": "pota/missing.jpg",
+                "requested_species": "Dosidicus gigas",
+                "gbif_id": "124",
+                "status": "downloaded",
+            },
+            {
+                "path": "pota/failed.jpg",
+                "requested_species": "Dosidicus gigas",
+                "gbif_id": "125",
+                "status": "failed",
+            },
+        ]
+    ).to_csv(manifest, index=False)
+    output = tmp_path / "metadata.csv"
+    config = Path(__file__).resolve().parents[1] / "configs/vision_clases.yaml"
+
+    resumen = crear_metadata_candidata(
+        manifest, output, root, config
     )
-    assert metadata.empty
+    metadata = cargar_metadata(output)
+
+    assert resumen["metadata_rows"] == 1
+    assert resumen["omitted_non_downloaded_rows"] == 1
+    assert resumen["missing_files_count"] == 1
+    row = MetadataImagen.model_validate(metadata.iloc[0].to_dict())
+    assert row.species_label == "POTA"
+    assert row.license == "unknown"
+    assert row.consent_status == "pending"
+    assert row.angle == row.lighting == "unknown"
+    assert row.capture_date is None
+    assert row.annotation_status == "pending"
+    assert not row.autorizada_para_modelado
 
 
 def test_generated_metadata_template_never_authorizes_unverified_images(tmp_path):
@@ -145,6 +276,16 @@ def test_identificacion_rechaza_entrada_vacia_y_mime_erroneo():
     mime = identificar_especie(stream.getvalue(), mime_type="image/jpeg")
     assert mime.estado == "noevaluable"
     assert "mime_no_coincide" in mime.advertencias[0]
+
+
+def test_salida_de_vision_se_abstiene_sin_umbral_o_con_confianza_baja():
+    assert _decidir_salida("POTA", 0.99, None) == (None, "no_identificable")
+    assert _decidir_salida("POTA", 0.49, 0.7) == (None, "no_identificable")
+    assert _decidir_salida("POTA", 0.8, 0.7) == ("POTA", "ok")
+    assert _decidir_salida("NO_IDENTIFICABLE", 0.99, 0.7) == (
+        None,
+        "no_identificable",
+    )
 
 
 def test_identificacion_maneja_archivo_grande_corrupto_y_modelo_ausente(tmp_path):

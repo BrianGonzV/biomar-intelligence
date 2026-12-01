@@ -129,6 +129,7 @@ def auditar_dataset(metadata: pd.DataFrame, raiz: Path) -> pd.DataFrame:
                 "split_label": fila_modelo.species_label,
                 "specimen_id": fila_modelo.specimen_id,
                 "session_id": fila_modelo.session_id,
+                "duplicate_of": fila_modelo.duplicate_of,
             }
         )
     columnas = [
@@ -146,6 +147,7 @@ def auditar_dataset(metadata: pd.DataFrame, raiz: Path) -> pd.DataFrame:
         "split_label",
         "specimen_id",
         "session_id",
+        "duplicate_of",
     ]
     return pd.DataFrame(resultados, columns=columnas)
 
@@ -194,8 +196,10 @@ def candidatos_duplicados(
     )
 
 
-def _componentes_grupo(tabla: pd.DataFrame) -> pd.Series:
-    """Une imágenes que comparten ejemplar O sesión para evitar cruces indirectos."""
+def _componentes_grupo(
+    tabla: pd.DataFrame, duplicate_pairs: pd.DataFrame | None = None
+) -> pd.Series:
+    """Une ejemplares, sesiones y pares visuales para impedir fugas indirectas."""
     padres = list(range(len(tabla)))
 
     def encontrar(x):
@@ -219,13 +223,56 @@ def _componentes_grupo(tabla: pd.DataFrame) -> pd.Series:
                 unir(indice, propietario[clave])
             else:
                 propietario[clave] = indice
+    if duplicate_pairs is not None and not duplicate_pairs.empty:
+        requeridas = {"image_id_a", "image_id_b"}
+        if faltan := requeridas - set(duplicate_pairs.columns):
+            raise ValueError(
+                f"Faltan columnas para agrupar duplicados: {sorted(faltan)}"
+            )
+        posiciones = {
+            str(image_id): indice
+            for indice, image_id in enumerate(tabla["image_id"])
+        }
+        for par in duplicate_pairs.itertuples(index=False):
+            primero = posiciones.get(str(par.image_id_a))
+            segundo = posiciones.get(str(par.image_id_b))
+            if primero is not None and segundo is not None:
+                unir(primero, segundo)
     raices = [encontrar(i) for i in range(len(tabla))]
     codigos = {raiz: f"G{n:05d}" for n, raiz in enumerate(sorted(set(raices)), start=1)}
     return pd.Series([codigos[r] for r in raices], index=tabla.index)
 
 
+def _validar_etiquetas_duplicados(
+    tabla: pd.DataFrame,
+    duplicate_pairs: pd.DataFrame | None,
+    columna_label: str,
+) -> None:
+    if duplicate_pairs is None or duplicate_pairs.empty:
+        return
+    requeridas = {"image_id_a", "image_id_b"}
+    if faltan := requeridas - set(duplicate_pairs.columns):
+        raise ValueError(f"Faltan columnas para validar duplicados: {sorted(faltan)}")
+    etiquetas = tabla.set_index("image_id")[columna_label].to_dict()
+    conflictos = []
+    for par in duplicate_pairs.itertuples(index=False):
+        etiqueta_a = etiquetas.get(str(par.image_id_a))
+        etiqueta_b = etiquetas.get(str(par.image_id_b))
+        if etiqueta_a is not None and etiqueta_b is not None and etiqueta_a != etiqueta_b:
+            conflictos.append((str(par.image_id_a), str(par.image_id_b)))
+    if conflictos:
+        raise ValueError(
+            "Hay candidatos duplicados con etiquetas de especie en conflicto; "
+            f"resolver antes del split: {conflictos}"
+        )
+
+
 def crear_split_grupal(
-    metadata: pd.DataFrame, *, semilla: int = 42, columna_label: str = "species_label"
+    metadata: pd.DataFrame,
+    *,
+    semilla: int = 42,
+    columna_label: str = "species_label",
+    duplicate_pairs: pd.DataFrame | None = None,
 ) -> pd.DataFrame:
     """Crea train/validation/test agrupados por ejemplar y sesión.
 
@@ -238,7 +285,8 @@ def crear_split_grupal(
     if faltan := requeridas - set(metadata.columns):
         raise ValueError(f"Faltan columnas para split: {sorted(faltan)}")
     tabla = metadata.copy().reset_index(drop=True)
-    tabla["group_id"] = _componentes_grupo(tabla)
+    _validar_etiquetas_duplicados(tabla, duplicate_pairs, columna_label)
+    tabla["group_id"] = _componentes_grupo(tabla, duplicate_pairs)
     if tabla[columna_label].nunique() < 2:
         raise ValueError("Se requieren al menos dos clases para split estratificado.")
     grupos_clase = tabla.groupby(columna_label).group_id.nunique()

@@ -1,27 +1,67 @@
-# Manual de usuario — visión y mapas
+# Manual de usuario — BioMar Intelligence
 
-**Estado:** guía del panel implementado; el identificador no puede predecir hasta instalar un artefacto visual entrenado y calibrado.
+**Estado:** guía del prototipo local. Las predicciones y reportes son
+experimentales; este manual no acredita aprobación del Gate 3 ni de la Etapa 4.
 
-## Abrir la aplicación
+## Iniciar
 
-Desde la raíz, sincroniza el entorno y ejecuta `uv run streamlit run app.py --server.address 127.0.0.1`. Recupera datos DVC según `docs/manual_tecnico.md`. En la navegación lateral aparecen los paneles tabulares existentes y el nuevo panel **Visión**.
+Desde la raíz del repositorio:
 
-## Usar la vista de visión
+```powershell
+uv sync --locked
+uv run streamlit run app.py --server.address 127.0.0.1
+```
 
-1. Selecciona una imagen JPG/JPEG, PNG o WEBP de hasta 20 MB. Usa solo una fotografía cuyo uso esté autorizado.
-2. Revisa la vista previa. El sistema verifica formato, tamaño y legibilidad del archivo.
-3. Si no existe checkpoint, la interfaz lo indica y no presenta una especie. Cuando exista, el resultado puede ser `ok`, `noevaluable`, `fuerade_catalogo`, `modelo_no_cargado` o `error_inferencia`.
-4. Revisa la clase propuesta, confianza calibrada (si la calibración existe), top-k, avisos y visualización Grad-CAM. Grad-CAM indica regiones que influyeron en el modelo, no confirma rasgos de especie.
-5. Trata toda predicción como apoyo experimental que requiere revisión humana; descarga el JSON si necesitas conservar la traza del resultado.
+La app usa artefactos locales. En un clon nuevo pueden faltar imágenes,
+agregados, checkpoint u otros archivos grandes: su recuperación DVC se deja
+pendiente y no se debe interpretar el estado vacío como ausencia de datos en el
+proyecto original.
 
-No se incluye fotografía de referencia en el proyecto. La comparación visual con una ficha taxonómica queda pendiente de una imagen cuya licencia de uso y especie hayan sido verificadas.
+## Vistas principales
 
-## Usar el mapa
+- **Desembarques:** observaciones mensuales y resúmenes para los filtros.
+- **Pronóstico:** estimación regional experimental, baseline e intervalos.
+- **Laboratorio ML:** métricas del test y limitaciones del modelo.
+- **Mapa:** marcadores, animación mensual, columnas 3D y resumen regional. Los
+  filtros de puerto, especie y periodo se comparten con otras vistas. Los
+  puertos sin coordenadas permanecen en la tabla; no se les asigna ubicación.
+- **Visión:** acepta JPG/JPEG, PNG y WebP hasta 20 MB. Propone una de cuatro
+  especies o se abstiene. `NO_IDENTIFICABLE` es abstención, no una clase
+  entrenada ni detección OOD validada. Consulta la confianza, las alternativas y
+  Grad-CAM como apoyo, nunca como confirmación taxonómica.
+- **Agente integrado:** permite foto opcional, especie manual, puerto y mes.
+  Ejecuta herramientas locales y detiene el flujo para revisión humana. La
+  persona puede aprobar, corregir especie o rechazar; una corrección vuelve a
+  ejecutar cálculos. No confundas una prueba automática de esa pausa con una
+  aprobación real de usuario.
+- **Asistente:** en modo demo offline muestra pasajes recuperados, no redacta
+  una respuesta LLM. Si no hay proveedor configurado, muestra los pasajes y
+  avisa que no generó respuesta. No uses el texto recuperado como norma vigente.
+- **Límites y ética:** alcance y advertencias del prototipo.
 
-En el panel **Mapa**, conserva puerto, especie y periodo deseados en los filtros compartidos. Selecciona marcadores, animación mensual, columnas 3D o coropleta Piura. La comparación de dos puertos aparece si la selección contiene al menos dos. Descarga HTML interactivo o PNG en la vista de marcadores. La capa usa datos locales y no necesita teselas cartográficas remotas.
+## Interpretar resultados
 
-La coropleta colorea el único polígono departamental disponible por volumen total de Piura; no compara unidades subregionales. Ubicaciones sin coordenadas verificadas quedan fuera del mapa, pero permanecen en la tabla. No interpretar coordenadas de localidad como punto exacto de desembarque.
+La clasificación visual alcanzó macro-F1 0,824 en test (72 imágenes); el test
+incluye solo cinco jureles y las etiquetas esperan revisión taxonómica
+especializada. El pronóstico tabular es regional para Piura, no un pronóstico
+del puerto. Lee los intervalos y advertencias junto con la predicción; no uses
+el prototipo para cuotas, fiscalización, sanciones ni decisiones comerciales.
 
-## Límites actuales
+Las fuentes RAG pueden ser incompletas o no corresponder al taxón consultado.
+Abre el documento y comprueba la página antes de repetir una afirmación. Sin
+proveedor LLM, la app no genera una respuesta conversacional.
 
-No hay fotos de dataset, etiquetas expertas, modelo entrenado ni métricas de visión. Por ello el panel muestra el estado del artefacto ausente, y la evaluación visual y Grad-CAM no están validadas. Las mediciones cartográficas requieren observaciones y los puntos tienen procedencia/precisión descrita en `docs/capa_geoespacial_piura.md`.
+## Incidencias frecuentes
+
+| Síntoma | Qué hacer |
+|---|---|
+| Una vista de datos aparece vacía | Comprueba que el agregado local existe y que cargó correctamente. |
+| Visión muestra `modelo_no_cargado` | No hay predicción; no presentes una especie. El checkpoint no se descarga automáticamente. |
+| Visión devuelve abstención | Solicita revisión experta; no fuerces una etiqueta. |
+| RAG muestra solo pasajes | Es el comportamiento esperado sin proveedor LLM o en modo demo offline. |
+| El agente solicita revisión | Lee incertidumbres, pronóstico y recuperación; si monitoreo indica que no hay toneladas observadas, no lo interpretes como cero. Registra la decisión real de la persona. |
+| Un puerto no aparece geolocalizado | Consulta la tabla; no inventes coordenadas. |
+
+Conserva trazas y capturas sin publicar fotos privadas ni credenciales. Para
+metodología, configuración y limitaciones consulta [manual_tecnico.md](manual_tecnico.md)
+y [estado del Gate 3](pruebas/gate_3_estado.md).

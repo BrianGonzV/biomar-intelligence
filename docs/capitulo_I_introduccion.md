@@ -28,7 +28,7 @@ Objetivos específicos de trabajo: (1) preparar datos y modelos de análisis tem
 
 ## 1.6 Alcance y delimitaciones
 
-El módulo RAG actual procesa dos documentos IMARPE seleccionados y autorizados; las páginas vacías/escaneadas se marcan para revisión OCR. Las preguntas de prueba no equivalen a evaluación con especialistas. No se afirma vigencia normativa, superioridad de embeddings, exactitud clínica/ecológica, impacto sobre decisiones ni validación de usuarios. Entrevistas, aprobación ética, expansión del corpus, mediciones comparativas y aprobación del objetivo oficial siguen pendientes.
+El módulo RAG actual procesa tres documentos IMARPE seleccionados y autorizados: una guía de peces de arrastre, un artículo de pota y un protocolo de concha de abanico. No hay todavía una fuente aprobada sobre jurel; una fuente candidata se excluyó por conflicto de licencia. Las páginas vacías/escaneadas se marcan para revisión OCR. Las preguntas de prueba no equivalen a evaluación con especialistas. No se afirma vigencia normativa, superioridad de embeddings, exactitud clínica/ecológica, impacto sobre decisiones ni validación de usuarios. Entrevistas, aprobación ética, expansión del corpus, mediciones comparativas y aprobación del objetivo oficial siguen pendientes.
 
 ## Referencias de esta sección
 

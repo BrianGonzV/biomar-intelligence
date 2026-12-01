@@ -1,5 +1,11 @@
 # Auditoría inicial y plan de ejecución — Integrante 2
 
+> **Snapshot histórico:** esta auditoría precede la incorporación local de las
+> 376 fotografías y no representa el estado actual del dataset. Consultar
+> [datasheet de imágenes](datasheet_imagenes.md),
+> [inventario](inventario_imagenes.md) y
+> [estado del Gate 3](pruebas/gate_3_estado.md) para el estado vigente.
+
 **Alcance:** visión artificial y mapas de BioMar Intelligence, auditado contra el prompt maestro del Integrante 2 y el estado actual del repositorio. Esta auditoría distingue presencia de archivos de funcionalidad ejecutable y no supone fotografías, etiquetas, permisos, verificaciones o resultados no disponibles.
 
 **Rama de trabajo:** `feature/vision-integrante-2`, creada desde `main` después de comprobar el estado de Git. Al iniciar la auditoría, el único cambio local previo era `FUNCIONALIDADES_DESARROLLADAS.md`, generado en la tarea anterior y conservado sin alterar.

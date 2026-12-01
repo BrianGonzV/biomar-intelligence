@@ -19,6 +19,7 @@ campos:
       - pota
       - concha_de_abanico
       - merluza
+      - jurel
       - no_identificable
   angulo:
     tipo: opcion_unica
@@ -64,7 +65,9 @@ campos:
     requerido: false
 reglas:
   - La etiqueta taxonómica es única; no equivale todavía a una etiqueta verificada.
-  - no_identificable se usa si no hay rasgos suficientes, hay más de una especie o el ejemplar no pertenece al catálogo.
+  - no_identificable es una etiqueta humana de referencia para evaluar rechazos; no es una clase de entrenamiento.
+  - En inferencia, no_identificable se presenta cuando el modelo no supera el umbral calibrado o la especie no pertenece al catálogo.
+  - Las imágenes anotadas como no_identificable no se incorporan al entrenamiento supervisado de especies.
   - ninguna no puede combinarse con otra dificultad.
   - Las dudas se marcan para revisión, sin inventar una clase adicional.
 doble_anotacion:

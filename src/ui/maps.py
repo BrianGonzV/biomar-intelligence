@@ -233,7 +233,7 @@ def _marcadores(puertos, nombre, **marcador):
         y=puertos.latitud,
         text=puertos.puerto,
         customdata=puertos[
-            ["provincia", "distrito", "fuente_coordenadas", "toneladas"]
+            ["provincia", "distrito", "fuente_coordenadas", "toneladas", "puerto"]
         ].to_numpy(),
         name=nombre,
         mode="markers",

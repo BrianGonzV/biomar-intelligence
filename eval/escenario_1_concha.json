@@ -1,0 +1,162 @@
+{
+  "scenario": "1-integrated-partial",
+  "started_at_local": "2026-11-30T21:55:56.952388-05:00",
+  "mode": "live local integration using current local tools and data",
+  "input": {
+    "image_id": "darwin_core_archive__concha_de_abanico__photo_004e541ae306042e.jpg",
+    "image_sha256": "4c28051db2e38c8a21063fa42fa989cbc809b3da1182181672fa07e83742d06a",
+    "reference_label_for_evaluation": "CONCHA_DE_ABANICO",
+    "port": "DPA PAITA",
+    "month": "2025-10"
+  },
+  "elapsed_ms_until_human_review": 12205.081,
+  "vision": {
+    "species": "CONCHA_DE_ABANICO",
+    "status": "ok",
+    "confidence_calibrated": 0.869776291585743,
+    "top_k": [
+      {
+        "species": "CONCHA_DE_ABANICO",
+        "probability": 0.869776291585743
+      },
+      {
+        "species": "POTA",
+        "probability": 0.08076528092927429
+      },
+      {
+        "species": "JUREL",
+        "probability": 0.034855844935263634
+      }
+    ],
+    "model_id": "resnet18-frozen-0c417c06b4cf",
+    "tool_duration_ms": 11344.361
+  },
+  "forecast": {
+    "species": "CONCHA DE ABANICO",
+    "month": "2025-10",
+    "location": "Piura regional",
+    "port_consulted": "DPA PAITA",
+    "status": "estimated",
+    "model": "RF",
+    "value": 2943.4638831625375,
+    "interval_80": [
+      481.46395384010526,
+      5976.137552470181
+    ],
+    "interval_90": [
+      48.28358357087803,
+      5976.137552470181
+    ],
+    "baseline": 2712.125,
+    "regional_historical_observations": 3,
+    "port_historical_observations": 0,
+    "tool_duration_ms": 718.812,
+    "warnings": [
+      "Experimental one-step projection at regional scale; data cutoff 2026-07; query uses a retrospective file.",
+      "Improvement over baseline was not demonstrated on test.",
+      "Monthly regulatory status is unconfirmed.",
+      "The port provides a historical reference; projection is for Piura."
+    ]
+  },
+  "monitoring": {
+    "species_filter": "CONCHA DE ABANICO",
+    "tonnes": null,
+    "annual_reference": null,
+    "variation_percent": null,
+    "tool_duration_ms": 24.946,
+    "warnings": [
+      "Some months lack data; total uses only observed months.",
+      "Variation requires data for both periods for every month."
+    ]
+  },
+  "retrieval": {
+    "query": "CONCHA DE ABANICO",
+    "no_support": false,
+    "result_count": 5,
+    "document_ids": [
+      "IMARPE-CONCHA-PROTOCOLO-2011"
+    ],
+    "species": [
+      "Argopecten purpuratus"
+    ],
+    "pages": [
+      2,
+      1,
+      4,
+      12,
+      6
+    ],
+    "retrieval_method": "bm25",
+    "tool_duration_ms": 3.511
+  },
+  "human_review_interrupt": {
+    "paused_for_human_review": true,
+    "species": "CONCHA_DE_ABANICO",
+    "species_origin": "vision",
+    "uncertainties": [
+      "El monitoreo no encontró toneladas observadas para el periodo.",
+      "El intervalo del pronóstico es amplio."
+    ],
+    "human_decision": null
+  },
+  "tool_calls": [
+    {
+      "name": "identificar_especie",
+      "status": "ok",
+      "duration_ms": 11344.361
+    },
+    {
+      "name": "pronosticar_desembarque",
+      "species_argument": "CONCHA DE ABANICO",
+      "status": "ok",
+      "duration_ms": 718.812
+    },
+    {
+      "name": "generar_reporte_monitoreo",
+      "species_argument": "CONCHA DE ABANICO",
+      "status": "ok",
+      "duration_ms": 24.946
+    },
+    {
+      "name": "buscar_ficha_especie",
+      "species_argument": "CONCHA DE ABANICO",
+      "status": "ok",
+      "duration_ms": 3.511
+    }
+  ],
+  "trace": [
+    {
+      "node": "identificar_especie",
+      "status": "ok",
+      "duration_ms": 11344.361
+    },
+    {
+      "node": "clasificar_especie",
+      "status": "ok"
+    },
+    {
+      "node": "pronosticar_desembarque",
+      "status": "ok",
+      "duration_ms": 718.812
+    },
+    {
+      "node": "generar_reporte_monitoreo",
+      "status": "ok",
+      "duration_ms": 24.946
+    },
+    {
+      "node": "buscar_ficha_especie",
+      "status": "ok",
+      "duration_ms": 3.511
+    },
+    {
+      "node": "validar_incertidumbre",
+      "status": "revision_requerida"
+    }
+  ],
+  "errors": [],
+  "final_report_generated": false,
+  "llm_used": false,
+  "model_retrained": false,
+  "assessment": "PARTIAL: the real graph now classifies concha, sends the canonical display name to forecast, monitoring and BM25 RAG, and exposes missing monitoring data and the wide forecast interval at human review. No human decision was recorded and no final report was emitted."
+}

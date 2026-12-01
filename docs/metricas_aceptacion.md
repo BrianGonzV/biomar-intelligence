@@ -9,7 +9,7 @@ Esta sección define cómo se medirá el clasificador visual. No establece resul
 - **Falso negativo/rechazo:** ejemplar de una clase soportada queda como `noevaluable` o `fuerade_catalogo`; reduce cobertura y debe analizarse por especie y condición.
 - **Macro-F1:** promedio no ponderado del F1 por clase; evita que la clase más abundante oculte bajo desempeño en minorías.
 - **Recall por especie:** proporción de ejemplos de una especie recuperados correctamente; se reporta por clase y con n de soporte.
-- **Matriz de confusión:** conteos reales/predichos usando orden de clases explícito, incluyendo `NO_IDENTIFICABLE` si se entrenó y evaluó.
+- **Matriz de confusión:** conteos reales/predichos usando orden de clases explícito; `no_identificable` puede aparecer como salida de rechazo en evaluación, pero no es una clase de entrenamiento.
 - **Calibración:** Temperature Scaling se ajusta con validación; ECE y diagrama de fiabilidad resumen diferencias entre confianza y acierto. No usar el test para fijar temperatura ni umbral.
 - **Rechazo:** medir curva cobertura-riesgo según umbral de confianza, y presentar cobertura, error entre aceptados y n por umbral. El rechazo por score no demuestra detección de fuera de catálogo; requiere set externo de especies no incluidas.
 - **Robustez:** estratificar métricas por ángulo, iluminación, calidad y, si es posible, sesión/procedencia; no interpretar estratos pequeños sin su soporte.
@@ -43,6 +43,14 @@ a 80 % y 90 %. El equipo aún debe acordar con el especialista un umbral de mejo
 operativamente relevante. La revisión de esta corrida exige evidencia de mejora
 (IC pareado de ΔMAE con extremo superior bajo cero) y reporta toda diferencia de cobertura.
 
-RF obtuvo un MAE 4,73 % menor en el test, con IC 95 % de ΔMAE de −565,73 a +250,44 TMB.
-La cobertura fue 69,44 % y 77,78 %, con déficits de 10,56 y 12,22 puntos porcentuales.
-La validación previa favoreció el baseline. Los resultados sustentan el uso experimental.
+En el test (n=36), RF obtuvo MAE 3.698,34 TMB frente a 3.882,09 TMB del baseline:
+una diferencia pareada de −183,76 TMB (−4,73 %). El IC 95 % por bootstrap en bloques
+de tres meses fue [−565,73, +250,44] TMB e incluye cero; por tanto, no hay evidencia
+suficiente para declarar una mejora frente al baseline. Además, la validación favoreció
+al baseline (MAE 1.325,94 frente a 1.685,93 TMB para RF), aunque el criterio de
+selección registrado comparó RF con GBR.
+
+La cobertura de RF fue 25/36 (69,44 %) para el intervalo nominal del 80 % y 28/36
+(77,78 %) para el del 90 %, déficits de 10,56 y 12,22 puntos porcentuales. La corrida
+es experimental y sus intervalos quedan subcalibrados; no presentar el menor MAE
+puntual como victoria ni los intervalos como cobertura alcanzada.

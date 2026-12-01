@@ -2,23 +2,24 @@
 
 **Estado: borrador.** Este documento y [clases.yaml](../configs/clases.yaml) no son un catálogo taxonómico aprobado, una decisión de entrenamiento ni evidencia de una reunión. Corresponden a la preparación de E1-P2-03 del Plan Maestro.
 
-## Propuesta inicial
+## Selección del piloto
 
-Las etiquetas comerciales **POTA**, **CONCHA DE ABANICO** y **MERLUZA** se toman de `src.ml.features.ESPECIES_OBJETIVO` para facilitar la futura conexión con los datos de desembarques. Son candidatas: un nombre comercial puede no determinar por sí solo una especie científica. No se asignan nombres científicos ni rasgos morfológicos hasta contar con evidencia y revisión especializada. Las fichas del [inventario](inventario_imagenes.md) no validan el catálogo.
+El usuario seleccionó para visión **POTA**, **CONCHA DE ABANICO**, **MERLUZA** y **JUREL**. `NO_IDENTIFICABLE` es una salida de abstención, no una quinta clase de entrenamiento: se presenta cuando la confianza no supera el umbral calibrado o el ejemplar parece fuera del catálogo. La selección de especies no equivale a aprobación taxonómica; un nombre comercial puede no determinar por sí solo una especie científica. Las fichas del [inventario](inventario_imagenes.md) y los nombres científicos propuestos en el YAML requieren revisión especializada.
 
 | ID propuesto | Etiqueta tabular | Estado | Pendiente |
 |---|---|---|---|
 | `pota` | POTA | Pendiente de validación | Alcance taxonómico, rasgos, fotos y confusiones. |
 | `concha_de_abanico` | CONCHA DE ABANICO | Pendiente de validación | Alcance taxonómico, rasgos y presentación de los ejemplares. |
 | `merluza` | MERLUZA | Pendiente de validación | Alcance taxonómico, rasgos y especies similares. |
+| `jurel` | JUREL | Pendiente de validación | Alcance taxonómico, rasgos y especies similares. |
 
-La versión 1 del archivo de configuración no autoriza cargar un modelo ni asignar etiquetas automáticamente. La correspondencia con el módulo tabular deberá revisarse si el especialista recomienda otras clases, fusiones o grupos.
+`configs/vision_clases.yaml` registra provisionalmente *Merluccius gayi* según la selección del usuario; la guía del corpus usa *Merluccius gayi peruanus*, por lo que la equivalencia queda expresamente pendiente. El modelo tabular sigue con tres especies: agregar JUREL a ese modelo requiere verificar datos y entrenar/evaluar una nueva versión. Esta actualización de catálogo no altera su artefacto existente ni constituye autorización de entrenamiento visual.
 
-## «No identificable»: criterio para discusión
+## «No identificable»: rechazo del modelo
 
-Propuesta: no emitir una identificación cuando falten rasgos visuales suficientes, la calidad o el ángulo impidan una evaluación confiable, haya varias especies sin una región objetivo clara o se sospeche que el organismo está fuera del catálogo. Estos casos deben quedar diferenciados en su registro para no confundir **calidad insuficiente**, **múltiples especies** y **fuera de catálogo**. Una imagen sin etiqueta revisada no se convierte automáticamente en un ejemplo de rechazo.
+La salida se obtiene por abstención: no emitir una especie si el modelo no supera el umbral calibrado o si hay indicios de que el ejemplar está fuera del catálogo. No es una clase que el modelo aprenda durante el entrenamiento. Las imágenes de baja calidad, con vista insuficiente o múltiples especies deben conservar su causa de revisión; no se convierten automáticamente en etiquetas de especie ni en ejemplos de entrenamiento.
 
-La decisión de representar el rechazo como clase entrenada, regla de calidad, umbral de confianza u otra combinación está **pendiente**. No existe un umbral numérico validado. La calibración y la curva cobertura-riesgo requerirán datos reales y una partición de validación; las pruebas de fuera de catálogo requerirán imágenes pertinentes y autorizadas. La decisión visual no acredita legalidad ni reemplaza al especialista.
+No existe un umbral numérico validado. La calibración y la curva cobertura-riesgo requieren datos reales y una partición de validación; probar rechazo fuera de catálogo requiere imágenes pertinentes y autorizadas. La salida de rechazo no demuestra detección OOD ni reemplaza al especialista.
 
 ## Guion de revisión y acta pendiente
 

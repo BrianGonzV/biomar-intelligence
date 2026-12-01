@@ -1,0 +1,154 @@
+{
+  "scenario": "1-integrated-partial",
+  "executed_on_local_date": "2026-11-30",
+  "mode": "live local integration using current local tools and data",
+  "input": {
+    "image_id": "darwin_core_archive__pota__photo_7225ba55df2bb893.jpg",
+    "image_sha256": "e060b8e6d038e82a54f2d08cc5dd9fb2c6fdc6341316d76480e097b253901d26",
+    "reference_label_for_evaluation": "POTA",
+    "port": "DPA PAITA",
+    "month": "2025-10"
+  },
+  "elapsed_ms_until_human_review": 14026.752,
+  "vision": {
+    "species": "POTA",
+    "origin": "vision",
+    "status": "ok",
+    "tool_duration_ms": 13153.671
+  },
+  "forecast": {
+    "species": "POTA",
+    "month": "2025-10",
+    "location": "Piura regional",
+    "port_consulted": "DPA PAITA",
+    "status": "estimated",
+    "model": "RF",
+    "value": 7815.938127229864,
+    "interval_80": [
+      500.4278754070849,
+      10453.011737791743
+    ],
+    "interval_90": [
+      48.28358357087803,
+      10453.011737791743
+    ],
+    "baseline": 1977.4966666666667,
+    "regional_historical_observations": 3,
+    "port_historical_observations": 3,
+    "tool_duration_ms": 791.526,
+    "warnings": [
+      "Experimental one-step projection at regional scale; data cutoff 2026-07; query uses a retrospective file.",
+      "Improvement over baseline was not demonstrated on test.",
+      "Monthly regulatory status is unconfirmed.",
+      "Previous month's landing exceeds the species training maximum.",
+      "The port provides a historical reference; projection is for Piura."
+    ]
+  },
+  "monitoring": {
+    "status": "tool_returned_without_observed_monthly_tonnage",
+    "tonnes": null,
+    "annual_reference": 4.7,
+    "variation_percent": null,
+    "tool_duration_ms": 27.399,
+    "warnings": [
+      "Some months lack data; total uses only observed months.",
+      "Variation requires data for both periods for every month."
+    ]
+  },
+  "retrieval": {
+    "no_support": false,
+    "result_count": 5,
+    "all_results_same_document": true,
+    "results": [
+      {
+        "document_id": "IMARPE-POTA-BIOLOGIA-2018",
+        "page": 2,
+        "species": "Dosidicus gigas",
+        "method": "bm25",
+        "score": 4.605706255917485,
+        "rrf_score": 0.01639344262295082
+      },
+      {
+        "document_id": "IMARPE-POTA-BIOLOGIA-2018",
+        "page": 63,
+        "species": "Dosidicus gigas",
+        "method": "bm25",
+        "score": 3.752334453006071,
+        "rrf_score": 0.016129032258064516
+      },
+      {
+        "document_id": "IMARPE-POTA-BIOLOGIA-2018",
+        "page": 63,
+        "species": "Dosidicus gigas",
+        "method": "bm25",
+        "score": 3.321963921539496,
+        "rrf_score": 0.015873015873015872
+      },
+      {
+        "document_id": "IMARPE-POTA-BIOLOGIA-2018",
+        "page": 61,
+        "species": "Dosidicus gigas",
+        "method": "bm25",
+        "score": 3.236305820507063,
+        "rrf_score": 0.015625
+      },
+      {
+        "document_id": "IMARPE-POTA-BIOLOGIA-2018",
+        "page": 60,
+        "species": "Dosidicus gigas",
+        "method": "bm25",
+        "score": 3.1951122295124463,
+        "rrf_score": 0.015384615384615385
+      }
+    ],
+    "tool_duration_ms": 11.616
+  },
+  "human_review_interrupt": {
+    "paused_for_human_review": true,
+    "species": "POTA",
+    "species_origin": "vision",
+    "uncertainties": [
+      "El intervalo del pronóstico es amplio."
+    ],
+    "options": [
+      "aprobar",
+      "corregir_especie",
+      "rechazar"
+    ],
+    "human_decision": null
+  },
+  "trace": [
+    {
+      "node": "identificar_especie",
+      "status": "ok",
+      "duration_ms": 13153.671
+    },
+    {
+      "node": "clasificar_especie",
+      "status": "ok"
+    },
+    {
+      "node": "pronosticar_desembarque",
+      "status": "ok",
+      "duration_ms": 791.526
+    },
+    {
+      "node": "generar_reporte_monitoreo",
+      "status": "ok",
+      "duration_ms": 27.399
+    },
+    {
+      "node": "buscar_ficha_especie",
+      "status": "ok",
+      "duration_ms": 11.616
+    },
+    {
+      "node": "validar_incertidumbre",
+      "status": "revision_requerida"
+    }
+  ],
+  "errors": [],
+  "final_report_generated": false,
+  "llm_used": false,
+  "assessment": "PARTIAL: the real graph reached the human-review pause after vision, forecast, monitoring and species-filtered RAG. No human action was recorded and no final report was emitted. Forecast intervals are wide; monitoring has no observed monthly tonnage; retrieved passages come from one Pota document only."
+}

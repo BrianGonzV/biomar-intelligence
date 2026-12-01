@@ -133,9 +133,9 @@ después de generar un checkpoint. Baselines están en `src.vision.baselines`;
 Grad-CAM en `src.vision.gradcam`; exportación/medición ONNX en
 `src.vision.export`. Los pesos de TorchVision u OpenCLIP pueden requerir una
 descarga explícita y aceptación de sus licencias; no se descargan al abrir la
-aplicación. El rechazo por confianza requiere fijar un riesgo máximo para el
-caso de uso y seleccionar umbral con validation; no existe umbral calibrado en
-este repositorio.
+aplicación. Para el prototipo se calibró Temperature Scaling y se seleccionó un
+umbral provisional con validation; los criterios y límites están en
+`docs/model_card_vision.md`.
 
 Label Studio se configura con `configs/label_studio_vision.xml`; el manejo local
 de archivos está descrito en `docs/guia_anotacion_vision.md`. Las imágenes no se
@@ -144,9 +144,11 @@ los metadatos antes de usar cualquier archivo.
 
 El panel **Visión** valida entrada, tamaño y decodificación, devuelve estados
 explícitos si el modelo falta, presenta top-k y confianza calibrada cuando hay
-checkpoint y permite inspeccionar Grad-CAM. **Laboratorio CV** solo presenta
-resultados persistidos disponibles. Actualmente no existen imágenes: el
-resumen del dataset informa cero filas y no hay modelo ni métricas de visión.
+checkpoint y permite inspeccionar Grad-CAM. **Laboratorio CV** presenta los
+resultados persistidos disponibles. El dataset local tiene 376 archivos
+legibles, 358 elegibles bajo la política experimental y resultados de un split
+agrupado; las etiquetas siguen pendientes de revisión especialista y el modelo
+no está aprobado para uso operativo. Ver `docs/pruebas/escenario_1.md`.
 
 El mapa existente incorpora descarga HTML/PNG local, animación temporal,
 comparación de dos puertos, vista 3D y límite departamental referencial. La única

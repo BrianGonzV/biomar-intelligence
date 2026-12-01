@@ -44,6 +44,29 @@ def test_split_une_componentes_que_comparten_sesion():
     assert compartidas.group_id.nunique() == 1
 
 
+def test_split_agrupa_candidatos_duplicados_de_distintas_sesiones():
+    metadata = _metadata()
+    pares = pd.DataFrame(
+        [{"image_id_a": "POTA-0", "image_id_b": "POTA-1"}]
+    )
+
+    split = crear_split_grupal(metadata, duplicate_pairs=pares)
+
+    duplicadas = split[split.image_id.isin(["POTA-0", "POTA-1"])]
+    assert duplicadas.split.nunique() == 1
+    assert duplicadas.group_id.nunique() == 1
+
+
+def test_split_bloquea_candidatos_duplicados_con_especies_en_conflicto():
+    metadata = _metadata()
+    pares = pd.DataFrame(
+        [{"image_id_a": "POTA-0", "image_id_b": "MERLUZA-0"}]
+    )
+
+    with pytest.raises(ValueError, match="etiquetas de especie en conflicto"):
+        crear_split_grupal(metadata, duplicate_pairs=pares)
+
+
 def test_validador_detecta_fuga_de_ejemplar():
     split = pd.DataFrame(
         {

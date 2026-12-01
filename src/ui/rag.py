@@ -20,13 +20,35 @@ def _chunks():
     ]
 
 
+def _filtros_chat(filtros):
+    especie = getattr(filtros, "especie", None)
+    return {"species": especie} if especie else None
+
+
 def asistente(_filtros=None, _datos=None, _corte=None):
     from src.rag.memory import SessionMemory
     from src.rag.retriever import HybridRetriever
-    from src.rag.safety import consulta_en_dominio, requiere_autoridad_humana
+    from src.rag.safety import (
+        consulta_en_dominio,
+        detectar_inyeccion,
+        requiere_autoridad_humana,
+    )
 
     st.header("Asistente documental")
     st.caption("Respuestas basadas en el corpus cientifico disponible.")
+    filtros_documentales = _filtros_chat(_filtros)
+    contexto = []
+    if getattr(_filtros, "puerto", None):
+        contexto.append(f"Puerto seleccionado: {_filtros.puerto}")
+    if getattr(_filtros, "especie", None):
+        contexto.append(f"Especie: {_filtros.especie}")
+    if contexto:
+        st.info("Contexto del mapa: " + " · ".join(contexto))
+        if getattr(_filtros, "puerto", None):
+            st.caption(
+                "El corpus no contiene filtros geográficos; el puerto es contexto "
+                "y la recuperación se filtra por especie."
+            )
     st.session_state.setdefault("biomar_rag_memory", SessionMemory())
     st.session_state.setdefault("biomar_rag_session_id", uuid.uuid4().hex)
     memory = st.session_state["biomar_rag_memory"]
@@ -38,6 +60,9 @@ def asistente(_filtros=None, _datos=None, _corte=None):
             st.write(turn["answer"])
     question = st.chat_input("Pregunta sobre especies o documentos del corpus")
     if not question:
+        return
+    if detectar_inyeccion(question):
+        st.warning("Se rechazó la instrucción por intentar alterar las reglas del asistente.")
         return
     if not consulta_en_dominio(question):
         st.info(
@@ -55,17 +80,34 @@ def asistente(_filtros=None, _datos=None, _corte=None):
         return
     history = memory.get(session_id)
     retriever = HybridRetriever(chunks)
-    result = retriever.search(question)
+    result = retriever.search(question, filters=filtros_documentales)
     if result["sin_respaldo"]:
         st.info("No se encontro evidencia documental suficiente para responder.")
         memory.add(session_id, question, "Sin respaldo documental")
+        return
+    if st.session_state.get("modo_demo_offline", False):
+        st.info(
+            "Demo offline: se muestran pasajes locales sin generar una respuesta "
+            "ni contactar un proveedor LLM."
+        )
+        for doc in result["results"]:
+            with st.expander(
+                f"{doc.get('document_title')} - p. {doc.get('page_number')} - {doc.get('doc_id')}"
+            ):
+                st.write(doc.get("content", ""))
+                st.caption(doc.get("source", ""))
+        memory.add(session_id, question, "Pasajes locales; respuesta no generada.")
         return
     try:
         from src.llm.client import create_chat_model
         from src.rag.chain import answer_question
 
         answer = answer_question(
-            question, retriever, create_chat_model(), history=history
+            question,
+            retriever,
+            create_chat_model(),
+            filters=filtros_documentales,
+            history=history,
         )
         st.write(answer.answer)
         if answer.uncertainty:
@@ -79,7 +121,7 @@ def asistente(_filtros=None, _datos=None, _corte=None):
         memory.add(session_id, question, answer.answer)
     except (RuntimeError, ValueError, ImportError, OSError, TimeoutError) as exc:
         st.warning(
-            "No hay proveedor LLM utilizable; se muestran pasajes sin generar respuesta."
+            "El proveedor LLM no está disponible; se muestran pasajes sin generar respuesta."
         )
         st.caption(f"Estado del proveedor: {type(exc).__name__}")
         for doc in result["results"]:

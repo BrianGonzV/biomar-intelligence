@@ -1,59 +1,137 @@
-# Datasheet de imágenes BioMar v0
+# Datasheet de imágenes BioMar
 
-**Estado:** no describe un dataset entrenable todavía.
-**Versión:** 0 (plantilla con estado observado al 2026-11-29)
-**Responsable propuesto:** Integrante 2
-**Alcance:** E1-P2-10 del Plan Maestro v3
+**Estado:** dataset local auditado y usado en un experimento visual; etiquetas
+curadas por el responsable, pendientes de validación taxonómica especializada.
+**Versión:** 1.1
+**Alcance:** E1-P2-10 del Plan Maestro.
 
-Este documento no describe un dataset entrenable todavía. El repositorio no contiene fotografías, `metadata.csv`, anotaciones, particiones ni resultados de un modelo de visión. Las cifras o campos marcados como pendientes no deben convertirse en cero, estimaciones ni afirmaciones de cobertura.
+## Resumen
 
-## Motivación y uso previsto
+El inventario local contiene 376 fotografías legibles: 192 concha de abanico, 48
+merluza, 101 pota y 35 jurel. El usuario confirmó control de calidad y
+consentimiento de autores; el registro refleja esas confirmaciones, pero las
+pruebas individuales de consentimiento no se publican. El control técnico abre
+los 376 archivos y verifica formato, dimensiones y hashes; no prueba exactitud
+taxonómica ni representatividad de campo.
 
-El propósito futuro es evaluar si fotografías autorizadas de recursos hidrobiológicos permiten una clasificación visual limitada, con rechazo de entradas no identificables. El uso previsto es investigación y demostración académica bajo las autorizaciones, licencias y revisiones aplicables; no autoriza identificación taxonómica definitiva, fiscalización, decisiones comerciales o uso fuera del alcance documentado.
+Para el experimento se admitieron 358 fotografías bajo la política provisional:
+186 concha de abanico, 46 merluza, 97 pota y 29 jurel. Se excluyeron 11 por
+licencias/condiciones no admitidas, cuatro por conflicto merluza/jurel y tres
+duplicados exactos redundantes. Las 372 etiquetas no conflictivas están marcadas
+`owner_curated`; no equivalen a revisión independiente ni doble anotación.
 
-La v0 conserva el diseño para que la versión con datos reales pueda explicar su procedencia, preparación, límites y riesgos. Las clases `pota`, `concha_de_abanico` y `merluza` siguen siendo candidatas de un catálogo pendiente de especialista, no categorías visuales validadas.
+El split por grupos es 214 train, 72 validation y 72 test. El modelo elegido por
+validation obtuvo macro-F1 0,823 en validation y 0,824 en test. Este resultado es
+experimental: el catálogo aún espera aprobación de especialista, el test de
+jurel contiene cinco imágenes y no existen metadatos de condiciones útiles para
+medir ángulo/iluminación. No es autorización para uso operativo.
 
-## Composición y procedencia actual
+Los binarios están en el entorno local y Git los ignora; no se incluyen en un
+clon. No hay remote DVC configurado. El inventario fuente es
+`data/raw/images/metadata.csv`. Conteos y archivos de auditoría se conservan en
+`eval/vision/resumen_dataset.json` y `eval/vision/auditoria_imagenes.csv`;
+procedencia resumida en `docs/inventario_imagenes.md`.
 
-| Elemento | Estado verificable al cierre de v0 |
-|---|---|
-| Imágenes incluidas | Ninguna. `data/raw/images/` se ignora para prevenir cargas accidentales. |
-| Filas reales de metadatos | Ninguna. El contrato está en `src/vision/metadatos.py`; sus pruebas usan fixtures sintéticos. |
-| Fichas de fuente candidatas | Cuatro en `data/inventario_imagenes.json`; no son archivos de imagen ni elementos aprobados del dataset. |
-| Etiquetas y anotaciones | Ninguna. Hay catálogo, guía y XML de Label Studio en borrador, pero no proyecto ni rondas reales. |
-| Particiones | Ninguna. `data/plantillas/vision_split.csv` solo define el formato de la futura salida. |
+## Uso previsto y clases
 
-Las fuentes candidatas, su licencia declarada y sus restricciones están en `docs/inventario_imagenes.md`. Antes de incorporar cualquier imagen se debe verificar de nuevo autoría, licencia, condiciones de transformación y redistribución, procedencia e identificación. Una ficha visible o una licencia del registro de observación no equivalen por sí mismas a autorización para entrenar o redistribuir una fotografía.
+El experimento evalúa clasificación visual limitada de cuatro especies
+comerciales, con abstención cuando la entrada es incierta o ajena al catálogo.
+Uso académico y de demostración únicamente; no determina taxonomía,
+fiscalización, decisiones comerciales ni autorización de captura.
 
-## Recolección, consentimiento y privacidad
+| Clase propuesta | Nombre científico propuesto | Inventario | Elegibles | Estado |
+|---|---|---:|---:|---|
+| Concha de abanico | *Argopecten purpuratus* | 192 | 186 | Curada por responsable; revisión especialista pendiente |
+| Merluza | *Merluccius gayi* | 48 | 46 | Curada por responsable; equivalencia taxonómica pendiente |
+| Pota | *Dosidicus gigas* | 101 | 97 | Curada por responsable; revisión especialista pendiente |
+| Jurel | *Trachurus murphyi* | 35 | 29 | Curada por responsable; revisión especialista pendiente |
 
-La captura propia deberá seguir `docs/protocolo_captura.md` y el formato pendiente de revisión en `docs/formato_consentimiento_imagenes.md`. Las autorizaciones firmadas, claves que vinculen códigos con personas, originales con datos sensibles y coordenadas precisas no pertenecen al repositorio.
+`NO_IDENTIFICABLE` es una salida de abstención, no una quinta clase de
+entrenamiento. El umbral del prototipo se calibró con validation; no ha sido
+validado por un especialista ni como criterio operativo.
 
-Cada fila compartible requiere códigos de imagen, sesión y ejemplar; fecha, condiciones visuales, origen, revisión EXIF y estado de uso. El contrato rechaza una aprobación cuando hay datos sensibles o no se verificó etiqueta/EXIF. Esto valida lo declarado en una fila, pero no sustituye revisión humana, consentimiento ni licencia real.
+## Procedencia, consentimiento y licencias
 
-## Preparación, calidad y exclusiones
+Los metadatos proceden de archivos Darwin Core/iNaturalist y relacionan cada foto
+con su URL, licencia declarada e identificador de registro. El usuario confirmó
+consentimiento y control de calidad. La confirmación no valida especie ni
+convierte una licencia restrictiva en permiso para cualquier uso.
 
-El flujo planeado conserva primero el original autorizado en almacenamiento restringido, revisa EXIF/contenido sensible y produce una copia depurada solo cuando corresponda. `src/vision/dedup.py` identifica archivos ilegibles, duplicados exactos y candidatos perceptuales; no borra archivos ni decide exclusiones automáticamente. Las decisiones reales deben conservar motivo, fecha y responsable codificado.
+La distribución declarada en `metadata.csv` es:
 
-El dataset de entrenamiento futuro excluirá imágenes no autorizadas, sensibles, corruptas o no aprobadas tras revisión. Una imagen difícil no se descarta automáticamente: puede registrarse para revisión o como `no_identificable`, según el criterio que valide el especialista. No hay todavía conteos de exclusión, distribución de luz/ángulo ni tasa de duplicados.
+| Licencia/estado declarado | Imágenes |
+|---|---:|
+| CC BY-NC 4.0 | 333 |
+| CC BY 4.0 | 20 |
+| CC0 1.0 | 12 |
+| CC BY-NC-SA 4.0 | 5 |
+| CC BY-NC-ND 4.0 | 1 |
+| “Usage Conditions Apply” | 2 |
+| Desconocida | 3 |
 
-## Etiquetado, particiones y evaluación
+La política experimental admite CC0, CC BY y CC BY-NC, no licencia ausente ni
+condiciones no especificadas. La inclusión en un experimento local no constituye
+resolución legal sobre redistribución, uso comercial o publicación de imágenes.
+La procedencia y el alcance de uso deben confirmarse por ficha antes de
+compartir imágenes o desplegar el modelo.
 
-La interfaz propuesta está en `configs/label_studio_vision.xml` y la guía en `docs/guia_anotacion_vision.md`. Dos anotadores deben trabajar de forma independiente antes de conciliar; `src/vision/acuerdo.py` calcula κ de Cohen cuando existan rondas reales. No hay κ ni umbral de aceptación en esta versión.
+No se incluyen en Git los binarios, formularios firmados, claves que identifiquen
+autores ni coordenadas precisas. El consentimiento y la procedencia deben
+conservarse en almacenamiento restringido aprobado por el equipo.
 
-`src/vision/splits.py` asigna componentes conectados de `ejemplar_id` y `sesion_id` a un solo split y rechaza fugas. Su proporción 70/15/15 es un objetivo de planificación, no una distribución real ni una garantía de balance por clase. El test se reservará hasta que se fijen fotos, deduplicación y particiones reales.
+## Calidad, transformación y duplicados
 
-## Riesgos, sesgos y limitaciones conocidas
+El usuario confirmó la revisión de calidad. La auditoría técnica verifica
+lectura, formato, dimensiones, límite de píxeles y hashes; no evalúa si la
+etiqueta taxonómica es correcta. Tres imágenes superaban el límite de 40
+millones de píxeles. Se crearon derivados de 39 millones de píxeles con
+orientación EXIF aplicada y EXIF eliminado; los originales se conservaron. El
+manifiesto está en `eval/vision/imagenes_redimensionadas.json`.
 
-- El catálogo, rasgos distintivos y criterio de rechazo todavía requieren validación de especialista.
-- Las fotos de fuente abierta pueden no representar condiciones de Piura, un desembarque o una presentación comercial real.
-- Fondo, iluminación, cámara, mercado o sesión pueden correlacionarse con la clase y causar atajos visuales.
-- Pocos ejemplares, vistas repetidas o fotos relacionadas pueden inflar métricas si se produce fuga entre splits.
-- El reconocimiento visual puede confundir especies similares, organismos parciales, múltiples especies y ejemplares fuera del catálogo.
-- No hay evidencia para declarar desempeño, generalización, calibración, seguridad o aptitud operativa.
+La auditoría identificó siete pares visuales candidatos: cinco pares con
+SHA-256 idéntico y dos pares cercanos por hash perceptual. Tres duplicados
+exactos del mismo taxón fueron excluidos como redundantes; los pares con posible
+conflicto merluza/jurel se retuvieron fuera del experimento hasta revisión. No
+se borraron archivos.
 
-## Mantenimiento y versión siguiente
+Los identificadores `dwc-<id>` funcionan como grupos conservadores de registro;
+no prueban por sí mismos que las fotos correspondan al mismo ejemplar o sesión.
+El split agrupa ejemplar/sesión y candidatos visuales para reducir fuga.
 
-Al incorporar datos reales, actualizar esta ficha con: número de imágenes y ejemplares; fechas y alcance geográfico autorizado; distribución por clase, ángulo, luz, origen y estado; licencias; exclusiones; salida de deduplicación; versión del catálogo/interfaz; definición del split; κ y discrepancias; y limitaciones observadas. Los números deben generarse desde metadatos validados y artefactos versionados, no editarse manualmente.
+## Anotación, particiones y evaluación
 
-La versión siguiente se publicará solo después de acordar almacenamiento, recibir imágenes autorizadas y completar la revisión mínima de metadatos. Debe conservar esta v0 para que la ausencia inicial de datos permanezca trazable.
+De 376 filas, 372 etiquetas no conflictivas fueron curadas por el responsable
+(`owner_curated`); cuatro filas merluza/jurel permanecen pendientes. No se
+realizaron dos rondas independientes, conciliación con especialista ni cálculo
+de Cohen's Kappa. El split agrupado contiene 214/72/72 imágenes en
+train/validation/test.
+
+El modelo seleccionado fue ResNet18 con embeddings ImageNet congelados y
+regresión logística balanceada. En validation, macro-F1 fue 0,823 frente a
+0,580 del candidato transfer learning y 0,173 del baseline mayoritario. En test,
+el seleccionado obtuvo accuracy 0,917, macro-F1 0,824 y ECE 0,080. Recall por
+clase: concha 0,973, jurel 0,600 (3/5), merluza 0,700 y pota 1,000. El conjunto
+pequeño, especialmente jurel, impide inferir desempeño de campo.
+
+Temperature Scaling en validation obtuvo T=1,3821. El usuario eligió para el
+prototipo un máximo de riesgo observado de 5 % y cobertura mínima de 50 %;
+validation seleccionó τ=0,7226. Con ese umbral, validation aceptó 62/72 casos
+(riesgo 3/62 = 4,8 %) y test aceptó 59/72 (sin errores aceptados). El tamaño de
+muestra no permite tratar 0 errores observados como riesgo cero garantizado. La
+abstención no demuestra detección OOD.
+
+## Limitaciones y condiciones para avanzar
+
+- Obtener revisión taxonómica especializada, en particular para las etiquetas
+  jurel/merluza, y conservar evidencia de la adjudicación.
+- Evaluar con más ejemplares independientes, condiciones representativas y
+  ejemplos fuera del catálogo; completar evaluación por subgrupos.
+- Crear una galería de errores segura y revisar atribuciones Grad-CAM sin
+  tratarlas como explicación causal.
+- Configurar remote DVC y comprobar que un clon limpio recupera imágenes y
+  checkpoint con hashes reproducibles.
+- Mantener umbral y modelo como experimentales hasta completar validación
+  especialista, escenarios integrales y aprobación de uso.
+
+Los archivos de auditoría se generan con `uv run python -m src.vision.prepare`
+(implementado en `src/vision/prepare.py`).

@@ -2,6 +2,7 @@ version: 1
 estado: borrador_pendiente_especialista
 catalogo: configs/clases.yaml
 etiqueta_rechazo: no_identificable
+representacion_rechazo: abstencion_por_umbral_calibrado_no_clase_entrenable
 metricas:
   primaria: macro_f1
   complementarias:

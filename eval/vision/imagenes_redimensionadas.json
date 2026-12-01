@@ -1,0 +1,61 @@
+{
+  "pixel_limit": 40000000,
+  "target_pixels": 39000000,
+  "method": "EXIF orientation applied, aspect ratio preserved, Lanczos downscale, derivative saved without EXIF; originals untouched.",
+  "images": [
+    {
+      "image_id": "darwin_core_archive__concha_de_abanico__photo_4774e70f420102ee.jpg",
+      "original_file": "darwin_core_archive/concha_de_abanico/photo_4774e70f420102ee.jpg",
+      "model_file": "reducidas/darwin_core_archive/concha_de_abanico/photo_4774e70f420102ee.jpg",
+      "original_dimensions": [
+        8254,
+        5502
+      ],
+      "resized_dimensions": [
+        7648,
+        5098
+      ],
+      "original_pixels": 45413508,
+      "resized_pixels": 38989504,
+      "original_sha256": "f5b98f2108815f4d692707e2bf376f66c990afca1a4d37734af30fdca5d268c2",
+      "resized_sha256": "a8902c9e2e12c03150d765531b9c5266f8ec20e77a19fb43aa7f45b1ef0a0908",
+      "gps_exif_removed_from_derivative": true
+    },
+    {
+      "image_id": "darwin_core_archive__concha_de_abanico__photo_e3392419545c3c16.jpg",
+      "original_file": "darwin_core_archive/concha_de_abanico/photo_e3392419545c3c16.jpg",
+      "model_file": "reducidas/darwin_core_archive/concha_de_abanico/photo_e3392419545c3c16.jpg",
+      "original_dimensions": [
+        8254,
+        5502
+      ],
+      "resized_dimensions": [
+        7648,
+        5098
+      ],
+      "original_pixels": 45413508,
+      "resized_pixels": 38989504,
+      "original_sha256": "233bd594917915a9dd3183bae5cd186defd59cc854d20fd45438a84362839223",
+      "resized_sha256": "12e54691d9bac83543d8b71ba43824f9f0d667fcbfac815aa431cafb34183abf",
+      "gps_exif_removed_from_derivative": true
+    },
+    {
+      "image_id": "darwin_core_archive__concha_de_abanico__photo_d0ac470c6376dd2f.jpg",
+      "original_file": "darwin_core_archive/concha_de_abanico/photo_d0ac470c6376dd2f.jpg",
+      "model_file": "reducidas/darwin_core_archive/concha_de_abanico/photo_d0ac470c6376dd2f.jpg",
+      "original_dimensions": [
+        8254,
+        5502
+      ],
+      "resized_dimensions": [
+        7648,
+        5098
+      ],
+      "original_pixels": 45413508,
+      "resized_pixels": 38989504,
+      "original_sha256": "27c6b295314170752e926313f22c973d40f66cdf50aa379e566b9131ad7a495a",
+      "resized_sha256": "82036e884401718ee6e6dd41f3f6cbe1317fec9b16bc66ea1b400851039b7f32",
+      "gps_exif_removed_from_derivative": true
+    }
+  ]
+}

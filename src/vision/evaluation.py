@@ -32,6 +32,7 @@ def evaluar_predicciones(
     y_true: str = "species_label",
     y_pred: str = "prediction",
     prob_cols: list[str] | None = None,
+    umbral_rechazo: float | None = None,
     semilla: int = 42,
     bootstrap: int = 2000,
 ) -> dict:
@@ -108,11 +109,40 @@ def evaluar_predicciones(
                 for nombre, grupo in tabla.groupby(dimension, dropna=False)
             }
     if prob_cols:
+        prefijo = "prob__"
+        if any(not col.startswith(prefijo) for col in prob_cols):
+            raise ValueError("Las columnas de probabilidad deben usar el prefijo 'prob__'.")
+        clases_prob = [col[len(prefijo) :] for col in prob_cols]
+        if len(set(clases_prob)) != len(clases_prob) or not set(labels).issubset(
+            clases_prob
+        ):
+            raise ValueError(
+                "Las columnas de probabilidad deben identificar todas las clases "
+                "evaluadas."
+            )
         p = tabla[prob_cols].to_numpy(dtype=float)
-        indices = np.array([labels.index(x) for x in real])
+        indices = np.array([clases_prob.index(x) for x in real])
         metricas["ece_10_bins"] = error_calibracion_esperado(p, indices)
         metricas["cobertura_riesgo"] = curva_cobertura_riesgo(p, indices)
         metricas["fiabilidad_10_bins"] = bins_fiabilidad(p, indices)
+        if umbral_rechazo is not None:
+            if not 0 <= umbral_rechazo <= 1:
+                raise ValueError("umbral_rechazo debe estar entre 0 y 1.")
+            aceptadas = p.max(axis=1) >= umbral_rechazo
+            predicciones = p.argmax(axis=1)
+            metricas["rechazo"] = {
+                "umbral": float(umbral_rechazo),
+                "cobertura": float(aceptadas.mean()),
+                "n_aceptadas": int(aceptadas.sum()),
+                "n_rechazadas": int((~aceptadas).sum()),
+                "riesgo_error_aceptadas": float(
+                    (predicciones[aceptadas] != indices[aceptadas]).mean()
+                )
+                if aceptadas.any()
+                else None,
+            }
+    elif umbral_rechazo is not None:
+        raise ValueError("umbral_rechazo requiere columnas de probabilidad.")
     return metricas
 
 
@@ -176,6 +206,7 @@ def evaluar_checkpoint(
         clase = str(paquete["classes"][int(p.argmax())])
         registro = {
             "image_id": fila.image_id,
+            "species_label": fila.species_label,
             "specimen_id": fila.specimen_id,
             "session_id": fila.session_id,
             "prediction": clase,
@@ -189,7 +220,9 @@ def evaluar_checkpoint(
         predicciones.append(registro)
     tabla = pd.DataFrame(predicciones)
     prob_cols = [f"prob__{c}" for c in paquete["classes"]]
-    metricas = evaluar_predicciones(tabla, prob_cols=prob_cols)
+    metricas = evaluar_predicciones(
+        tabla, prob_cols=prob_cols, umbral_rechazo=paquete.get("threshold")
+    )
     digest = hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest()
     resultado = {
         "model_id": paquete.get("model_id"),

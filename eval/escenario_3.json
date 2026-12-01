@@ -1,0 +1,685 @@
+{
+  "scenario": "3",
+  "executed_at_utc": "2026-12-01T01:52:31.613133+00:00",
+  "mode": "live local integration using current local tools and data",
+  "review_note": "The approval was resumed by an automated integration harness; it is not specialist sign-off or a user study.",
+  "input": {
+    "imagen": null,
+    "especie_solicitada": "POTA",
+    "puerto": "DPA PAITA",
+    "mes": "2025-10"
+  },
+  "review_interrupt": {
+    "mensaje": "Revisa los resultados antes de generar el informe.",
+    "especie": "POTA",
+    "origen_especie": "manual",
+    "incertidumbres": [
+      "La especie fue indicada manualmente; no hubo clasificaci\u00f3n visual.",
+      "El intervalo del pron\u00f3stico es amplio."
+    ],
+    "pronostico": {
+      "especie": "POTA",
+      "mes": "2025-10",
+      "ubicacion": "Piura regional",
+      "puerto_consultado": "DPA PAITA",
+      "estado": "estimado",
+      "modelo": "RF",
+      "valor": 7815.938127229864,
+      "intervalo_80": [
+        500.4278754070849,
+        10453.011737791743
+      ],
+      "intervalo_90": [
+        48.28358357087803,
+        10453.011737791743
+      ],
+      "baseline": 1977.4966666666667,
+      "referencia_historica": {
+        "ubicacion": "Piura regional",
+        "observaciones": 3,
+        "promedio": 1977.4966666666667
+      },
+      "referencia_puerto": {
+        "ubicacion": "DPA PAITA",
+        "observaciones": 3,
+        "promedio": 252.71333333333337
+      },
+      "advertencias": [
+        "Proyecci\u00f3n experimental de un paso a escala regional; corte de datos 2026-07. Las consultas usan un archivo retrospectivo.",
+        "La mejora frente al baseline no qued\u00f3 demostrada en el test.",
+        "Estado regulatorio mensual sin confirmar.",
+        "El desembarque del mes previo supera el m\u00e1ximo del entrenamiento de la especie.",
+        "El puerto aporta una referencia hist\u00f3rica. La proyecci\u00f3n corresponde a Piura."
+      ]
+    },
+    "recuperacion": {
+      "results": [
+        {
+          "chunk_id": "2d714fea6aca6b668cdb6c9a",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 2,
+          "section": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n302\nBIOLOG\u00cdA, ESTRUCTURA POBLACIONAL Y PESQUER\u00cdA DE POTA \nO CALAMAR GIGANTE (Dosidicus gigas) EN EL PER\u00da\nBIOLOGY, POPULATION STRUCTURE AND FISHERY OF JUMBO \nFLYING SQUID (Dosidicus gigas) IN PERU\nJorge Csirke1 Juan Arg\u00fcelles1 Ana Alegre1 Patricia Ay\u00f3n1\nMaril\u00fa Bouchon1 Gladis Castillo1 Ramiro Castillo1 Rosario Cisneros1\nRenato Guevara-Carrasco1 Luis Lau1 Luis Mari\u00e1tegui1 Carlos Salazar1\nRicardo Tafur1 Josymar Torrej\u00f3n1 Carmen Yamashiro1\n1 Instituto del Mar del Per\u00fa (IMARPE), Chucuito, Callao, Per\u00fa.\n Email: jorge.csirke@gmail.com\nRESUMEN\nCsirke J, Arg\u00fcelles J, Alegre A, Ay\u00f3n P, Bouchon M, Castillo G, Castillo R, Cisneros R, Guevara-Carrasco R, Lau \nL, Mari\u00e1tegui L, Salazar C, Tafur R, Torrej\u00f3n J, Yamashiro C. 2018. Biolog\u00eda, estructura poblacional y pesquer\u00eda de \npota o calamar gigante (Dosidicus gigas) en el Per\u00fa. Bol Inst Mar Per\u00fa. 33(2): 302-364.- El calamar gigante (Dosidicus \ngigas) se encuentra en gran abundancia a lo largo de toda la costa peruana desde 10 hasta m\u00e1s de 500 millas \nn\u00e1uticas de la costa. Realiza migraciones verticales de 0 a 1200 m de profundidad, con migraciones ontog\u00e9nicas \nregulares hacia la costa y mar adentro y migraciones latitudinales menos regulares de varios cientos de millas \nn\u00e1uticas. Es un predador muy agresivo con un amplio espectro alimentario, y en los \u00faltimos 14 a\u00f1os entre \nsus presas han",
+          "token_count": 500,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 4.605706255917485,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.01639344262295082,
+          "sin_respaldo": false
+        },
+        {
+          "chunk_id": "b29b38fa71359eeedd3f37ed",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 63,
+          "section": "Journal of the Marine Biological Association of the",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "2018. \nLineamientos para la adecuaci\u00f3n y desarrollo de una flota \nperuana especializada en la captura del calamar gigante \no pota Dosidicus gigas. Bol Inst Mar Per\u00fa. 33(2): 266-284.\nS\u00e1nchez G, Tomano S, Yamashiro C, Fujita R, Wakabayashi \nT, Sakai M, Umino T. 2016. Population genetics \nof the jumbo squid Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the northern Humboldt Current \nsystem based on mitochondrial and microsatellite DNA \nmarkers. Fisheries Research. 175: 1-9. (http://dx.doi.\norg/10.1016/j.fishres.2015.11.005)\nSandoval-Castellanos E, Uribe-Alcocer M, D\u00edaz-Jaimes \nP. 2007. Population genetic structure of jumbo squid \n(Dosidicus gigas) evaluated by RAPD analysis. Fisheries \nResearch. 83: 113\u2013118.\nSandoval-Castellanos E, Uribe-Alcocer M, D\u00edaz-Jaimes P. \n2009. Lack of genetic differentiation among size groups \nof jumbo squid (Dosidicus gigas). Ciencias Marinas. 35(4): \n419\u2013428.\nCsirke, Arg\u00fcelles, Alegre, Ay\u00f3n, Bouchon et al. \nBiolog\u00eda, estructura poblacional, pesquer\u00eda. D. gigas, Per\u00fa",
+          "token_count": 344,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 3.752334453006071,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.016129032258064516,
+          "sin_respaldo": false
+        },
+        {
+          "chunk_id": "1bbf55c4ad97986e3c9e999e",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 63,
+          "section": "Journal of the Marine Biological Association of the",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "Corriente del Per\u00fa. Revista Pesca. Lima, Per\u00fa, SetiembreOctubre. 18-20 pp.\nProduce. 2011. Reglamento del ordenamiento pesquero \ndel calamar gigante o pota (Dosidicus gigas). Decreto \nSupremo No 014-2011-PRODUCE. Diario Oficial El \nPeruano, 5 de octubre de 2011, Lima, Per\u00fa. 451118451120.\nPromperu. 2016. Informe Anual 2016, Desenvolvimiento del \ncomercio exterior pesquero en el Per\u00fa. Promperu.94p.\nhttp://www.siicex.gob.pe/siicex/resources/\nsectoresproductivos/2016_Desenvolvimiento_\nPesquero_Promperu.pdf\nPromperu. 2017. Informe Anual 2017, Desenvolvimiento \ndel \ncomercio \nexterior \npesquero \nen \nel \nPer\u00fa. \nPromperu.94p.http://www.siicex.gob.pe/siicex/\nresources/sectoresproductivos/Desenvolvimiento%20\nPesquero%20Acuicola%202017%20PromPeru.pdf\nRoper C F E, Sweeney M J, Nauen C E. 1984. FAO species \ncatalogue. Vol. 3. Cephalopods of the world. An \nannotated and illustrated catalogue of species of interest \nto fisheries. FAO Fishery Synopsis. 125: 277 p.\nRosas R. 2007. Descripci\u00f3n de la alimentaci\u00f3n del calamar \ngigante Dosidicus gigas d\u2019Orbignyi, 1835 en la costa \noccidental de la Pen\u00ednsula de Baja California. Tesis Para \noptar el grado de Maestro en Ciencias. La Paz, Baja \nCalifornia. 84 p.\nRosas-Luis R, Tafur-Jimenez R, Alegre-Norza A R, \nCastillo-Valderrama P R, Cornejo-Urbina R M, \nSalinas-Zavala C A, S\u00e1nchez P. 2011. Trophic \nrelationships between the jumbo",
+          "token_count": 500,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 3.321963921539496,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.015873015873015872,
+          "sin_respaldo": false
+        },
+        {
+          "chunk_id": "8cec729644e64f1692a1c05e",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 61,
+          "section": "Csirke J, Guevara-Carrasco R, C\u00e1rdenas G, \u00d1iqu\u00e9n M,",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "azzino \nB, Salinas C. 2006. Vertical and horizontal migrations by \nthe jumbo squid Dosidicus gigas revealed by electronic \ntagging. Marine Ecology Progress Series. 324: 1\u201317.\nGoicochea C, Morales-Bojo\u0301rquez E, Arg\u00fc\u0308 elles J, Araya \nM. 2018. Edad y crecimiento de juveniles del calamar \ngigante Dosidicus gigas (d\u2019Orbignyi, 1835), en el Oc\u00e9ano \nPacifico frente a Per\u00fa durante el verano del 2007. Bol Inst \nMar Per\u00fa. 33(2): 160-166.\nGuevara-Carrasco R, Yamashiro C, Mari\u00e1tegui L, \nArg\u00fcelles J. 2018. Aspectos de la ordenaci\u00f3n pesquera del \ncalamar gigante o pota (Dosidicus gigas) y la variabilidad \nclim\u00e1tica en el Per\u00fa. Bol Inst Mar Per\u00fa. 33(2): 285-301.\nIb\u00e1\u00f1ez C, Arancibia H, Cubillos L. 2008. Biases in \ndetermining the diet of jumbo squid Dosidicus gigas \n(d\u2019Orbigny 1835) (Cephalopoda: Ommastrephidae) off \nsouthern-central Chile (34\u00b0S\u201340\u00b0S). Helgol. Mar. Res. 62: \n331-338 (https://doi.org/10.1007/s10152-008-0120-0)\nIb\u00e1\u00f1ez C. 2010. Estructura poblacional y diversidad gen\u00e9tica \nde calamares con historias de vida contrastantes en el \nsistema de corrientes de Humboldt. Tesis para optar al \ngrado de Doctor en Ciencias con menci\u00f3n en Ecolog\u00eda y \nBiolog\u00eda Evolutiva. 130 p.\nIb\u00e1\u00f1ez \nC, \nCubillos \nL, \nTafur \nR, \nArg\u00fcelles \nJ, \nYamashiro C, Poulin E. 2011. Genetic diversity and \ndemographic history of Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in",
+          "token_count": 500,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 3.236305820507063,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.015625,
+          "sin_respaldo": false
+        },
+        {
+          "chunk_id": "255f4f6b70c376a0276ab44c",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 60,
+          "section": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "2018. Variabilidad espacial y temporal de paralarvas \nde cefal\u00f3podos (1980-2014) en el mar peruano. Bol Inst \nMar Per\u00fa. 33(2): 253-265.\nBarbet-Massin M, Jiguet F, Albert H C, Thuiller W. 2012. \nSelecting pseudo-absences for species distribution \nmodels: how, where and how many? Methods Ecol. \nEvol. 3: 85\u2013107. doi:10.1111/j.2041-210X.2011.00172.x\nBazzino G. 2001. An\u00e1lisis de los efectos ambientales sobre \nla distribuci\u00f3n y abundancia del calamar Illex argentinus \n(Cephalopoda, Ommastrephidae) en la Zona Com\u00fan de \nPesca Argentino-Uruguaya. Tesis para optar al grado \nde Mag\u00edster en Ciencias con Menci\u00f3n en Pesquer\u00edas. \nUniversidad de Concepci\u00f3n. Chile. 116 p.\nBenites C. 1985. Resultado de las investigaciones biol\u00f3gicopesqueras de la jibia Dosidicus gigas (d\u2019Orbigny, 1835) en \nel litoral peruano de julio 1983 a marzo 1984. En: \u00c1lvaro \nE. Tresierra Aguilar (Ed) Anales I Congreso Nacional de \nBiolog\u00eda Pesquera 28 de junio al 01 de julio 1984, TrujilloPer\u00fa. 10-16.\nBenites C, Valdivieso V. 1986. Resultados de la pesca \nexploratoria de 1978/80 y desembarque de cefal\u00f3podos \npel\u00e1gicos en el litoral peruano. Bol Inst Mar Per\u00fa. \n10(5): 139 p.\nBouchon M, Limache J, Ulloa D. 2018. Captura incidental \nde la pota (Dosidicus gigas) en la pesquer\u00eda de cerco \nperuana. Bol Inst Mar Per\u00fa. 33(2): 212-221.\nBoyle P R, Boletzky S V. 1996. Cep",
+          "token_count": 500,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 3.1951122295124463,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.015384615384615385,
+          "sin_respaldo": false
+        }
+      ],
+      "sin_respaldo": false,
+      "reason": null,
+      "query": "POTA"
+    },
+    "opciones": [
+      "aprobar",
+      "corregir_especie",
+      "rechazar"
+    ]
+  },
+  "result": {
+    "imagen": null,
+    "especie_solicitada": "POTA",
+    "especie": "POTA",
+    "origen_especie": "manual",
+    "puerto": "DPA PAITA",
+    "mes": "2025-10",
+    "vision": {
+      "estado": "omitida",
+      "advertencias": [
+        "No se proporcion\u00f3 una fotograf\u00eda."
+      ]
+    },
+    "pronostico": {
+      "especie": "POTA",
+      "mes": "2025-10",
+      "ubicacion": "Piura regional",
+      "puerto_consultado": "DPA PAITA",
+      "estado": "estimado",
+      "modelo": "RF",
+      "valor": 7815.938127229864,
+      "intervalo_80": [
+        500.4278754070849,
+        10453.011737791743
+      ],
+      "intervalo_90": [
+        48.28358357087803,
+        10453.011737791743
+      ],
+      "baseline": 1977.4966666666667,
+      "referencia_historica": {
+        "ubicacion": "Piura regional",
+        "observaciones": 3,
+        "promedio": 1977.4966666666667
+      },
+      "referencia_puerto": {
+        "ubicacion": "DPA PAITA",
+        "observaciones": 3,
+        "promedio": 252.71333333333337
+      },
+      "advertencias": [
+        "Proyecci\u00f3n experimental de un paso a escala regional; corte de datos 2026-07. Las consultas usan un archivo retrospectivo.",
+        "La mejora frente al baseline no qued\u00f3 demostrada en el test.",
+        "Estado regulatorio mensual sin confirmar.",
+        "El desembarque del mes previo supera el m\u00e1ximo del entrenamiento de la especie.",
+        "El puerto aporta una referencia hist\u00f3rica. La proyecci\u00f3n corresponde a Piura."
+      ]
+    },
+    "monitoreo": {
+      "filtros": {
+        "inicio": "2025-10",
+        "fin": "2025-10",
+        "puerto": "DPA PAITA",
+        "especie": "POTA"
+      },
+      "toneladas": null,
+      "referencia_anual": 4.7,
+      "variacion_pct": null,
+      "observaciones": [
+        {
+          "mes": "2025-10",
+          "toneladas": null,
+          "referencia_anual": 4.7
+        }
+      ],
+      "advertencias": [
+        "Hay meses sin dato. El total usa \u00fanicamente los meses observados.",
+        "La variaci\u00f3n requiere datos en ambos periodos para todos los meses."
+      ]
+    },
+    "recuperacion": {
+      "results": [
+        {
+          "chunk_id": "2d714fea6aca6b668cdb6c9a",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 2,
+          "section": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n302\nBIOLOG\u00cdA, ESTRUCTURA POBLACIONAL Y PESQUER\u00cdA DE POTA \nO CALAMAR GIGANTE (Dosidicus gigas) EN EL PER\u00da\nBIOLOGY, POPULATION STRUCTURE AND FISHERY OF JUMBO \nFLYING SQUID (Dosidicus gigas) IN PERU\nJorge Csirke1 Juan Arg\u00fcelles1 Ana Alegre1 Patricia Ay\u00f3n1\nMaril\u00fa Bouchon1 Gladis Castillo1 Ramiro Castillo1 Rosario Cisneros1\nRenato Guevara-Carrasco1 Luis Lau1 Luis Mari\u00e1tegui1 Carlos Salazar1\nRicardo Tafur1 Josymar Torrej\u00f3n1 Carmen Yamashiro1\n1 Instituto del Mar del Per\u00fa (IMARPE), Chucuito, Callao, Per\u00fa.\n Email: jorge.csirke@gmail.com\nRESUMEN\nCsirke J, Arg\u00fcelles J, Alegre A, Ay\u00f3n P, Bouchon M, Castillo G, Castillo R, Cisneros R, Guevara-Carrasco R, Lau \nL, Mari\u00e1tegui L, Salazar C, Tafur R, Torrej\u00f3n J, Yamashiro C. 2018. Biolog\u00eda, estructura poblacional y pesquer\u00eda de \npota o calamar gigante (Dosidicus gigas) en el Per\u00fa. Bol Inst Mar Per\u00fa. 33(2): 302-364.- El calamar gigante (Dosidicus \ngigas) se encuentra en gran abundancia a lo largo de toda la costa peruana desde 10 hasta m\u00e1s de 500 millas \nn\u00e1uticas de la costa. Realiza migraciones verticales de 0 a 1200 m de profundidad, con migraciones ontog\u00e9nicas \nregulares hacia la costa y mar adentro y migraciones latitudinales menos regulares de varios cientos de millas \nn\u00e1uticas. Es un predador muy agresivo con un amplio espectro alimentario, y en los \u00faltimos 14 a\u00f1os entre \nsus presas han",
+          "token_count": 500,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 4.605706255917485,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.01639344262295082,
+          "sin_respaldo": false
+        },
+        {
+          "chunk_id": "b29b38fa71359eeedd3f37ed",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 63,
+          "section": "Journal of the Marine Biological Association of the",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "2018. \nLineamientos para la adecuaci\u00f3n y desarrollo de una flota \nperuana especializada en la captura del calamar gigante \no pota Dosidicus gigas. Bol Inst Mar Per\u00fa. 33(2): 266-284.\nS\u00e1nchez G, Tomano S, Yamashiro C, Fujita R, Wakabayashi \nT, Sakai M, Umino T. 2016. Population genetics \nof the jumbo squid Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the northern Humboldt Current \nsystem based on mitochondrial and microsatellite DNA \nmarkers. Fisheries Research. 175: 1-9. (http://dx.doi.\norg/10.1016/j.fishres.2015.11.005)\nSandoval-Castellanos E, Uribe-Alcocer M, D\u00edaz-Jaimes \nP. 2007. Population genetic structure of jumbo squid \n(Dosidicus gigas) evaluated by RAPD analysis. Fisheries \nResearch. 83: 113\u2013118.\nSandoval-Castellanos E, Uribe-Alcocer M, D\u00edaz-Jaimes P. \n2009. Lack of genetic differentiation among size groups \nof jumbo squid (Dosidicus gigas). Ciencias Marinas. 35(4): \n419\u2013428.\nCsirke, Arg\u00fcelles, Alegre, Ay\u00f3n, Bouchon et al. \nBiolog\u00eda, estructura poblacional, pesquer\u00eda. D. gigas, Per\u00fa",
+          "token_count": 344,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 3.752334453006071,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.016129032258064516,
+          "sin_respaldo": false
+        },
+        {
+          "chunk_id": "1bbf55c4ad97986e3c9e999e",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 63,
+          "section": "Journal of the Marine Biological Association of the",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "Corriente del Per\u00fa. Revista Pesca. Lima, Per\u00fa, SetiembreOctubre. 18-20 pp.\nProduce. 2011. Reglamento del ordenamiento pesquero \ndel calamar gigante o pota (Dosidicus gigas). Decreto \nSupremo No 014-2011-PRODUCE. Diario Oficial El \nPeruano, 5 de octubre de 2011, Lima, Per\u00fa. 451118451120.\nPromperu. 2016. Informe Anual 2016, Desenvolvimiento del \ncomercio exterior pesquero en el Per\u00fa. Promperu.94p.\nhttp://www.siicex.gob.pe/siicex/resources/\nsectoresproductivos/2016_Desenvolvimiento_\nPesquero_Promperu.pdf\nPromperu. 2017. Informe Anual 2017, Desenvolvimiento \ndel \ncomercio \nexterior \npesquero \nen \nel \nPer\u00fa. \nPromperu.94p.http://www.siicex.gob.pe/siicex/\nresources/sectoresproductivos/Desenvolvimiento%20\nPesquero%20Acuicola%202017%20PromPeru.pdf\nRoper C F E, Sweeney M J, Nauen C E. 1984. FAO species \ncatalogue. Vol. 3. Cephalopods of the world. An \nannotated and illustrated catalogue of species of interest \nto fisheries. FAO Fishery Synopsis. 125: 277 p.\nRosas R. 2007. Descripci\u00f3n de la alimentaci\u00f3n del calamar \ngigante Dosidicus gigas d\u2019Orbignyi, 1835 en la costa \noccidental de la Pen\u00ednsula de Baja California. Tesis Para \noptar el grado de Maestro en Ciencias. La Paz, Baja \nCalifornia. 84 p.\nRosas-Luis R, Tafur-Jimenez R, Alegre-Norza A R, \nCastillo-Valderrama P R, Cornejo-Urbina R M, \nSalinas-Zavala C A, S\u00e1nchez P. 2011. Trophic \nrelationships between the jumbo",
+          "token_count": 500,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 3.321963921539496,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.015873015873015872,
+          "sin_respaldo": false
+        },
+        {
+          "chunk_id": "8cec729644e64f1692a1c05e",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 61,
+          "section": "Csirke J, Guevara-Carrasco R, C\u00e1rdenas G, \u00d1iqu\u00e9n M,",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "azzino \nB, Salinas C. 2006. Vertical and horizontal migrations by \nthe jumbo squid Dosidicus gigas revealed by electronic \ntagging. Marine Ecology Progress Series. 324: 1\u201317.\nGoicochea C, Morales-Bojo\u0301rquez E, Arg\u00fc\u0308 elles J, Araya \nM. 2018. Edad y crecimiento de juveniles del calamar \ngigante Dosidicus gigas (d\u2019Orbignyi, 1835), en el Oc\u00e9ano \nPacifico frente a Per\u00fa durante el verano del 2007. Bol Inst \nMar Per\u00fa. 33(2): 160-166.\nGuevara-Carrasco R, Yamashiro C, Mari\u00e1tegui L, \nArg\u00fcelles J. 2018. Aspectos de la ordenaci\u00f3n pesquera del \ncalamar gigante o pota (Dosidicus gigas) y la variabilidad \nclim\u00e1tica en el Per\u00fa. Bol Inst Mar Per\u00fa. 33(2): 285-301.\nIb\u00e1\u00f1ez C, Arancibia H, Cubillos L. 2008. Biases in \ndetermining the diet of jumbo squid Dosidicus gigas \n(d\u2019Orbigny 1835) (Cephalopoda: Ommastrephidae) off \nsouthern-central Chile (34\u00b0S\u201340\u00b0S). Helgol. Mar. Res. 62: \n331-338 (https://doi.org/10.1007/s10152-008-0120-0)\nIb\u00e1\u00f1ez C. 2010. Estructura poblacional y diversidad gen\u00e9tica \nde calamares con historias de vida contrastantes en el \nsistema de corrientes de Humboldt. Tesis para optar al \ngrado de Doctor en Ciencias con menci\u00f3n en Ecolog\u00eda y \nBiolog\u00eda Evolutiva. 130 p.\nIb\u00e1\u00f1ez \nC, \nCubillos \nL, \nTafur \nR, \nArg\u00fcelles \nJ, \nYamashiro C, Poulin E. 2011. Genetic diversity and \ndemographic history of Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in",
+          "token_count": 500,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 3.236305820507063,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.015625,
+          "sin_respaldo": false
+        },
+        {
+          "chunk_id": "255f4f6b70c376a0276ab44c",
+          "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+          "page_number": 60,
+          "section": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018",
+          "species": "Dosidicus gigas",
+          "document_type": "cientifico",
+          "validity": "no_aplica_documento_cientifico",
+          "validity_start": "",
+          "validity_end": "",
+          "source": "https://hdl.handle.net/20.500.12958/3239",
+          "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+          "content": "2018. Variabilidad espacial y temporal de paralarvas \nde cefal\u00f3podos (1980-2014) en el mar peruano. Bol Inst \nMar Per\u00fa. 33(2): 253-265.\nBarbet-Massin M, Jiguet F, Albert H C, Thuiller W. 2012. \nSelecting pseudo-absences for species distribution \nmodels: how, where and how many? Methods Ecol. \nEvol. 3: 85\u2013107. doi:10.1111/j.2041-210X.2011.00172.x\nBazzino G. 2001. An\u00e1lisis de los efectos ambientales sobre \nla distribuci\u00f3n y abundancia del calamar Illex argentinus \n(Cephalopoda, Ommastrephidae) en la Zona Com\u00fan de \nPesca Argentino-Uruguaya. Tesis para optar al grado \nde Mag\u00edster en Ciencias con Menci\u00f3n en Pesquer\u00edas. \nUniversidad de Concepci\u00f3n. Chile. 116 p.\nBenites C. 1985. Resultado de las investigaciones biol\u00f3gicopesqueras de la jibia Dosidicus gigas (d\u2019Orbigny, 1835) en \nel litoral peruano de julio 1983 a marzo 1984. En: \u00c1lvaro \nE. Tresierra Aguilar (Ed) Anales I Congreso Nacional de \nBiolog\u00eda Pesquera 28 de junio al 01 de julio 1984, TrujilloPer\u00fa. 10-16.\nBenites C, Valdivieso V. 1986. Resultados de la pesca \nexploratoria de 1978/80 y desembarque de cefal\u00f3podos \npel\u00e1gicos en el litoral peruano. Bol Inst Mar Per\u00fa. \n10(5): 139 p.\nBouchon M, Limache J, Ulloa D. 2018. Captura incidental \nde la pota (Dosidicus gigas) en la pesquer\u00eda de cerco \nperuana. Bol Inst Mar Per\u00fa. 33(2): 212-221.\nBoyle P R, Boletzky S V. 1996. Cep",
+          "token_count": 500,
+          "tokenizer": "cl100k_base",
+          "chunk_size": 500,
+          "retrieval_score": 3.1951122295124463,
+          "retrieval_method": "bm25",
+          "rrf_score": 0.015384615384615385,
+          "sin_respaldo": false
+        }
+      ],
+      "sin_respaldo": false,
+      "reason": null,
+      "query": "POTA"
+    },
+    "incertidumbres": [
+      "La especie fue indicada manualmente; no hubo clasificaci\u00f3n visual.",
+      "El intervalo del pron\u00f3stico es amplio."
+    ],
+    "errores": [],
+    "llamadas_herramientas": [
+      {
+        "nombre": "pronosticar_desembarque",
+        "argumentos": {
+          "especie": "POTA",
+          "mes": "2025-10",
+          "puerto": "DPA PAITA"
+        },
+        "estado": "ok",
+        "duracion_ms": 313.105
+      },
+      {
+        "nombre": "generar_reporte_monitoreo",
+        "argumentos": {
+          "inicio": "2025-10",
+          "fin": "2025-10",
+          "puerto": "DPA PAITA",
+          "especie": "POTA"
+        },
+        "estado": "ok",
+        "duracion_ms": 12.446
+      },
+      {
+        "nombre": "buscar_ficha_especie",
+        "argumentos": {
+          "especie": "POTA"
+        },
+        "estado": "ok",
+        "duracion_ms": 5.41
+      }
+    ],
+    "traza": [
+      {
+        "nodo": "clasificar_especie",
+        "estado": "omitida"
+      },
+      {
+        "nodo": "pronosticar_desembarque",
+        "estado": "ok",
+        "duracion_ms": 313.105
+      },
+      {
+        "nodo": "generar_reporte_monitoreo",
+        "estado": "ok",
+        "duracion_ms": 12.446
+      },
+      {
+        "nodo": "buscar_ficha_especie",
+        "estado": "ok",
+        "duracion_ms": 5.41
+      },
+      {
+        "nodo": "validar_incertidumbre",
+        "estado": "revision_requerida"
+      },
+      {
+        "nodo": "revision_especialista",
+        "estado": "aprobar"
+      }
+    ],
+    "revision": {
+      "estado": "aprobar",
+      "requerida": true,
+      "incertidumbres": [
+        "La especie fue indicada manualmente; no hubo clasificaci\u00f3n visual.",
+        "El intervalo del pron\u00f3stico es amplio."
+      ]
+    },
+    "rondas_revision": 1,
+    "decision": "aprobar",
+    "estado": "aprobado",
+    "informe": {
+      "especie": "POTA",
+      "origen_especie": "manual",
+      "puerto": "DPA PAITA",
+      "mes": "2025-10",
+      "vision": {
+        "estado": "omitida",
+        "advertencias": [
+          "No se proporcion\u00f3 una fotograf\u00eda."
+        ]
+      },
+      "pronostico": {
+        "especie": "POTA",
+        "mes": "2025-10",
+        "ubicacion": "Piura regional",
+        "puerto_consultado": "DPA PAITA",
+        "estado": "estimado",
+        "modelo": "RF",
+        "valor": 7815.938127229864,
+        "intervalo_80": [
+          500.4278754070849,
+          10453.011737791743
+        ],
+        "intervalo_90": [
+          48.28358357087803,
+          10453.011737791743
+        ],
+        "baseline": 1977.4966666666667,
+        "referencia_historica": {
+          "ubicacion": "Piura regional",
+          "observaciones": 3,
+          "promedio": 1977.4966666666667
+        },
+        "referencia_puerto": {
+          "ubicacion": "DPA PAITA",
+          "observaciones": 3,
+          "promedio": 252.71333333333337
+        },
+        "advertencias": [
+          "Proyecci\u00f3n experimental de un paso a escala regional; corte de datos 2026-07. Las consultas usan un archivo retrospectivo.",
+          "La mejora frente al baseline no qued\u00f3 demostrada en el test.",
+          "Estado regulatorio mensual sin confirmar.",
+          "El desembarque del mes previo supera el m\u00e1ximo del entrenamiento de la especie.",
+          "El puerto aporta una referencia hist\u00f3rica. La proyecci\u00f3n corresponde a Piura."
+        ]
+      },
+      "monitoreo": {
+        "filtros": {
+          "inicio": "2025-10",
+          "fin": "2025-10",
+          "puerto": "DPA PAITA",
+          "especie": "POTA"
+        },
+        "toneladas": null,
+        "referencia_anual": 4.7,
+        "variacion_pct": null,
+        "observaciones": [
+          {
+            "mes": "2025-10",
+            "toneladas": null,
+            "referencia_anual": 4.7
+          }
+        ],
+        "advertencias": [
+          "Hay meses sin dato. El total usa \u00fanicamente los meses observados.",
+          "La variaci\u00f3n requiere datos en ambos periodos para todos los meses."
+        ]
+      },
+      "evidencia": {
+        "results": [
+          {
+            "chunk_id": "2d714fea6aca6b668cdb6c9a",
+            "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+            "page_number": 2,
+            "section": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018",
+            "species": "Dosidicus gigas",
+            "document_type": "cientifico",
+            "validity": "no_aplica_documento_cientifico",
+            "validity_start": "",
+            "validity_end": "",
+            "source": "https://hdl.handle.net/20.500.12958/3239",
+            "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+            "content": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n302\nBIOLOG\u00cdA, ESTRUCTURA POBLACIONAL Y PESQUER\u00cdA DE POTA \nO CALAMAR GIGANTE (Dosidicus gigas) EN EL PER\u00da\nBIOLOGY, POPULATION STRUCTURE AND FISHERY OF JUMBO \nFLYING SQUID (Dosidicus gigas) IN PERU\nJorge Csirke1 Juan Arg\u00fcelles1 Ana Alegre1 Patricia Ay\u00f3n1\nMaril\u00fa Bouchon1 Gladis Castillo1 Ramiro Castillo1 Rosario Cisneros1\nRenato Guevara-Carrasco1 Luis Lau1 Luis Mari\u00e1tegui1 Carlos Salazar1\nRicardo Tafur1 Josymar Torrej\u00f3n1 Carmen Yamashiro1\n1 Instituto del Mar del Per\u00fa (IMARPE), Chucuito, Callao, Per\u00fa.\n Email: jorge.csirke@gmail.com\nRESUMEN\nCsirke J, Arg\u00fcelles J, Alegre A, Ay\u00f3n P, Bouchon M, Castillo G, Castillo R, Cisneros R, Guevara-Carrasco R, Lau \nL, Mari\u00e1tegui L, Salazar C, Tafur R, Torrej\u00f3n J, Yamashiro C. 2018. Biolog\u00eda, estructura poblacional y pesquer\u00eda de \npota o calamar gigante (Dosidicus gigas) en el Per\u00fa. Bol Inst Mar Per\u00fa. 33(2): 302-364.- El calamar gigante (Dosidicus \ngigas) se encuentra en gran abundancia a lo largo de toda la costa peruana desde 10 hasta m\u00e1s de 500 millas \nn\u00e1uticas de la costa. Realiza migraciones verticales de 0 a 1200 m de profundidad, con migraciones ontog\u00e9nicas \nregulares hacia la costa y mar adentro y migraciones latitudinales menos regulares de varios cientos de millas \nn\u00e1uticas. Es un predador muy agresivo con un amplio espectro alimentario, y en los \u00faltimos 14 a\u00f1os entre \nsus presas han",
+            "token_count": 500,
+            "tokenizer": "cl100k_base",
+            "chunk_size": 500,
+            "retrieval_score": 4.605706255917485,
+            "retrieval_method": "bm25",
+            "rrf_score": 0.01639344262295082,
+            "sin_respaldo": false
+          },
+          {
+            "chunk_id": "b29b38fa71359eeedd3f37ed",
+            "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+            "page_number": 63,
+            "section": "Journal of the Marine Biological Association of the",
+            "species": "Dosidicus gigas",
+            "document_type": "cientifico",
+            "validity": "no_aplica_documento_cientifico",
+            "validity_start": "",
+            "validity_end": "",
+            "source": "https://hdl.handle.net/20.500.12958/3239",
+            "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+            "content": "2018. \nLineamientos para la adecuaci\u00f3n y desarrollo de una flota \nperuana especializada en la captura del calamar gigante \no pota Dosidicus gigas. Bol Inst Mar Per\u00fa. 33(2): 266-284.\nS\u00e1nchez G, Tomano S, Yamashiro C, Fujita R, Wakabayashi \nT, Sakai M, Umino T. 2016. Population genetics \nof the jumbo squid Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the northern Humboldt Current \nsystem based on mitochondrial and microsatellite DNA \nmarkers. Fisheries Research. 175: 1-9. (http://dx.doi.\norg/10.1016/j.fishres.2015.11.005)\nSandoval-Castellanos E, Uribe-Alcocer M, D\u00edaz-Jaimes \nP. 2007. Population genetic structure of jumbo squid \n(Dosidicus gigas) evaluated by RAPD analysis. Fisheries \nResearch. 83: 113\u2013118.\nSandoval-Castellanos E, Uribe-Alcocer M, D\u00edaz-Jaimes P. \n2009. Lack of genetic differentiation among size groups \nof jumbo squid (Dosidicus gigas). Ciencias Marinas. 35(4): \n419\u2013428.\nCsirke, Arg\u00fcelles, Alegre, Ay\u00f3n, Bouchon et al. \nBiolog\u00eda, estructura poblacional, pesquer\u00eda. D. gigas, Per\u00fa",
+            "token_count": 344,
+            "tokenizer": "cl100k_base",
+            "chunk_size": 500,
+            "retrieval_score": 3.752334453006071,
+            "retrieval_method": "bm25",
+            "rrf_score": 0.016129032258064516,
+            "sin_respaldo": false
+          },
+          {
+            "chunk_id": "1bbf55c4ad97986e3c9e999e",
+            "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+            "page_number": 63,
+            "section": "Journal of the Marine Biological Association of the",
+            "species": "Dosidicus gigas",
+            "document_type": "cientifico",
+            "validity": "no_aplica_documento_cientifico",
+            "validity_start": "",
+            "validity_end": "",
+            "source": "https://hdl.handle.net/20.500.12958/3239",
+            "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+            "content": "Corriente del Per\u00fa. Revista Pesca. Lima, Per\u00fa, SetiembreOctubre. 18-20 pp.\nProduce. 2011. Reglamento del ordenamiento pesquero \ndel calamar gigante o pota (Dosidicus gigas). Decreto \nSupremo No 014-2011-PRODUCE. Diario Oficial El \nPeruano, 5 de octubre de 2011, Lima, Per\u00fa. 451118451120.\nPromperu. 2016. Informe Anual 2016, Desenvolvimiento del \ncomercio exterior pesquero en el Per\u00fa. Promperu.94p.\nhttp://www.siicex.gob.pe/siicex/resources/\nsectoresproductivos/2016_Desenvolvimiento_\nPesquero_Promperu.pdf\nPromperu. 2017. Informe Anual 2017, Desenvolvimiento \ndel \ncomercio \nexterior \npesquero \nen \nel \nPer\u00fa. \nPromperu.94p.http://www.siicex.gob.pe/siicex/\nresources/sectoresproductivos/Desenvolvimiento%20\nPesquero%20Acuicola%202017%20PromPeru.pdf\nRoper C F E, Sweeney M J, Nauen C E. 1984. FAO species \ncatalogue. Vol. 3. Cephalopods of the world. An \nannotated and illustrated catalogue of species of interest \nto fisheries. FAO Fishery Synopsis. 125: 277 p.\nRosas R. 2007. Descripci\u00f3n de la alimentaci\u00f3n del calamar \ngigante Dosidicus gigas d\u2019Orbignyi, 1835 en la costa \noccidental de la Pen\u00ednsula de Baja California. Tesis Para \noptar el grado de Maestro en Ciencias. La Paz, Baja \nCalifornia. 84 p.\nRosas-Luis R, Tafur-Jimenez R, Alegre-Norza A R, \nCastillo-Valderrama P R, Cornejo-Urbina R M, \nSalinas-Zavala C A, S\u00e1nchez P. 2011. Trophic \nrelationships between the jumbo",
+            "token_count": 500,
+            "tokenizer": "cl100k_base",
+            "chunk_size": 500,
+            "retrieval_score": 3.321963921539496,
+            "retrieval_method": "bm25",
+            "rrf_score": 0.015873015873015872,
+            "sin_respaldo": false
+          },
+          {
+            "chunk_id": "8cec729644e64f1692a1c05e",
+            "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+            "page_number": 61,
+            "section": "Csirke J, Guevara-Carrasco R, C\u00e1rdenas G, \u00d1iqu\u00e9n M,",
+            "species": "Dosidicus gigas",
+            "document_type": "cientifico",
+            "validity": "no_aplica_documento_cientifico",
+            "validity_start": "",
+            "validity_end": "",
+            "source": "https://hdl.handle.net/20.500.12958/3239",
+            "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+            "content": "azzino \nB, Salinas C. 2006. Vertical and horizontal migrations by \nthe jumbo squid Dosidicus gigas revealed by electronic \ntagging. Marine Ecology Progress Series. 324: 1\u201317.\nGoicochea C, Morales-Bojo\u0301rquez E, Arg\u00fc\u0308 elles J, Araya \nM. 2018. Edad y crecimiento de juveniles del calamar \ngigante Dosidicus gigas (d\u2019Orbignyi, 1835), en el Oc\u00e9ano \nPacifico frente a Per\u00fa durante el verano del 2007. Bol Inst \nMar Per\u00fa. 33(2): 160-166.\nGuevara-Carrasco R, Yamashiro C, Mari\u00e1tegui L, \nArg\u00fcelles J. 2018. Aspectos de la ordenaci\u00f3n pesquera del \ncalamar gigante o pota (Dosidicus gigas) y la variabilidad \nclim\u00e1tica en el Per\u00fa. Bol Inst Mar Per\u00fa. 33(2): 285-301.\nIb\u00e1\u00f1ez C, Arancibia H, Cubillos L. 2008. Biases in \ndetermining the diet of jumbo squid Dosidicus gigas \n(d\u2019Orbigny 1835) (Cephalopoda: Ommastrephidae) off \nsouthern-central Chile (34\u00b0S\u201340\u00b0S). Helgol. Mar. Res. 62: \n331-338 (https://doi.org/10.1007/s10152-008-0120-0)\nIb\u00e1\u00f1ez C. 2010. Estructura poblacional y diversidad gen\u00e9tica \nde calamares con historias de vida contrastantes en el \nsistema de corrientes de Humboldt. Tesis para optar al \ngrado de Doctor en Ciencias con menci\u00f3n en Ecolog\u00eda y \nBiolog\u00eda Evolutiva. 130 p.\nIb\u00e1\u00f1ez \nC, \nCubillos \nL, \nTafur \nR, \nArg\u00fcelles \nJ, \nYamashiro C, Poulin E. 2011. Genetic diversity and \ndemographic history of Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in",
+            "token_count": 500,
+            "tokenizer": "cl100k_base",
+            "chunk_size": 500,
+            "retrieval_score": 3.236305820507063,
+            "retrieval_method": "bm25",
+            "rrf_score": 0.015625,
+            "sin_respaldo": false
+          },
+          {
+            "chunk_id": "255f4f6b70c376a0276ab44c",
+            "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+            "page_number": 60,
+            "section": "Bol Inst Mar Per\u00fa / Vol 33 / No 2/ Julio-Diciembre 2018",
+            "species": "Dosidicus gigas",
+            "document_type": "cientifico",
+            "validity": "no_aplica_documento_cientifico",
+            "validity_start": "",
+            "validity_end": "",
+            "source": "https://hdl.handle.net/20.500.12958/3239",
+            "document_title": "Biolog\u00eda estructura poblacional y pesquer\u00eda de pota o calamar gigante Dosidicus gigas en el Per\u00fa",
+            "content": "2018. Variabilidad espacial y temporal de paralarvas \nde cefal\u00f3podos (1980-2014) en el mar peruano. Bol Inst \nMar Per\u00fa. 33(2): 253-265.\nBarbet-Massin M, Jiguet F, Albert H C, Thuiller W. 2012. \nSelecting pseudo-absences for species distribution \nmodels: how, where and how many? Methods Ecol. \nEvol. 3: 85\u2013107. doi:10.1111/j.2041-210X.2011.00172.x\nBazzino G. 2001. An\u00e1lisis de los efectos ambientales sobre \nla distribuci\u00f3n y abundancia del calamar Illex argentinus \n(Cephalopoda, Ommastrephidae) en la Zona Com\u00fan de \nPesca Argentino-Uruguaya. Tesis para optar al grado \nde Mag\u00edster en Ciencias con Menci\u00f3n en Pesquer\u00edas. \nUniversidad de Concepci\u00f3n. Chile. 116 p.\nBenites C. 1985. Resultado de las investigaciones biol\u00f3gicopesqueras de la jibia Dosidicus gigas (d\u2019Orbigny, 1835) en \nel litoral peruano de julio 1983 a marzo 1984. En: \u00c1lvaro \nE. Tresierra Aguilar (Ed) Anales I Congreso Nacional de \nBiolog\u00eda Pesquera 28 de junio al 01 de julio 1984, TrujilloPer\u00fa. 10-16.\nBenites C, Valdivieso V. 1986. Resultados de la pesca \nexploratoria de 1978/80 y desembarque de cefal\u00f3podos \npel\u00e1gicos en el litoral peruano. Bol Inst Mar Per\u00fa. \n10(5): 139 p.\nBouchon M, Limache J, Ulloa D. 2018. Captura incidental \nde la pota (Dosidicus gigas) en la pesquer\u00eda de cerco \nperuana. Bol Inst Mar Per\u00fa. 33(2): 212-221.\nBoyle P R, Boletzky S V. 1996. Cep",
+            "token_count": 500,
+            "tokenizer": "cl100k_base",
+            "chunk_size": 500,
+            "retrieval_score": 3.1951122295124463,
+            "retrieval_method": "bm25",
+            "rrf_score": 0.015384615384615385,
+            "sin_respaldo": false
+          }
+        ],
+        "sin_respaldo": false,
+        "reason": null,
+        "query": "POTA"
+      },
+      "incertidumbres": [
+        "La especie fue indicada manualmente; no hubo clasificaci\u00f3n visual.",
+        "El intervalo del pron\u00f3stico es amplio."
+      ],
+      "decision_humana": "aprobar",
+      "llamadas_herramientas": [
+        {
+          "nombre": "pronosticar_desembarque",
+          "argumentos": {
+            "especie": "POTA",
+            "mes": "2025-10",
+            "puerto": "DPA PAITA"
+          },
+          "estado": "ok",
+          "duracion_ms": 313.105
+        },
+        {
+          "nombre": "generar_reporte_monitoreo",
+          "argumentos": {
+            "inicio": "2025-10",
+            "fin": "2025-10",
+            "puerto": "DPA PAITA",
+            "especie": "POTA"
+          },
+          "estado": "ok",
+          "duracion_ms": 12.446
+        },
+        {
+          "nombre": "buscar_ficha_especie",
+          "argumentos": {
+            "especie": "POTA"
+          },
+          "estado": "ok",
+          "duracion_ms": 5.41
+        }
+      ],
+      "traza": [
+        {
+          "nodo": "clasificar_especie",
+          "estado": "omitida"
+        },
+        {
+          "nodo": "pronosticar_desembarque",
+          "estado": "ok",
+          "duracion_ms": 313.105
+        },
+        {
+          "nodo": "generar_reporte_monitoreo",
+          "estado": "ok",
+          "duracion_ms": 12.446
+        },
+        {
+          "nodo": "buscar_ficha_especie",
+          "estado": "ok",
+          "duracion_ms": 5.41
+        },
+        {
+          "nodo": "validar_incertidumbre",
+          "estado": "revision_requerida"
+        },
+        {
+          "nodo": "revision_especialista",
+          "estado": "aprobar"
+        }
+      ],
+      "errores": []
+    }
+  },
+  "provenance": {
+    "raw_csv_dvc_md5": "7ada7591fd434855db3673f9d70299ef",
+    "processed_parquet_sha256": "037873bdd38dcc2d287a49ae4fda7946e319bb051a1a9ecbd405ecfb87f993cb",
+    "ml_model_sha256": "a65c4ded39fef3dcc8986e46cc6b1bb2e7b0791e6011e60375aad12aa886ea60",
+    "corpus_path": "data\\corpus_chunks\\chunks_500.jsonl"
+  }
+}

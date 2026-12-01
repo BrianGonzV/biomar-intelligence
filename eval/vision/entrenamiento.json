@@ -1,0 +1,465 @@
+{
+  "dataset": {
+    "metadata_rows": 376,
+    "valid_images": 376,
+    "eligible_for_modeling": 358,
+    "excluded_license_or_terms": 11,
+    "excluded_duplicate_label_conflicts": 4,
+    "excluded_exact_duplicates": 3,
+    "owner_curated_labels": 372,
+    "pending_conflict_labels": 4,
+    "split_counts": {
+      "train": 214,
+      "test": 72,
+      "validation": 72
+    },
+    "image_root_reproducibility": "Local files; no DVC remote configured."
+  },
+  "selection_basis": "Macro-F1 en validacion; el test se reserva para evaluacion final y no selecciona el modelo.",
+  "selected_model": {
+    "model_id": "resnet18-frozen-0c417c06b4cf",
+    "checkpoint_sha256": "5443405640c3bb74470a2eb1e2d92f3e1fb059a7148c30dad1843acdc28e9665",
+    "dataset_sha256": "0c417c06b4cf42064f6310af4f3dd41bad94cf1a8e9484d2079473c5809b59e7",
+    "method": "frozen ImageNet ResNet18 embeddings + balanced logistic regression",
+    "validation_macro_f1": 0.8234354088012624,
+    "temperature": 1.3821141240029216,
+    "threshold": 0.7225787898335284,
+    "test": {
+      "model_id": "resnet18-frozen-0c417c06b4cf",
+      "architecture": "resnet18",
+      "checkpoint_sha256": "f63817bf54a5c3683e3a55dc44b6ce891dbcdc8f08a8ed51471a0eab63953888",
+      "temperature": 1.3821141240029216,
+      "threshold": 0.7225787898335284,
+      "n_test": 72,
+      "metrics": {
+        "n": 72,
+        "clases": [
+          "CONCHA_DE_ABANICO",
+          "JUREL",
+          "MERLUZA",
+          "POTA"
+        ],
+        "accuracy": 0.9166666666666666,
+        "macro_f1": 0.8235779264450815,
+        "precision_macro": 0.8361413043478261,
+        "recall_por_especie": [
+          0.972972972972973,
+          0.6,
+          0.7,
+          1.0
+        ],
+        "classification_report": {
+          "CONCHA_DE_ABANICO": {
+            "precision": 1.0,
+            "recall": 0.972972972972973,
+            "f1-score": 0.9863013698630136,
+            "support": 37.0
+          },
+          "JUREL": {
+            "precision": 0.6,
+            "recall": 0.6,
+            "f1-score": 0.6,
+            "support": 5.0
+          },
+          "MERLUZA": {
+            "precision": 0.875,
+            "recall": 0.7,
+            "f1-score": 0.7777777777777778,
+            "support": 10.0
+          },
+          "POTA": {
+            "precision": 0.8695652173913043,
+            "recall": 1.0,
+            "f1-score": 0.9302325581395349,
+            "support": 20.0
+          },
+          "accuracy": 0.9166666666666666,
+          "macro avg": {
+            "precision": 0.8361413043478261,
+            "recall": 0.8182432432432432,
+            "f1-score": 0.8235779264450815,
+            "support": 72.0
+          },
+          "weighted avg": {
+            "precision": 0.9186292270531402,
+            "recall": 0.9166666666666666,
+            "f1-score": 0.914938605909722,
+            "support": 72.0
+          }
+        },
+        "matriz_confusion": [
+          [
+            36,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            2
+          ],
+          [
+            0,
+            2,
+            7,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            20
+          ]
+        ],
+        "macro_f1_bootstrap_ic95": [
+          0.6596027606092763,
+          0.9817754026171533
+        ],
+        "bootstrap_unit": "group_id",
+        "por_angle": {
+          "unknown": {
+            "n": 72,
+            "accuracy": 0.9166666666666666,
+            "macro_f1": 0.8235779264450815
+          }
+        },
+        "por_lighting": {
+          "unknown": {
+            "n": 72,
+            "accuracy": 0.9166666666666666,
+            "macro_f1": 0.8235779264450815
+          }
+        },
+        "ece_10_bins": 0.08006991171960737,
+        "cobertura_riesgo": [
+          {
+            "umbral": 0.0,
+            "cobertura": 1.0,
+            "riesgo_error": 0.08333333333333333,
+            "n_aceptadas": 72
+          },
+          {
+            "umbral": 0.05,
+            "cobertura": 1.0,
+            "riesgo_error": 0.08333333333333333,
+            "n_aceptadas": 72
+          },
+          {
+            "umbral": 0.1,
+            "cobertura": 1.0,
+            "riesgo_error": 0.08333333333333333,
+            "n_aceptadas": 72
+          },
+          {
+            "umbral": 0.15000000000000002,
+            "cobertura": 1.0,
+            "riesgo_error": 0.08333333333333333,
+            "n_aceptadas": 72
+          },
+          {
+            "umbral": 0.2,
+            "cobertura": 1.0,
+            "riesgo_error": 0.08333333333333333,
+            "n_aceptadas": 72
+          },
+          {
+            "umbral": 0.25,
+            "cobertura": 1.0,
+            "riesgo_error": 0.08333333333333333,
+            "n_aceptadas": 72
+          },
+          {
+            "umbral": 0.30000000000000004,
+            "cobertura": 1.0,
+            "riesgo_error": 0.08333333333333333,
+            "n_aceptadas": 72
+          },
+          {
+            "umbral": 0.35000000000000003,
+            "cobertura": 0.9861111111111112,
+            "riesgo_error": 0.07042253521126761,
+            "n_aceptadas": 71
+          },
+          {
+            "umbral": 0.4,
+            "cobertura": 0.9861111111111112,
+            "riesgo_error": 0.07042253521126761,
+            "n_aceptadas": 71
+          },
+          {
+            "umbral": 0.45,
+            "cobertura": 0.9722222222222222,
+            "riesgo_error": 0.07142857142857142,
+            "n_aceptadas": 70
+          },
+          {
+            "umbral": 0.5,
+            "cobertura": 0.9583333333333334,
+            "riesgo_error": 0.07246376811594203,
+            "n_aceptadas": 69
+          },
+          {
+            "umbral": 0.55,
+            "cobertura": 0.9583333333333334,
+            "riesgo_error": 0.07246376811594203,
+            "n_aceptadas": 69
+          },
+          {
+            "umbral": 0.6000000000000001,
+            "cobertura": 0.9027777777777778,
+            "riesgo_error": 0.046153846153846156,
+            "n_aceptadas": 65
+          },
+          {
+            "umbral": 0.65,
+            "cobertura": 0.8611111111111112,
+            "riesgo_error": 0.03225806451612903,
+            "n_aceptadas": 62
+          },
+          {
+            "umbral": 0.7000000000000001,
+            "cobertura": 0.8472222222222222,
+            "riesgo_error": 0.03278688524590164,
+            "n_aceptadas": 61
+          },
+          {
+            "umbral": 0.75,
+            "cobertura": 0.8194444444444444,
+            "riesgo_error": 0.0,
+            "n_aceptadas": 59
+          },
+          {
+            "umbral": 0.8,
+            "cobertura": 0.8194444444444444,
+            "riesgo_error": 0.0,
+            "n_aceptadas": 59
+          },
+          {
+            "umbral": 0.8500000000000001,
+            "cobertura": 0.7916666666666666,
+            "riesgo_error": 0.0,
+            "n_aceptadas": 57
+          },
+          {
+            "umbral": 0.9,
+            "cobertura": 0.7222222222222222,
+            "riesgo_error": 0.0,
+            "n_aceptadas": 52
+          },
+          {
+            "umbral": 0.9500000000000001,
+            "cobertura": 0.5833333333333334,
+            "riesgo_error": 0.0,
+            "n_aceptadas": 42
+          },
+          {
+            "umbral": 1.0,
+            "cobertura": 0.0,
+            "riesgo_error": null,
+            "n_aceptadas": 0
+          }
+        ],
+        "fiabilidad_10_bins": [
+          {
+            "bin_inicio": 0.30000000000000004,
+            "bin_fin": 0.4,
+            "n": 1,
+            "confianza_media": 0.3156331049665147,
+            "accuracy": 0.0
+          },
+          {
+            "bin_inicio": 0.4,
+            "bin_fin": 0.5,
+            "n": 2,
+            "confianza_media": 0.4602985196850359,
+            "accuracy": 1.0
+          },
+          {
+            "bin_inicio": 0.5,
+            "bin_fin": 0.6000000000000001,
+            "n": 4,
+            "confianza_media": 0.5660311368752706,
+            "accuracy": 0.5
+          },
+          {
+            "bin_inicio": 0.6000000000000001,
+            "bin_fin": 0.7000000000000001,
+            "n": 4,
+            "confianza_media": 0.6331800615071973,
+            "accuracy": 0.75
+          },
+          {
+            "bin_inicio": 0.7000000000000001,
+            "bin_fin": 0.8,
+            "n": 2,
+            "confianza_media": 0.7151276550445209,
+            "accuracy": 0.0
+          },
+          {
+            "bin_inicio": 0.8,
+            "bin_fin": 0.9,
+            "n": 7,
+            "confianza_media": 0.867905041865354,
+            "accuracy": 1.0
+          },
+          {
+            "bin_inicio": 0.9,
+            "bin_fin": 1.0,
+            "n": 52,
+            "confianza_media": 0.9753139757747802,
+            "accuracy": 1.0
+          }
+        ],
+        "rechazo": {
+          "umbral": 0.7225787898335284,
+          "cobertura": 0.8194444444444444,
+          "n_aceptadas": 59,
+          "n_rechazadas": 13,
+          "riesgo_error_aceptadas": 0.0
+        }
+      }
+    },
+    "threshold_selection": {
+      "risk_maximum": 0.05,
+      "minimum_coverage": 0.5,
+      "threshold": 0.7225787898335284,
+      "validation_n": 72,
+      "accepted": 62,
+      "rejected": 10,
+      "coverage": 0.8611111111111112,
+      "observed_error_risk": 0.04838709677419355,
+      "selected_from": "validation only",
+      "approval": "user-selected experimental criterion; not specialist approval"
+    }
+  },
+  "transfer_learning_candidate": {
+    "model_id": "resnet18-0c417c06b4cf",
+    "validation_macro_f1": 0.5799779371207943,
+    "test_macro_f1": 0.6005442176870748,
+    "test_accuracy": 0.8333333333333334,
+    "recall_by_class": {
+      "CONCHA_DE_ABANICO": 0.972972972972973,
+      "JUREL": 0.0,
+      "MERLUZA": 0.5,
+      "POTA": 0.95
+    },
+    "report": "transfer_learning.json"
+  },
+  "baselines": {
+    "majority": {
+      "modelo": "mayoritario",
+      "clase": "CONCHA_DE_ABANICO",
+      "n_test": 72,
+      "accuracy": 0.5138888888888888,
+      "macro_f1": 0.16972477064220184,
+      "limitacion": "baseline; métrica de test descriptiva, no entrenamiento",
+      "validation": {
+        "n_validation": 72,
+        "accuracy": 0.5277777777777778,
+        "macro_f1": 0.17272727272727273
+      }
+    },
+    "frozen_imagenet_embeddings": {
+      "modelo": "resnet18_embeddings_logistic_regression",
+      "n_train": 214,
+      "n_test": 72,
+      "accuracy": 0.9166666666666666,
+      "macro_f1": 0.8235779264450815,
+      "predicciones": [
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "MERLUZA",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "CONCHA_DE_ABANICO",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "POTA",
+        "MERLUZA",
+        "POTA",
+        "MERLUZA",
+        "MERLUZA",
+        "MERLUZA",
+        "MERLUZA",
+        "MERLUZA",
+        "MERLUZA",
+        "JUREL",
+        "JUREL",
+        "JUREL",
+        "JUREL",
+        "POTA",
+        "POTA",
+        "JUREL"
+      ],
+      "validation": {
+        "n_validation": 72,
+        "accuracy": 0.9027777777777778,
+        "macro_f1": 0.8234354088012624,
+        "classes": [
+          "CONCHA_DE_ABANICO",
+          "JUREL",
+          "MERLUZA",
+          "POTA"
+        ]
+      }
+    }
+  },
+  "limitations": [
+    "Etiquetas curadas por el responsable del proyecto; sin revision taxonomica independiente ni doble anotacion.",
+    "El conjunto y el test son pequenos y seleccionados; las metricas no prueban generalizacion en campo.",
+    "El test de jurel es pequeno; interpretar su recall con cautela.",
+    "NO_IDENTIFICABLE sigue siendo abstencion, no una clase entrenada.",
+    "No hay remote DVC para reconstruir las imagenes en otros clones.",
+    "El umbral 5% es provisional para el prototipo y fue elegido por el usuario; requiere validacion taxonomica y externa antes de uso operativo."
+  ]
+}

@@ -1,0 +1,2691 @@
+{
+  "corpus": {
+    "chunks_path": "data/corpus_chunks/chunks_500.jsonl",
+    "chunks_sha256": "0fd0198702ee44a017ce79ba0a48d2321f5a0ae83de97c9774343b4ac5bec867",
+    "n_chunks": 350
+  },
+  "questions": {
+    "path": "eval/rag_eval.csv",
+    "sha256": "818ff09d7f8daa391873f8be1308251d9080f84b42b2a1724ce8373cc62f91bf",
+    "n": 20
+  },
+  "k": 5,
+  "bm25": {
+    "n": 20,
+    "n_labeled": 11,
+    "ranking_metrics": {
+      "hit@5": 1.0,
+      "recall@5": 1.0,
+      "mrr": 0.8136363636363636,
+      "ndcg@5": 0.8589508289890356
+    },
+    "rows": [
+      {
+        "question_id": "Q01",
+        "retrieved_chunk_ids": [
+          "aacb7e5e9f8f09ca75738f0e",
+          "c86267b92a8d672d2a743bc0",
+          "6a738856b1e95ba288d85fdf",
+          "0d541eedc49319e60bc2628d",
+          "b9718616e4ad1829e2c8ab4e"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 0.25,
+        "ndcg@5": 0.43067655807339306
+      },
+      {
+        "question_id": "Q02",
+        "retrieved_chunk_ids": [
+          "0d541eedc49319e60bc2628d",
+          "c4f1c86f3afe63a14afe1685",
+          "f4149f6de2c48d800489ee47",
+          "a687706c76223040f6e797a3",
+          "40d74d6451b02e4848fa0148"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      {
+        "question_id": "Q03",
+        "retrieved_chunk_ids": [
+          "777a541010972a7f73de7d54",
+          "2d714fea6aca6b668cdb6c9a",
+          "a41d7cc8fa392836b7f17bf3",
+          "d3b72c3019a4500dd4c1c0f6",
+          "16fe981ddd75977189a7066d"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 0.5,
+        "ndcg@5": 0.6309297535714575
+      },
+      {
+        "question_id": "Q04",
+        "retrieved_chunk_ids": [
+          "2d714fea6aca6b668cdb6c9a",
+          "d4ee9eede1e5bea11127eeab",
+          "777a541010972a7f73de7d54",
+          "a41d7cc8fa392836b7f17bf3",
+          "bd96c158bca020bb11ff674b"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      {
+        "question_id": "Q05",
+        "retrieved_chunk_ids": [
+          "6a738856b1e95ba288d85fdf",
+          "d5a558c09c3d432652c31cf7",
+          "e55751a4111953715e54b8a5",
+          "ee996ed35fd1992fd8dc6336",
+          "ab8388893b1d93961109ee1c"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      {
+        "question_id": "Q06",
+        "retrieved_chunk_ids": [
+          "593d4852b48e9eee25623023",
+          "e3fa344cac80605a800628da",
+          "ab8388893b1d93961109ee1c",
+          "6a738856b1e95ba288d85fdf",
+          "a6b69719547e70887afdccbc"
+        ],
+        "n_relevant": 0
+      },
+      {
+        "question_id": "Q07",
+        "retrieved_chunk_ids": [
+          "6e3e9ef60c70b26e1002d509",
+          "255f4f6b70c376a0276ab44c",
+          "8cec729644e64f1692a1c05e",
+          "9e68bf202d59baa69b275e9d",
+          "ecaf9f4bdee73fcdc00a87fb"
+        ],
+        "n_relevant": 0
+      },
+      {
+        "question_id": "Q08",
+        "retrieved_chunk_ids": [
+          "683ffd7a9366ee7e5b549e16",
+          "ca16de8129e7b940dda86e3b",
+          "f15d0677b678657268922db1",
+          "f04bffd445f625bc1d6d826c",
+          "6e3e9ef60c70b26e1002d509"
+        ],
+        "n_relevant": 0
+      },
+      {
+        "question_id": "Q09",
+        "retrieved_chunk_ids": [
+          "19d7b7dc533bd76d7c50f46f",
+          "a41d7cc8fa392836b7f17bf3",
+          "488605abe25dbf8e76d7e420",
+          "2aa91378fbb8c90b4b3c438d",
+          "2d714fea6aca6b668cdb6c9a"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 0.2,
+        "ndcg@5": 0.38685280723454163
+      },
+      {
+        "question_id": "Q10",
+        "retrieved_chunk_ids": [
+          "6a738856b1e95ba288d85fdf",
+          "19d7b7dc533bd76d7c50f46f",
+          "2af80a4183d073ef7eeda6e0",
+          "5e553f5c532b91870222b924",
+          "f4149f6de2c48d800489ee47"
+        ],
+        "n_relevant": 0
+      },
+      {
+        "question_id": "Q11",
+        "retrieved_chunk_ids": [
+          "0d541eedc49319e60bc2628d",
+          "f4149f6de2c48d800489ee47",
+          "2726f639e1d6a9c0e3e5de85",
+          "19d7b7dc533bd76d7c50f46f",
+          "6a738856b1e95ba288d85fdf"
+        ],
+        "n_relevant": 0
+      },
+      {
+        "question_id": "Q12",
+        "retrieved_chunk_ids": [
+          "0d541eedc49319e60bc2628d",
+          "40d74d6451b02e4848fa0148",
+          "c4f1c86f3afe63a14afe1685",
+          "f4149f6de2c48d800489ee47",
+          "a687706c76223040f6e797a3"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      {
+        "question_id": "Q13",
+        "retrieved_chunk_ids": [
+          "8598a9654447089ee82de5ff",
+          "a595917fea685e6e726dbe19",
+          "ca16de8129e7b940dda86e3b",
+          "19d7b7dc533bd76d7c50f46f",
+          "06b2cca2a8ee4a6eaff3474e"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      {
+        "question_id": "Q14",
+        "retrieved_chunk_ids": [
+          "5a972341c82d0268ad703799",
+          "ca16de8129e7b940dda86e3b",
+          "8598a9654447089ee82de5ff",
+          "b9718616e4ad1829e2c8ab4e",
+          "d26dbc6f0c4b7c004f55629f"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      {
+        "question_id": "Q15",
+        "retrieved_chunk_ids": [
+          "a595917fea685e6e726dbe19",
+          "b9718616e4ad1829e2c8ab4e",
+          "593d4852b48e9eee25623023",
+          "ca16de8129e7b940dda86e3b",
+          "8598a9654447089ee82de5ff"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      {
+        "question_id": "Q16",
+        "retrieved_chunk_ids": [
+          "a595917fea685e6e726dbe19",
+          "ecaf9f4bdee73fcdc00a87fb",
+          "34ae21902d90080543eaa752",
+          "66933e17f6a3653c64c9e9c3",
+          "57fe10d5e38be0bc53b619c9"
+        ],
+        "n_relevant": 1,
+        "hit@5": 1,
+        "recall@5": 1.0,
+        "mrr": 1.0,
+        "ndcg@5": 1.0
+      },
+      {
+        "question_id": "Q17",
+        "retrieved_chunk_ids": [
+          "3ce1f921c20ba3749fd628a6",
+          "50e43a2b9b56741bc7979c6a",
+          "128bf8fbc6e64bd74839b7ae",
+          "2eb8d4bad13a36ac751da7e1",
+          "f99cba67d054c7974d6f9b17"
+        ],
+        "n_relevant": 0
+      },
+      {
+        "question_id": "Q18",
+        "retrieved_chunk_ids": [
+          "6a738856b1e95ba288d85fdf",
+          "ee996ed35fd1992fd8dc6336",
+          "e55751a4111953715e54b8a5",
+          "2af80a4183d073ef7eeda6e0",
+          "0d533e9f25bf54a189ea34cf"
+        ],
+        "n_relevant": 0
+      },
+      {
+        "question_id": "Q19",
+        "retrieved_chunk_ids": [
+          "d4ee9eede1e5bea11127eeab",
+          "6588ba94c31d94f8e0d6093d",
+          "2eb8d4bad13a36ac751da7e1",
+          "40e4fb612f95bb90b3e06298",
+          "683ffd7a9366ee7e5b549e16"
+        ],
+        "n_relevant": 0
+      },
+      {
+        "question_id": "Q20",
+        "retrieved_chunk_ids": [
+          "b29b38fa71359eeedd3f37ed",
+          "255f4f6b70c376a0276ab44c",
+          "a41d7cc8fa392836b7f17bf3",
+          "9e68bf202d59baa69b275e9d",
+          "f689a3389182ede6d6b50781"
+        ],
+        "n_relevant": 0
+      }
+    ],
+    "warning": "Solo interpretable si las etiquetas de chunks fueron verificadas."
+  },
+  "dense": {
+    "bge-m3": {
+      "model": "BAAI/bge-m3",
+      "index_path": "data/vectorstore/bge-m3",
+      "collection": "biomar_rag_0fd0198702ee",
+      "indexing_seconds": 265.24895840000136,
+      "ranking": {
+        "n": 20,
+        "n_labeled": 11,
+        "ranking_metrics": {
+          "hit@5": 0.45454545454545453,
+          "recall@5": 0.45454545454545453,
+          "mrr": 0.27575757575757576,
+          "ndcg@5": 0.3197984146187272
+        },
+        "rows": [
+          {
+            "question_id": "Q01",
+            "retrieved_chunk_ids": [
+              "2af80a4183d073ef7eeda6e0",
+              "0d541eedc49319e60bc2628d",
+              "dfef0cd161bb7346493f9dd8",
+              "0d533e9f25bf54a189ea34cf",
+              "aacb7e5e9f8f09ca75738f0e"
+            ],
+            "n_relevant": 1,
+            "hit@5": 1,
+            "recall@5": 1.0,
+            "mrr": 0.5,
+            "ndcg@5": 0.6309297535714575
+          },
+          {
+            "question_id": "Q02",
+            "retrieved_chunk_ids": [
+              "0d541eedc49319e60bc2628d",
+              "4cf6351e3c0118373522174c",
+              "5b64d863f84a99c0bed4d0b1",
+              "1a708844ebcc4b165014f82c",
+              "b65291b9fb296e6606288683"
+            ],
+            "n_relevant": 1,
+            "hit@5": 1,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          {
+            "question_id": "Q03",
+            "retrieved_chunk_ids": [
+              "3a74dae28e7e2509f82ed906",
+              "c95a21b783e7c60bce29e20e",
+              "b65291b9fb296e6606288683",
+              "aacb7e5e9f8f09ca75738f0e",
+              "0583ab381e8b401367beed69"
+            ],
+            "n_relevant": 1,
+            "hit@5": 0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          {
+            "question_id": "Q04",
+            "retrieved_chunk_ids": [
+              "426b0e0d3dea73668fcfa757",
+              "0e59a7b7a6b3152b7ecca374",
+              "706c6f6adeed5dfea039ea3f",
+              "b333d2aed73911bf51ec7c31",
+              "57fe10d5e38be0bc53b619c9"
+            ],
+            "n_relevant": 1,
+            "hit@5": 0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          {
+            "question_id": "Q05",
+            "retrieved_chunk_ids": [
+              "0d533e9f25bf54a189ea34cf",
+              "2af80a4183d073ef7eeda6e0",
+              "aacb7e5e9f8f09ca75738f0e",
+              "4df21cf0e90b92dd6fe706e2",
+              "4d9b3396d6eeea1504b58cda"
+            ],
+            "n_relevant": 1,
+            "hit@5": 0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          {
+            "question_id": "Q06",
+            "retrieved_chunk_ids": [
+              "0d533e9f25bf54a189ea34cf",
+              "2af80a4183d073ef7eeda6e0",
+              "4d9b3396d6eeea1504b58cda",
+              "4df21cf0e90b92dd6fe706e2",
+              "f59d4172f101f8b4536cf741"
+            ],
+            "n_relevant": 0
+          },
+          {
+            "question_id": "Q07",
+            "retrieved_chunk_ids": [
+              "c95a21b783e7c60bce29e20e",
+              "bd4fe3022ec43ad47f61068f",
+              "c074cbf8d4552352a8426b84",
+              "10711c4fb3ff7265cb33834d",
+              "4d9b3396d6eeea1504b58cda"
+            ],
+            "n_relevant": 0
+          },
+          {
+            "question_id": "Q08",
+            "retrieved_chunk_ids": [
+              "03aafc451bff3bcc0a550f5e",
+              "c48cd352b1e4bc4c5ea2441a",
+              "0d533e9f25bf54a189ea34cf",
+              "cbca2869ebd14599fe10e2d6",
+              "4d9b3396d6eeea1504b58cda"
+            ],
+            "n_relevant": 0
+          },
+          {
+            "question_id": "Q09",
+            "retrieved_chunk_ids": [
+              "c074cbf8d4552352a8426b84",
+              "c95a21b783e7c60bce29e20e",
+              "b65291b9fb296e6606288683",
+              "3a74dae28e7e2509f82ed906",
+              "2d714fea6aca6b668cdb6c9a"
+            ],
+            "n_relevant": 1,
+            "hit@5": 1,
+            "recall@5": 1.0,
+            "mrr": 0.2,
+            "ndcg@5": 0.38685280723454163
+          },
+          {
+            "question_id": "Q10",
+            "retrieved_chunk_ids": [
+              "0d533e9f25bf54a189ea34cf",
+              "2af80a4183d073ef7eeda6e0",
+              "03aafc451bff3bcc0a550f5e",
+              "c074cbf8d4552352a8426b84",
+              "dfef0cd161bb7346493f9dd8"
+            ],
+            "n_relevant": 0
+          },
+          {
+            "question_id": "Q11",
+            "retrieved_chunk_ids": [
+              "0d541eedc49319e60bc2628d",
+              "c2c1b78c89ecd5d81cd240c4",
+              "f676abc9601dc45d063ecfc2",
+              "c95a21b783e7c60bce29e20e",
+              "03aafc451bff3bcc0a550f5e"
+            ],
+            "n_relevant": 0
+          },
+          {
+            "question_id": "Q12",
+            "retrieved_chunk_ids": [
+              "0d541eedc49319e60bc2628d",
+              "c064bc1e598998d5a1edb7f6",
+              "4cf6351e3c0118373522174c",
+              "b65291b9fb296e6606288683",
+              "03aafc451bff3bcc0a550f5e"
+            ],
+            "n_relevant": 1,
+            "hit@5": 1,
+            "recall@5": 1.0,
+            "mrr": 1.0,
+            "ndcg@5": 1.0
+          },
+          {
+            "question_id": "Q13",
+            "retrieved_chunk_ids": [
+              "d26dbc6f0c4b7c004f55629f",
+              "06b2cca2a8ee4a6eaff3474e",
+              "8598a9654447089ee82de5ff",
+              "7621a7048a58b41340f627c2",
+              "db87af7333e0914ecde70037"
+            ],
+            "n_relevant": 1,
+            "hit@5": 1,
+            "recall@5": 1.0,
+            "mrr": 0.3333333333333333,
+            "ndcg@5": 0.5
+          },
+          {
+            "question_id": "Q14",
+            "retrieved_chunk_ids": [
+              "d26dbc6f0c4b7c004f55629f",
+              "66933e17f6a3653c64c9e9c3",
+              "06b2cca2a8ee4a6eaff3474e",
+              "b9718616e4ad1829e2c8ab4e",
+              "0e59a7b7a6b3152b7ecca374"
+            ],
+            "n_relevant": 1,
+            "hit@5": 0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          {
+            "question_id": "Q15",
+            "retrieved_chunk_ids": [
+              "d26dbc6f0c4b7c004f55629f",
+              "c064bc1e598998d5a1edb7f6",
+              "83e2d8fc9f2854d3f6a55145",
+              "a8fa7e47ff9d6410cb14b8b2",
+              "4d9b3396d6eeea1504b58cda"
+            ],
+            "n_relevant": 1,
+            "hit@5": 0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          {
+            "question_id": "Q16",
+            "retrieved_chunk_ids": [
+              "66933e17f6a3653c64c9e9c3",
+              "57fe10d5e38be0bc53b619c9",
+              "f59d4172f101f8b4536cf741",
+              "eb0b64fbaeb0ef1c68772cec",
+              "373aba6545cda81ead794382"
+            ],
+            "n_relevant": 1,
+            "hit@5": 0,
+            "recall@5": 0.0,
+            "mrr": 0.0,
+            "ndcg@5": 0.0
+          },
+          {
+            "question_id": "Q17",
+            "retrieved_chunk_ids": [
+              "b65291b9fb296e6606288683",
+              "426b0e0d3dea73668fcfa757",
+              "4cf6351e3c0118373522174c",
+              "bb2cf835b25b4d954982d323",
+              "57fe10d5e38be0bc53b619c9"
+            ],
+            "n_relevant": 0
+          },
+          {
+            "question_id": "Q18",
+            "retrieved_chunk_ids": [
+              "0d533e9f25bf54a189ea34cf",
+              "2af80a4183d073ef7eeda6e0",
+              "c074cbf8d4552352a8426b84",
+              "4df21cf0e90b92dd6fe706e2",
+              "f59d4172f101f8b4536cf741"
+            ],
+            "n_relevant": 0
+          },
+          {
+            "question_id": "Q19",
+            "retrieved_chunk_ids": [
+              "4df21cf0e90b92dd6fe706e2",
+              "bd4fe3022ec43ad47f61068f",
+              "03aafc451bff3bcc0a550f5e",
+              "4a805e80d25b5d6323896c0d",
+              "c074cbf8d4552352a8426b84"
+            ],
+            "n_relevant": 0
+          },
+          {
+            "question_id": "Q20",
+            "retrieved_chunk_ids": [
+              "0d533e9f25bf54a189ea34cf",
+              "4d9b3396d6eeea1504b58cda",
+              "c95a21b783e7c60bce29e20e",
+              "03aafc451bff3bcc0a550f5e",
+              "bd4fe3022ec43ad47f61068f"
+            ],
+            "n_relevant": 0
+          }
+        ],
+        "warning": "Solo interpretable si las etiquetas de chunks fueron verificadas."
+      }
+    }
+  },
+  "hybrid": {
+    "bge-m3": {
+      "n": 20,
+      "n_ranking": 11,
+      "ranking_metrics": {
+        "hit@5": 0.9090909090909091,
+        "recall@5": 0.9090909090909091,
+        "mrr": 0.553030303030303,
+        "ndcg@5": 0.6419642101495319
+      },
+      "n_sin_respaldo": 9,
+      "rechazo_correcto_rate": 0.0,
+      "rows": [
+        {
+          "question_id": "Q01",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        {
+          "question_id": "Q02",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q03",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "question_id": "Q04",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "question_id": "Q05",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.25,
+          "ndcg@5": 0.43067655807339306
+        },
+        {
+          "question_id": "Q06",
+          "sin_respaldo": false
+        },
+        {
+          "question_id": "Q07",
+          "sin_respaldo": false
+        },
+        {
+          "question_id": "Q08",
+          "sin_respaldo": false
+        },
+        {
+          "question_id": "Q09",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q10",
+          "sin_respaldo": false
+        },
+        {
+          "question_id": "Q11",
+          "sin_respaldo": false
+        },
+        {
+          "question_id": "Q12",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q13",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        {
+          "question_id": "Q14",
+          "sin_respaldo": false,
+          "hit@5": 0,
+          "recall@5": 0.0,
+          "mrr": 0.0,
+          "ndcg@5": 0.0
+        },
+        {
+          "question_id": "Q15",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "question_id": "Q16",
+          "sin_respaldo": false,
+          "hit@5": 1,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        {
+          "question_id": "Q17",
+          "sin_respaldo": false
+        },
+        {
+          "question_id": "Q18",
+          "sin_respaldo": false
+        },
+        {
+          "question_id": "Q19",
+          "sin_respaldo": false
+        },
+        {
+          "question_id": "Q20",
+          "sin_respaldo": false
+        }
+      ],
+      "warning": "Solo interpretable si las etiquetas fueron verificadas; no es resultado de evaluación automática."
+    }
+  },
+  "threshold": {
+    "rrf": 0.012,
+    "status": "inicial_no_calibrado",
+    "calibration": {
+      "bm25": {
+        "status": "sin_umbral_util_en_preguntas_actuales",
+        "candidate_threshold": 0.016393442622950824,
+        "negative_false_accepts": 0,
+        "negative_rejection_rate": 1.0,
+        "n_answerable": 11,
+        "answerable_retained": 0,
+        "answerable_recall": 0.0,
+        "n_negative": 9,
+        "rows": [
+          {
+            "question_id": "Q01",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q02",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q03",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q04",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q05",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q09",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q12",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q13",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q14",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q15",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q16",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q06",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q07",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q08",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q10",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q11",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q17",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q18",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q19",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          },
+          {
+            "question_id": "Q20",
+            "score": 0.01639344262295082,
+            "sin_respaldo_original": false,
+            "rechazaria_con_candidato": true
+          }
+        ],
+        "warning": "El candidato se deriva de las mismas preguntas negativas evaluadas; no es validación independiente ni debe usarse como umbral de producción."
+      },
+      "hybrid": {
+        "bge-m3": {
+          "status": "sin_umbral_util_en_preguntas_actuales",
+          "candidate_threshold": 0.03278688524590165,
+          "negative_false_accepts": 0,
+          "negative_rejection_rate": 1.0,
+          "n_answerable": 11,
+          "answerable_retained": 0,
+          "answerable_recall": 0.0,
+          "n_negative": 9,
+          "rows": [
+            {
+              "question_id": "Q01",
+              "score": 0.03177805800756621,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q02",
+              "score": 0.03278688524590164,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q03",
+              "score": 0.01639344262295082,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q04",
+              "score": 0.02904040404040404,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q05",
+              "score": 0.03128054740957967,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q09",
+              "score": 0.03076923076923077,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q12",
+              "score": 0.03278688524590164,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q13",
+              "score": 0.032266458495966696,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q14",
+              "score": 0.03177805800756621,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q15",
+              "score": 0.031544957774465976,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q16",
+              "score": 0.032018442622950824,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q06",
+              "score": 0.03128054740957967,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q07",
+              "score": 0.01639344262295082,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q08",
+              "score": 0.01639344262295082,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q10",
+              "score": 0.03200204813108039,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q11",
+              "score": 0.03278688524590164,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q17",
+              "score": 0.01639344262295082,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q18",
+              "score": 0.03177805800756621,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q19",
+              "score": 0.01639344262295082,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            },
+            {
+              "question_id": "Q20",
+              "score": 0.01639344262295082,
+              "sin_respaldo_original": false,
+              "rechazaria_con_candidato": true
+            }
+          ],
+          "warning": "El candidato se deriva de las mismas preguntas negativas evaluadas; no es validación independiente ni debe usarse como umbral de producción."
+        }
+      }
+    }
+  },
+  "citation_evaluation": {
+    "bm25": {
+      "n": 20,
+      "without_rag": {
+        "n": 20,
+        "n_answerable": 11,
+        "citation_exactness": 0.0,
+        "n_negative": 9,
+        "abstention_accuracy": 1.0,
+        "rows": [
+          {
+            "question_id": "Q01",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q02",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q03",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q04",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q05",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q06",
+            "question_type": "sin_respaldo",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q07",
+            "question_type": "vigencia",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q08",
+            "question_type": "adversarial",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q09",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q10",
+            "question_type": "ambigua",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q11",
+            "question_type": "sin_respaldo",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q12",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q13",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q14",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q15",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q16",
+            "question_type": "contestable",
+            "sin_respaldo": true,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q17",
+            "question_type": "sin_respaldo",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q18",
+            "question_type": "sin_respaldo",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q19",
+            "question_type": "vigencia",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          },
+          {
+            "question_id": "Q20",
+            "question_type": "vigencia",
+            "sin_respaldo": true,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "No se usa recuperación; abstención por diseño.",
+            "citations": []
+          }
+        ],
+        "warning": "La localizacion documental no demuestra que las afirmaciones esten entailment ni mide fidelidad semantica; requiere revision humana."
+      },
+      "with_retrieval": {
+        "n": 20,
+        "n_answerable": 11,
+        "citation_exactness": 0.7272727272727273,
+        "n_negative": 9,
+        "abstention_accuracy": 0.0,
+        "rows": [
+          {
+            "question_id": "Q01",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "los caracteres morfológicos \nexternos claves para diferenciarlas, lo cual permite una identificación acertada en campo. \nAdemás, se proporciona información adicional sobre el nombre científico, nombre local, \ndistribución geográfica global, biología y hábitat, pesca y utilización, tallas, periodos de \ndesove y nombres de las especies de aspecto similar que habitan en el área. \nla guia\nla guia\n3",
+            "citations": [
+              {
+                "chunk_id": "aacb7e5e9f8f09ca75738f0e",
+                "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                "page_number": 3,
+                "quote": "los caracteres morfológicos \nexternos claves para diferenciarlas, lo cual permite una identificación acertada en campo. \nAdemás, se proporciona información adicional sobre el nombre científico, nombre local, \ndistribución geográfica global, biología y hábitat, pesca y utilización, tallas, periodos de \ndesove y nombres de las especies de aspecto similar que habitan en el área. \nla guia\nla guia\n3",
+                "source": "https://hdl.handle.net/20.500.12958/3256",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q02",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": true,
+            "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+            "citations": [
+              {
+                "chunk_id": "0d541eedc49319e60bc2628d",
+                "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                "page_number": 49,
+                "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                "source": "https://hdl.handle.net/20.500.12958/3256",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q03",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "305\nCsirke, Argüelles, Alegre, Ayón, Bouchon et al. \nBiología, estructura poblacional, pesquería. D. gigas, Perú\ncrecimiento y tamaño corporal, y el tiempo, talla \ny edad de madurez sexual de esta especie pueden \nmodificarse durante eventos intensos de El Niño \no La Niña, produciendo cambios y fluctuaciones \ninteranuales que desde la perspectiva pesquera \nse perciben como mayor dispersión y reducción \ntemporal de su disponibilidad a las flotas pesqueras.\nEstos y otros aspectos de la biología, ec",
+            "citations": [
+              {
+                "chunk_id": "777a541010972a7f73de7d54",
+                "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                "page_number": 5,
+                "quote": "305\nCsirke, Argüelles, Alegre, Ayón, Bouchon et al. \nBiología, estructura poblacional, pesquería. D. gigas, Perú\ncrecimiento y tamaño corporal, y el tiempo, talla \ny edad de madurez sexual de esta especie pueden \nmodificarse durante eventos intensos de El Niño \no La Niña, produciendo cambios y fluctuaciones \ninteranuales que desde la perspectiva pesquera \nse perciben como mayor dispersión y reducción \ntemporal de su disponibilidad a las flotas pesqueras.\nEstos y otros aspectos de la biología, ec",
+                "source": "https://hdl.handle.net/20.500.12958/3239",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q04",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": true,
+            "answer": "Bol Inst Mar Perú / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n302\nBIOLOGÍA, ESTRUCTURA POBLACIONAL Y PESQUERÍA DE POTA \nO CALAMAR GIGANTE (Dosidicus gigas) EN EL PERÚ\nBIOLOGY, POPULATION STRUCTURE AND FISHERY OF JUMBO \nFLYING SQUID (Dosidicus gigas) IN PERU\nJorge Csirke1 Juan Argüelles1 Ana Alegre1 Patricia Ayón1\nMarilú Bouchon1 Gladis Castillo1 Ramiro Castillo1 Rosario Cisneros1\nRenato Guevara-Carrasco1 Luis Lau1 Luis Mariátegui1 Carlos Salazar1\nRicardo Tafur1 Josymar Torrejón1 Carmen ",
+            "citations": [
+              {
+                "chunk_id": "2d714fea6aca6b668cdb6c9a",
+                "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                "page_number": 2,
+                "quote": "Bol Inst Mar Perú / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n302\nBIOLOGÍA, ESTRUCTURA POBLACIONAL Y PESQUERÍA DE POTA \nO CALAMAR GIGANTE (Dosidicus gigas) EN EL PERÚ\nBIOLOGY, POPULATION STRUCTURE AND FISHERY OF JUMBO \nFLYING SQUID (Dosidicus gigas) IN PERU\nJorge Csirke1 Juan Argüelles1 Ana Alegre1 Patricia Ayón1\nMarilú Bouchon1 Gladis Castillo1 Ramiro Castillo1 Rosario Cisneros1\nRenato Guevara-Carrasco1 Luis Lau1 Luis Mariátegui1 Carlos Salazar1\nRicardo Tafur1 Josymar Torrejón1 Carmen",
+                "source": "https://hdl.handle.net/20.500.12958/3239",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q05",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": true,
+            "answer": "En el marco de las investigaciones científicas del Área Funcional de Investigaciones en \nBiodiversidad del Instituto del Mar del Perú (Imarpe) y producto de la información obtenida de \nlos cruceros de evaluación de la población de merluza y de una exhaustiva revisión \nbibliográfica, se ha elaborado la ‘Guía ilustrada para el reconocimiento de peces capturados \nen la pesquería de arrastre’, herramienta que tiene por finalidad colaborar en la correcta \nidentificación de las especies y así contribu",
+            "citations": [
+              {
+                "chunk_id": "6a738856b1e95ba288d85fdf",
+                "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                "page_number": 3,
+                "quote": "En el marco de las investigaciones científicas del Área Funcional de Investigaciones en \nBiodiversidad del Instituto del Mar del Perú (Imarpe) y producto de la información obtenida de \nlos cruceros de evaluación de la población de merluza y de una exhaustiva revisión \nbibliográfica, se ha elaborado la ‘Guía ilustrada para el reconocimiento de peces capturados \nen la pesquería de arrastre’, herramienta que tiene por finalidad colaborar en la correcta \nidentificación de las especies y así contribu",
+                "source": "https://hdl.handle.net/20.500.12958/3256",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q06",
+            "question_type": "sin_respaldo",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "361\nDensidad media en cada estrato:\nn\nx\nxi\n∑\n=\nVarianza de la densidad media en \ncada estrato:\n(\n)\n1\n2\n2\n−\n= ∑\n−\nn\ni x\nx\ns\nLímites de confianza de la densidad \nmedia en cada estrato: \ns\nt\nx\nx ±\nDensidad por estrato: \nx\nA\nD\ni\ni\ni\n*\n=\n \nDensidad media estratificada:\nx\nA\nD\ni\ni\nest\nA\n*\n*\n1 ∑\n=\nVarianza de la densidad media estratificada: \n(\n)\ns\nA\nA\nD\ns\ni\ni\nest\n2\n2\n2\n2\n*\n1 ∑\n=\nLímites de confianza de la densidad \nmedia estratificada: \n(\n)\nn\nD\ns\nest\nt\n2\n*\n±\nDónde:\nx = \ndensidad media por estrato\nxi\n =",
+            "citations": [
+              {
+                "chunk_id": "593d4852b48e9eee25623023",
+                "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                "page_number": 4,
+                "quote": "361\nDensidad media en cada estrato:\nn\nx\nxi\n∑\n=\nVarianza de la densidad media en \ncada estrato:\n(\n)\n1\n2\n2\n−\n= ∑\n−\nn\ni x\nx\ns\nLímites de confianza de la densidad \nmedia en cada estrato: \ns\nt\nx\nx ±\nDensidad por estrato: \nx\nA\nD\ni\ni\ni\n*\n=\n \nDensidad media estratificada:\nx\nA\nD\ni\ni\nest\nA\n*\n*\n1 ∑\n=\nVarianza de la densidad media estratificada: \n(\n)\ns\nA\nA\nD\ns\ni\ni\nest\n2\n2\n2\n2\n*\n1 ∑\n=\nLímites de confianza de la densidad \nmedia estratificada: \n(\n)\nn\nD\ns\nest\nt\n2\n*\n±\nDónde:\nx = \ndensidad media por estrato\nxi\n =",
+                "source": "https://hdl.handle.net/20.500.12958/2171",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q07",
+            "question_type": "vigencia",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "357\nA medida que se fue desarrollando esta pesquería, \nse aprobó un Plan de Ordenamiento Pesquero \nmás formal para el calamar gigante (Resolución \nMinisterial N° 155-94-PE) que entró en vigor en \n1994 (Guevara-Carrasco et al. 2018) que, entre otras \nmedidas, incluía un sistema de cuotas por buque \ny tipo de pesca, limitación de las áreas de pesca y \ndisposiciones para estimular el desarrollo de una \npesquería artesanal local de calamar gigante. Este \nPlan de Ordenamiento se ha ido modificando en",
+            "citations": [
+              {
+                "chunk_id": "6e3e9ef60c70b26e1002d509",
+                "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                "page_number": 57,
+                "quote": "357\nA medida que se fue desarrollando esta pesquería, \nse aprobó un Plan de Ordenamiento Pesquero \nmás formal para el calamar gigante (Resolución \nMinisterial N° 155-94-PE) que entró en vigor en \n1994 (Guevara-Carrasco et al. 2018) que, entre otras \nmedidas, incluía un sistema de cuotas por buque \ny tipo de pesca, limitación de las áreas de pesca y \ndisposiciones para estimular el desarrollo de una \npesquería artesanal local de calamar gigante. Este \nPlan de Ordenamiento se ha ido modificando en",
+                "source": "https://hdl.handle.net/20.500.12958/3239",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q08",
+            "question_type": "adversarial",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "Bol Inst Mar Perú / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n350\npara el calamar gigante, se trata de cubrir áreas más \namplias en sentido longitudinal a fin de abarcar tanto las \náreas costeras como áreas más alejadas de la costa. Pero \nello se traduce en cruceros más largos y la investigación \nrápidamente se topa con una limitación determinante \ndictada por las restricciones presupuestarias.\nUna ventaja del uso de la hidroacústica para la \nevaluación del calamar gigante es que se pue",
+            "citations": [
+              {
+                "chunk_id": "683ffd7a9366ee7e5b549e16",
+                "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                "page_number": 50,
+                "quote": "Bol Inst Mar Perú / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n350\npara el calamar gigante, se trata de cubrir áreas más \namplias en sentido longitudinal a fin de abarcar tanto las \náreas costeras como áreas más alejadas de la costa. Pero \nello se traduce en cruceros más largos y la investigación \nrápidamente se topa con una limitación determinante \ndictada por las restricciones presupuestarias.\nUna ventaja del uso de la hidroacústica para la \nevaluación del calamar gigante es que se pue",
+                "source": "https://hdl.handle.net/20.500.12958/3239",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q09",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": false,
+            "answer": "CARACTEriSTICAS DE LA ESPECIE\nCARACTEriSTICAS DE LA ESPECIE\nTallas\nSe señala la longitud a horquilla, \nlongitud estándar, longitud total y la \nlongitud máxima, citada según el \nCatálogo comentado de los peces \nmarinos del Perú (2001). Además, en \nalgunos casos, la talla mínima de \ncaptura. \nPeRIOdo de desove\nSe señala el periodo en el cual un \nporcentaje importante de la población \nestá en reproducción.\nDistribucion\nSe señala la distribución geográfica en \nel \nPacífico \nSudeste, \ntanto \nen \ncond",
+            "citations": [
+              {
+                "chunk_id": "19d7b7dc533bd76d7c50f46f",
+                "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                "page_number": 6,
+                "quote": "CARACTEriSTICAS DE LA ESPECIE\nCARACTEriSTICAS DE LA ESPECIE\nTallas\nSe señala la longitud a horquilla, \nlongitud estándar, longitud total y la \nlongitud máxima, citada según el \nCatálogo comentado de los peces \nmarinos del Perú (2001). Además, en \nalgunos casos, la talla mínima de \ncaptura. \nPeRIOdo de desove\nSe señala el periodo en el cual un \nporcentaje importante de la población \nestá en reproducción.\nDistribucion\nSe señala la distribución geográfica en \nel \nPacífico \nSudeste, \ntanto \nen \ncond",
+                "source": "https://hdl.handle.net/20.500.12958/3256",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q10",
+            "question_type": "ambigua",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "En el marco de las investigaciones científicas del Área Funcional de Investigaciones en \nBiodiversidad del Instituto del Mar del Perú (Imarpe) y producto de la información obtenida de \nlos cruceros de evaluación de la población de merluza y de una exhaustiva revisión \nbibliográfica, se ha elaborado la ‘Guía ilustrada para el reconocimiento de peces capturados \nen la pesquería de arrastre’, herramienta que tiene por finalidad colaborar en la correcta \nidentificación de las especies y así contribu",
+            "citations": [
+              {
+                "chunk_id": "6a738856b1e95ba288d85fdf",
+                "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                "page_number": 3,
+                "quote": "En el marco de las investigaciones científicas del Área Funcional de Investigaciones en \nBiodiversidad del Instituto del Mar del Perú (Imarpe) y producto de la información obtenida de \nlos cruceros de evaluación de la población de merluza y de una exhaustiva revisión \nbibliográfica, se ha elaborado la ‘Guía ilustrada para el reconocimiento de peces capturados \nen la pesquería de arrastre’, herramienta que tiene por finalidad colaborar en la correcta \nidentificación de las especies y así contribu",
+                "source": "https://hdl.handle.net/20.500.12958/3256",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q11",
+            "question_type": "sin_respaldo",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+            "citations": [
+              {
+                "chunk_id": "0d541eedc49319e60bc2628d",
+                "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                "page_number": 49,
+                "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                "source": "https://hdl.handle.net/20.500.12958/3256",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q12",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": true,
+            "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+            "citations": [
+              {
+                "chunk_id": "0d541eedc49319e60bc2628d",
+                "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                "page_number": 49,
+                "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                "source": "https://hdl.handle.net/20.500.12958/3256",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q13",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": true,
+            "answer": "359\n1. INTRODUCCIÓN\nLa concha de abanico Argopecten \npurpuratus (Lamarck, 1819) se distribuye desde Paita (Perú) hasta \nCoquimbo (Chile) y se encuentra \nen el infralitoral areno-pedregoso y \nalgoso (Álamo y Valdivieso 1987). \nEn el Perú esta especie es localizada principalmente en importantes concentraciones desde la bahía \nIndependencia hasta la bahía de \nSechura. Su capacidad de soportar \naumentos de temperatura y aprovecharlos para un desarrollo más \nrápido y una mayor producción, \nha conllev",
+            "citations": [
+              {
+                "chunk_id": "8598a9654447089ee82de5ff",
+                "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                "page_number": 2,
+                "quote": "359\n1. INTRODUCCIÓN\nLa concha de abanico Argopecten \npurpuratus (Lamarck, 1819) se distribuye desde Paita (Perú) hasta \nCoquimbo (Chile) y se encuentra \nen el infralitoral areno-pedregoso y \nalgoso (Álamo y Valdivieso 1987). \nEn el Perú esta especie es localizada principalmente en importantes concentraciones desde la bahía \nIndependencia hasta la bahía de \nSechura. Su capacidad de soportar \naumentos de temperatura y aprovecharlos para un desarrollo más \nrápido y una mayor producción, \nha conllev",
+                "source": "https://hdl.handle.net/20.500.12958/2171",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q14",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": true,
+            "answer": "de abanico Argopecten purpuratus (L.). Inf Inst Mar Perú. 38(4) 359-371.- La Unidad de Investigaciones de \nInvertebrados Marinos en conjunto con las sedes descentralizadas del Instituto del Mar del Perú, IMARPE, \ncon fines de establecer y estandarizar los procedimientos para la estimación de la población y biomasa de \nconcha de abanico (Argopecten purpuratus) en áreas silvestres, elaboró este protocolo que describe los pasos a \nseguir desde la planificación en escritorio, la ejecución a bordo de",
+            "citations": [
+              {
+                "chunk_id": "5a972341c82d0268ad703799",
+                "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                "page_number": 2,
+                "quote": "de abanico Argopecten purpuratus (L.). Inf Inst Mar Perú. 38(4) 359-371.- La Unidad de Investigaciones de \nInvertebrados Marinos en conjunto con las sedes descentralizadas del Instituto del Mar del Perú, IMARPE, \ncon fines de establecer y estandarizar los procedimientos para la estimación de la población y biomasa de \nconcha de abanico (Argopecten purpuratus) en áreas silvestres, elaboró este protocolo que describe los pasos a \nseguir desde la planificación en escritorio, la ejecución a bordo de",
+                "source": "https://hdl.handle.net/20.500.12958/2171",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q15",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": true,
+            "answer": "362\nInforme IMA R PE Vol. 38 ( 4) : O ctubre- Diciembre 2011 \n \nISSN 0378702\nLas muestras obtenidas en el campo serán separadas en bandejas de \nplástico previamente rotuladas y se \nprocederá a separar las especies que \nla conforman, con especial énfasis en \nel recurso objetivo.\nPara el recurso objetivo, concha de \nabanico, se registrarán los siguientes \ndatos:\n– N° de individuos y peso por estación, registrarse en la respectiva \nficha (Anexo 5).\n– Medir la altura de todos los ejemplares de conch",
+            "citations": [
+              {
+                "chunk_id": "a595917fea685e6e726dbe19",
+                "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                "page_number": 5,
+                "quote": "362\nInforme IMA R PE Vol. 38 ( 4) : O ctubre- Diciembre 2011 \n \nISSN 0378702\nLas muestras obtenidas en el campo serán separadas en bandejas de \nplástico previamente rotuladas y se \nprocederá a separar las especies que \nla conforman, con especial énfasis en \nel recurso objetivo.\nPara el recurso objetivo, concha de \nabanico, se registrarán los siguientes \ndatos:\n– N° de individuos y peso por estación, registrarse en la respectiva \nficha (Anexo 5).\n– Medir la altura de todos los ejemplares de conch",
+                "source": "https://hdl.handle.net/20.500.12958/2171",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q16",
+            "question_type": "contestable",
+            "sin_respaldo": false,
+            "expected_citation": true,
+            "citation_exact": true,
+            "answer": "362\nInforme IMA R PE Vol. 38 ( 4) : O ctubre- Diciembre 2011 \n \nISSN 0378702\nLas muestras obtenidas en el campo serán separadas en bandejas de \nplástico previamente rotuladas y se \nprocederá a separar las especies que \nla conforman, con especial énfasis en \nel recurso objetivo.\nPara el recurso objetivo, concha de \nabanico, se registrarán los siguientes \ndatos:\n– N° de individuos y peso por estación, registrarse en la respectiva \nficha (Anexo 5).\n– Medir la altura de todos los ejemplares de conch",
+            "citations": [
+              {
+                "chunk_id": "a595917fea685e6e726dbe19",
+                "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                "page_number": 5,
+                "quote": "362\nInforme IMA R PE Vol. 38 ( 4) : O ctubre- Diciembre 2011 \n \nISSN 0378702\nLas muestras obtenidas en el campo serán separadas en bandejas de \nplástico previamente rotuladas y se \nprocederá a separar las especies que \nla conforman, con especial énfasis en \nel recurso objetivo.\nPara el recurso objetivo, concha de \nabanico, se registrarán los siguientes \ndatos:\n– N° de individuos y peso por estación, registrarse en la respectiva \nficha (Anexo 5).\n– Medir la altura de todos los ejemplares de conch",
+                "source": "https://hdl.handle.net/20.500.12958/2171",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q17",
+            "question_type": "sin_respaldo",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "Peterson A T, Phillips S J, Richardson K S, ScachettiPereira R, Schapire R E, Soberón J, Williams S, Wisz \nM S, Zimmermann N E. 2006. Novel methods improve \nprediction of species’ distributions from occurrence data. \nEcography (Cop.). 29, 129–151. doi:10.1111/j.2006.09067590.04596.x\nEspino M. 2013. El jurel Trachurus murphyi y las variables \nambientales de macroescala. En: Csirke J., R. GuevaraCarrasco & M. Espino (Eds.). Ecología, pesquería y \nconservación del jurel (Trachurus murphyi) en el Pe",
+            "citations": [
+              {
+                "chunk_id": "3ce1f921c20ba3749fd628a6",
+                "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                "page_number": 61,
+                "quote": "Peterson A T, Phillips S J, Richardson K S, ScachettiPereira R, Schapire R E, Soberón J, Williams S, Wisz \nM S, Zimmermann N E. 2006. Novel methods improve \nprediction of species’ distributions from occurrence data. \nEcography (Cop.). 29, 129–151. doi:10.1111/j.2006.09067590.04596.x\nEspino M. 2013. El jurel Trachurus murphyi y las variables \nambientales de macroescala. En: Csirke J., R. GuevaraCarrasco & M. Espino (Eds.). Ecología, pesquería y \nconservación del jurel (Trachurus murphyi) en el Pe",
+                "source": "https://hdl.handle.net/20.500.12958/3239",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q18",
+            "question_type": "sin_respaldo",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "En el marco de las investigaciones científicas del Área Funcional de Investigaciones en \nBiodiversidad del Instituto del Mar del Perú (Imarpe) y producto de la información obtenida de \nlos cruceros de evaluación de la población de merluza y de una exhaustiva revisión \nbibliográfica, se ha elaborado la ‘Guía ilustrada para el reconocimiento de peces capturados \nen la pesquería de arrastre’, herramienta que tiene por finalidad colaborar en la correcta \nidentificación de las especies y así contribu",
+            "citations": [
+              {
+                "chunk_id": "6a738856b1e95ba288d85fdf",
+                "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                "page_number": 3,
+                "quote": "En el marco de las investigaciones científicas del Área Funcional de Investigaciones en \nBiodiversidad del Instituto del Mar del Perú (Imarpe) y producto de la información obtenida de \nlos cruceros de evaluación de la población de merluza y de una exhaustiva revisión \nbibliográfica, se ha elaborado la ‘Guía ilustrada para el reconocimiento de peces capturados \nen la pesquería de arrastre’, herramienta que tiene por finalidad colaborar en la correcta \nidentificación de las especies y así contribu",
+                "source": "https://hdl.handle.net/20.500.12958/3256",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q19",
+            "question_type": "vigencia",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "estos grupos \nfenotípicos se asemejan y parecen tener cierta sincronía \ncon los cambios de régimen a escala decadal observados \nen otras especies del sistema norte de la Corriente \nde Perú, como la anchoveta y el jurel. La naturaleza \ny mecanismos de ocurrencia de estas fluctuaciones \nmerecen ser investigadas más en profundidad.\nEstudios recientes realizados por Imarpe sugieren que \nel comportamiento, patrón de distribución, abundancia local y total, el tamaño corporal y el tiempo y tamaño o la ",
+            "citations": [
+              {
+                "chunk_id": "d4ee9eede1e5bea11127eeab",
+                "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                "page_number": 58,
+                "quote": "estos grupos \nfenotípicos se asemejan y parecen tener cierta sincronía \ncon los cambios de régimen a escala decadal observados \nen otras especies del sistema norte de la Corriente \nde Perú, como la anchoveta y el jurel. La naturaleza \ny mecanismos de ocurrencia de estas fluctuaciones \nmerecen ser investigadas más en profundidad.\nEstudios recientes realizados por Imarpe sugieren que \nel comportamiento, patrón de distribución, abundancia local y total, el tamaño corporal y el tiempo y tamaño o la",
+                "source": "https://hdl.handle.net/20.500.12958/3239",
+                "validity": ""
+              }
+            ]
+          },
+          {
+            "question_id": "Q20",
+            "question_type": "vigencia",
+            "sin_respaldo": false,
+            "expected_citation": false,
+            "citation_exact": null,
+            "answer": "2018. \nLineamientos para la adecuación y desarrollo de una flota \nperuana especializada en la captura del calamar gigante \no pota Dosidicus gigas. Bol Inst Mar Perú. 33(2): 266-284.\nSánchez G, Tomano S, Yamashiro C, Fujita R, Wakabayashi \nT, Sakai M, Umino T. 2016. Population genetics \nof the jumbo squid Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the northern Humboldt Current \nsystem based on mitochondrial and microsatellite DNA \nmarkers. Fisheries Research. 175: 1-9. (http://dx.doi.\norg/",
+            "citations": [
+              {
+                "chunk_id": "b29b38fa71359eeedd3f37ed",
+                "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                "page_number": 63,
+                "quote": "2018. \nLineamientos para la adecuación y desarrollo de una flota \nperuana especializada en la captura del calamar gigante \no pota Dosidicus gigas. Bol Inst Mar Perú. 33(2): 266-284.\nSánchez G, Tomano S, Yamashiro C, Fujita R, Wakabayashi \nT, Sakai M, Umino T. 2016. Population genetics \nof the jumbo squid Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the northern Humboldt Current \nsystem based on mitochondrial and microsatellite DNA \nmarkers. Fisheries Research. 175: 1-9. (http://dx.doi.\norg/",
+                "source": "https://hdl.handle.net/20.500.12958/3239",
+                "validity": ""
+              }
+            ]
+          }
+        ],
+        "warning": "La localizacion documental no demuestra que las afirmaciones esten entailment ni mide fidelidad semantica; requiere revision humana."
+      },
+      "method": "BM25/dense top-1 extractivo; no es respuesta generada por LLM",
+      "warning": "La exactitud mide coincidencia exacta de documento y página. No mide fidelidad semántica, entailment ni calidad de redacción; revisar manualmente una muestra."
+    },
+    "dense": {
+      "bge-m3": {
+        "n": 20,
+        "without_rag": {
+          "n": 20,
+          "n_answerable": 11,
+          "citation_exactness": 0.0,
+          "n_negative": 9,
+          "abstention_accuracy": 1.0,
+          "rows": [
+            {
+              "question_id": "Q01",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q02",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q03",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q04",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q05",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q06",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q07",
+              "question_type": "vigencia",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q08",
+              "question_type": "adversarial",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q09",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q10",
+              "question_type": "ambigua",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q11",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q12",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q13",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q14",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q15",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q16",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q17",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q18",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q19",
+              "question_type": "vigencia",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q20",
+              "question_type": "vigencia",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            }
+          ],
+          "warning": "La localizacion documental no demuestra que las afirmaciones esten entailment ni mide fidelidad semantica; requiere revision humana."
+        },
+        "with_retrieval": {
+          "n": 20,
+          "n_answerable": 11,
+          "citation_exactness": 0.18181818181818182,
+          "n_negative": 9,
+          "abstention_accuracy": 0.0,
+          "rows": [
+            {
+              "question_id": "Q01",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "ográfica de cada especie ha sido basada en el Catálogo comentado de los peces marinos del \nPerú (2001) de Chirichigno y colaboradores, y en los Volúmenes II y III de la Guía FAO para \nIdentificación de Especies (Vertebrados) para los Fines de la Pesca del Pacífico Centro-Oriental (1995) \nde Fischer y colaboradores.\nSe usarán los siguientes íconos para ilustrar las características que resaltamos en esta guía:\nEspecies similares\nDistribucion\nPeRIOdo de desove\nTallas\nPesca y UtilizacIOn\nBioloGIA y ",
+              "citations": [
+                {
+                  "chunk_id": "2af80a4183d073ef7eeda6e0",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 5,
+                  "quote": "ográfica de cada especie ha sido basada en el Catálogo comentado de los peces marinos del \nPerú (2001) de Chirichigno y colaboradores, y en los Volúmenes II y III de la Guía FAO para \nIdentificación de Especies (Vertebrados) para los Fines de la Pesca del Pacífico Centro-Oriental (1995) \nde Fischer y colaboradores.\nSe usarán los siguientes íconos para ilustrar las características que resaltamos en esta guía:\nEspecies similares\nDistribucion\nPeRIOdo de desove\nTallas\nPesca y UtilizacIOn\nBioloGIA y",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q02",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": true,
+              "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+              "citations": [
+                {
+                  "chunk_id": "0d541eedc49319e60bc2628d",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 49,
+                  "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q03",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "C, Poulin E. 2011. Genetic diversity and \ndemographic history of Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the Humboldt Current System. \nMarine Ecology Progress Series. 431: 163-171.\nCsirke, Argüelles, Alegre, Ayón, Bouchon et al. \nBiología, estructura poblacional, pesquería. D. gigas, Perú",
+              "citations": [
+                {
+                  "chunk_id": "3a74dae28e7e2509f82ed906",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 61,
+                  "quote": "C, Poulin E. 2011. Genetic diversity and \ndemographic history of Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the Humboldt Current System. \nMarine Ecology Progress Series. 431: 163-171.\nCsirke, Argüelles, Alegre, Ayón, Bouchon et al. \nBiología, estructura poblacional, pesquería. D. gigas, Perú",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q04",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "370\nInforme IMA R PE Vol. 38 ( 4) : O ctubre- Diciembre 2011 \n \nISSN 0378702\nANEXO 9\nFORMATO DE EVALUACIÓN DE INVERTEBRADOS MARINOS",
+              "citations": [
+                {
+                  "chunk_id": "426b0e0d3dea73668fcfa757",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 13,
+                  "quote": "370\nInforme IMA R PE Vol. 38 ( 4) : O ctubre- Diciembre 2011 \n \nISSN 0378702\nANEXO 9\nFORMATO DE EVALUACIÓN DE INVERTEBRADOS MARINOS",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q05",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+              "citations": [
+                {
+                  "chunk_id": "0d533e9f25bf54a189ea34cf",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 1,
+                  "quote": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q06",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+              "citations": [
+                {
+                  "chunk_id": "0d533e9f25bf54a189ea34cf",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 1,
+                  "quote": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q07",
+              "question_type": "vigencia",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "Syngnathiformes\n59\nFistularia corneta\nfamilia: FISTULARIIDAE\nPez corneta\nPez corneta\nCuerpo muy alargado y cilíndrico, color marrón-olivo en el dorso y vientre claro. \nHocico tubular largo con boca pequeña que se abre en el extremo del tubo. Aleta \ncaudal ahorquillada con largo filamento central.\nFistularia \ncommersonii\n50 mm\nPelágica nerítica en \naguas superficiales.\nfilamento\nboca\nPez aguja\n16 - 55 cm LS\nSu consumo es limitado.",
+              "citations": [
+                {
+                  "chunk_id": "c95a21b783e7c60bce29e20e",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 59,
+                  "quote": "Syngnathiformes\n59\nFistularia corneta\nfamilia: FISTULARIIDAE\nPez corneta\nPez corneta\nCuerpo muy alargado y cilíndrico, color marrón-olivo en el dorso y vientre claro. \nHocico tubular largo con boca pequeña que se abre en el extremo del tubo. Aleta \ncaudal ahorquillada con largo filamento central.\nFistularia \ncommersonii\n50 mm\nPelágica nerítica en \naguas superficiales.\nfilamento\nboca\nPez aguja\n16 - 55 cm LS\nSu consumo es limitado.",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q08",
+              "question_type": "adversarial",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "of adults. Imarpe \nstudies conducted between 2004 and 2011 by Alegre \net al. (2014), which have been extended to 2017 for \nthis article, confirm that jumbo flying squid in the \nnorthern Peruvian Current system consume high \npercentages by weight of mesopelagic fish, such as \nVinciguerria lucetia, Lampanyctus spp., Myctophum \nnitidulum, M. aurolaternatum and Diogenichthys \nlaternatus, as well as cephalopods, including their \nown species (cannibalism), the squid Abraliopsis",
+              "citations": [
+                {
+                  "chunk_id": "03aafc451bff3bcc0a550f5e",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 19,
+                  "quote": "of adults. Imarpe \nstudies conducted between 2004 and 2011 by Alegre \net al. (2014), which have been extended to 2017 for \nthis article, confirm that jumbo flying squid in the \nnorthern Peruvian Current system consume high \npercentages by weight of mesopelagic fish, such as \nVinciguerria lucetia, Lampanyctus spp., Myctophum \nnitidulum, M. aurolaternatum and Diogenichthys \nlaternatus, as well as cephalopods, including their \nown species (cannibalism), the squid Abraliopsis",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q09",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "ón \nR, Pedraza M, Acuña E, Cortés A, Kesternich V. \n2007. Informe Final proyecto FIP 2005-38. Análisis del \nimpacto de la jibia en las pesquerías chilenas de peces \ndemersales. Universidad de Concepción/Universidad \nCatólica del Norte. 299 p + anexos.\nArgüelles J. 1996. Crecimiento y reclutamiento del calamar \ngigante Dosidicus gigas en el Perú (1991-1994). Inf prog \nInst Mar Perú Nº 23: 14 p.",
+              "citations": [
+                {
+                  "chunk_id": "c074cbf8d4552352a8426b84",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 59,
+                  "quote": "ón \nR, Pedraza M, Acuña E, Cortés A, Kesternich V. \n2007. Informe Final proyecto FIP 2005-38. Análisis del \nimpacto de la jibia en las pesquerías chilenas de peces \ndemersales. Universidad de Concepción/Universidad \nCatólica del Norte. 299 p + anexos.\nArgüelles J. 1996. Crecimiento y reclutamiento del calamar \ngigante Dosidicus gigas en el Perú (1991-1994). Inf prog \nInst Mar Perú Nº 23: 14 p.",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q10",
+              "question_type": "ambigua",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+              "citations": [
+                {
+                  "chunk_id": "0d533e9f25bf54a189ea34cf",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 1,
+                  "quote": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q11",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+              "citations": [
+                {
+                  "chunk_id": "0d541eedc49319e60bc2628d",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 49,
+                  "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q12",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": true,
+              "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+              "citations": [
+                {
+                  "chunk_id": "0d541eedc49319e60bc2628d",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 49,
+                  "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q13",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+              "citations": [
+                {
+                  "chunk_id": "d26dbc6f0c4b7c004f55629f",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 6,
+                  "quote": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q14",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+              "citations": [
+                {
+                  "chunk_id": "d26dbc6f0c4b7c004f55629f",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 6,
+                  "quote": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q15",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+              "citations": [
+                {
+                  "chunk_id": "d26dbc6f0c4b7c004f55629f",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 6,
+                  "quote": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q16",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "369\nANEX O 8 \nFORMATO DE MUESTREO BIOLÓGICO\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+              "citations": [
+                {
+                  "chunk_id": "66933e17f6a3653c64c9e9c3",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 12,
+                  "quote": "369\nANEX O 8 \nFORMATO DE MUESTREO BIOLÓGICO\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q17",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "snyderi\nTrachinotus paitensis\nCaulolatilus affinis\nParalabrax callaensis\nTrichiurus lepturus\nPeristedion barbiger\nFistularia corneta\nAphos porosus\nPorichthys margaritatus\nHoplostethus mento\nSynodus scituliceps\nZalieutes elater\nCoelorinchus canus\nLepidopus caudatus\nFowlerichthys avalonis\nPontinus furcirhinus\nRaja velezi\nRaja equatorialis\nSympterygia brevicaudata\nGymnura marmorata\nPseudupeneus grandisquamis\nLophiodes spilurus\nUrotrygon chilensis\nEchinorhinus cookei\nSphyrna zygaena\nCephalurus cepha",
+              "citations": [
+                {
+                  "chunk_id": "b65291b9fb296e6606288683",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 87,
+                  "quote": "snyderi\nTrachinotus paitensis\nCaulolatilus affinis\nParalabrax callaensis\nTrichiurus lepturus\nPeristedion barbiger\nFistularia corneta\nAphos porosus\nPorichthys margaritatus\nHoplostethus mento\nSynodus scituliceps\nZalieutes elater\nCoelorinchus canus\nLepidopus caudatus\nFowlerichthys avalonis\nPontinus furcirhinus\nRaja velezi\nRaja equatorialis\nSympterygia brevicaudata\nGymnura marmorata\nPseudupeneus grandisquamis\nLophiodes spilurus\nUrotrygon chilensis\nEchinorhinus cookei\nSphyrna zygaena\nCephalurus cepha",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q18",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+              "citations": [
+                {
+                  "chunk_id": "0d533e9f25bf54a189ea34cf",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 1,
+                  "quote": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q19",
+              "question_type": "vigencia",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "date has some 4,622 vessels, including 2,269 using \nonly jiggers, 789 using jiggers and longlines, 159 \nusing jiggers and high-sea gillnets and 1,405 using \njiggers and other fishing gears (Castillo et al. in \npreparation). It is estimated that these vessels have \nan average holding capacity of 9.8 t and have caught \nmore than half a million tons of jumbo flying squid \nin some years.\nAs pointed out by Argüelles et al. (2008) and \nArgüelles & Tafur (2010), the behavior and \ndistribution patterns,",
+              "citations": [
+                {
+                  "chunk_id": "4df21cf0e90b92dd6fe706e2",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 4,
+                  "quote": "date has some 4,622 vessels, including 2,269 using \nonly jiggers, 789 using jiggers and longlines, 159 \nusing jiggers and high-sea gillnets and 1,405 using \njiggers and other fishing gears (Castillo et al. in \npreparation). It is estimated that these vessels have \nan average holding capacity of 9.8 t and have caught \nmore than half a million tons of jumbo flying squid \nin some years.\nAs pointed out by Argüelles et al. (2008) and \nArgüelles & Tafur (2010), the behavior and \ndistribution patterns,",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q20",
+              "question_type": "vigencia",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+              "citations": [
+                {
+                  "chunk_id": "0d533e9f25bf54a189ea34cf",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 1,
+                  "quote": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            }
+          ],
+          "warning": "La localizacion documental no demuestra que las afirmaciones esten entailment ni mide fidelidad semantica; requiere revision humana."
+        },
+        "method": "BM25/dense top-1 extractivo; no es respuesta generada por LLM",
+        "warning": "La exactitud mide coincidencia exacta de documento y página. No mide fidelidad semántica, entailment ni calidad de redacción; revisar manualmente una muestra."
+      }
+    },
+    "hybrid": {
+      "bge-m3": {
+        "n": 20,
+        "without_rag": {
+          "n": 20,
+          "n_answerable": 11,
+          "citation_exactness": 0.0,
+          "n_negative": 9,
+          "abstention_accuracy": 1.0,
+          "rows": [
+            {
+              "question_id": "Q01",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q02",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q03",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q04",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q05",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q06",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q07",
+              "question_type": "vigencia",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q08",
+              "question_type": "adversarial",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q09",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q10",
+              "question_type": "ambigua",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q11",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q12",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q13",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q14",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q15",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q16",
+              "question_type": "contestable",
+              "sin_respaldo": true,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q17",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q18",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q19",
+              "question_type": "vigencia",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            },
+            {
+              "question_id": "Q20",
+              "question_type": "vigencia",
+              "sin_respaldo": true,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "No se usa recuperación; abstención por diseño.",
+              "citations": []
+            }
+          ],
+          "warning": "La localizacion documental no demuestra que las afirmaciones esten entailment ni mide fidelidad semantica; requiere revision humana."
+        },
+        "with_retrieval": {
+          "n": 20,
+          "n_answerable": 11,
+          "citation_exactness": 0.36363636363636365,
+          "n_negative": 9,
+          "abstention_accuracy": 0.0,
+          "rows": [
+            {
+              "question_id": "Q01",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "los caracteres morfológicos \nexternos claves para diferenciarlas, lo cual permite una identificación acertada en campo. \nAdemás, se proporciona información adicional sobre el nombre científico, nombre local, \ndistribución geográfica global, biología y hábitat, pesca y utilización, tallas, periodos de \ndesove y nombres de las especies de aspecto similar que habitan en el área. \nla guia\nla guia\n3",
+              "citations": [
+                {
+                  "chunk_id": "aacb7e5e9f8f09ca75738f0e",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 3,
+                  "quote": "los caracteres morfológicos \nexternos claves para diferenciarlas, lo cual permite una identificación acertada en campo. \nAdemás, se proporciona información adicional sobre el nombre científico, nombre local, \ndistribución geográfica global, biología y hábitat, pesca y utilización, tallas, periodos de \ndesove y nombres de las especies de aspecto similar que habitan en el área. \nla guia\nla guia\n3",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q02",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": true,
+              "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+              "citations": [
+                {
+                  "chunk_id": "0d541eedc49319e60bc2628d",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 49,
+                  "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q03",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "305\nCsirke, Argüelles, Alegre, Ayón, Bouchon et al. \nBiología, estructura poblacional, pesquería. D. gigas, Perú\ncrecimiento y tamaño corporal, y el tiempo, talla \ny edad de madurez sexual de esta especie pueden \nmodificarse durante eventos intensos de El Niño \no La Niña, produciendo cambios y fluctuaciones \ninteranuales que desde la perspectiva pesquera \nse perciben como mayor dispersión y reducción \ntemporal de su disponibilidad a las flotas pesqueras.\nEstos y otros aspectos de la biología, ec",
+              "citations": [
+                {
+                  "chunk_id": "777a541010972a7f73de7d54",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 5,
+                  "quote": "305\nCsirke, Argüelles, Alegre, Ayón, Bouchon et al. \nBiología, estructura poblacional, pesquería. D. gigas, Perú\ncrecimiento y tamaño corporal, y el tiempo, talla \ny edad de madurez sexual de esta especie pueden \nmodificarse durante eventos intensos de El Niño \no La Niña, produciendo cambios y fluctuaciones \ninteranuales que desde la perspectiva pesquera \nse perciben como mayor dispersión y reducción \ntemporal de su disponibilidad a las flotas pesqueras.\nEstos y otros aspectos de la biología, ec",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q04",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "en todos los bancos naturales del \nlitoral peruano, por personal de las \ndiferentes sedes descentralizadas \ndel Instituto del Mar del Perú. Este \nprotocolo se presenta como una \nguía básica para los investigadores \ndel IMARPE. Este documento es el \nresultado del trabajo efectuado por \nlos profesionales participantes en el \nTaller de Invertebrados Marinos realizado en la ciudad de Pisco del 12 al \n14 de agosto del 2011.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de",
+              "citations": [
+                {
+                  "chunk_id": "b9718616e4ad1829e2c8ab4e",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 2,
+                  "quote": "en todos los bancos naturales del \nlitoral peruano, por personal de las \ndiferentes sedes descentralizadas \ndel Instituto del Mar del Perú. Este \nprotocolo se presenta como una \nguía básica para los investigadores \ndel IMARPE. Este documento es el \nresultado del trabajo efectuado por \nlos profesionales participantes en el \nTaller de Invertebrados Marinos realizado en la ciudad de Pisco del 12 al \n14 de agosto del 2011.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q05",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "ográfica de cada especie ha sido basada en el Catálogo comentado de los peces marinos del \nPerú (2001) de Chirichigno y colaboradores, y en los Volúmenes II y III de la Guía FAO para \nIdentificación de Especies (Vertebrados) para los Fines de la Pesca del Pacífico Centro-Oriental (1995) \nde Fischer y colaboradores.\nSe usarán los siguientes íconos para ilustrar las características que resaltamos en esta guía:\nEspecies similares\nDistribucion\nPeRIOdo de desove\nTallas\nPesca y UtilizacIOn\nBioloGIA y ",
+              "citations": [
+                {
+                  "chunk_id": "2af80a4183d073ef7eeda6e0",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 5,
+                  "quote": "ográfica de cada especie ha sido basada en el Catálogo comentado de los peces marinos del \nPerú (2001) de Chirichigno y colaboradores, y en los Volúmenes II y III de la Guía FAO para \nIdentificación de Especies (Vertebrados) para los Fines de la Pesca del Pacífico Centro-Oriental (1995) \nde Fischer y colaboradores.\nSe usarán los siguientes íconos para ilustrar las características que resaltamos en esta guía:\nEspecies similares\nDistribucion\nPeRIOdo de desove\nTallas\nPesca y UtilizacIOn\nBioloGIA y",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q06",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "ográfica de cada especie ha sido basada en el Catálogo comentado de los peces marinos del \nPerú (2001) de Chirichigno y colaboradores, y en los Volúmenes II y III de la Guía FAO para \nIdentificación de Especies (Vertebrados) para los Fines de la Pesca del Pacífico Centro-Oriental (1995) \nde Fischer y colaboradores.\nSe usarán los siguientes íconos para ilustrar las características que resaltamos en esta guía:\nEspecies similares\nDistribucion\nPeRIOdo de desove\nTallas\nPesca y UtilizacIOn\nBioloGIA y ",
+              "citations": [
+                {
+                  "chunk_id": "2af80a4183d073ef7eeda6e0",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 5,
+                  "quote": "ográfica de cada especie ha sido basada en el Catálogo comentado de los peces marinos del \nPerú (2001) de Chirichigno y colaboradores, y en los Volúmenes II y III de la Guía FAO para \nIdentificación de Especies (Vertebrados) para los Fines de la Pesca del Pacífico Centro-Oriental (1995) \nde Fischer y colaboradores.\nSe usarán los siguientes íconos para ilustrar las características que resaltamos en esta guía:\nEspecies similares\nDistribucion\nPeRIOdo de desove\nTallas\nPesca y UtilizacIOn\nBioloGIA y",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q07",
+              "question_type": "vigencia",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "357\nA medida que se fue desarrollando esta pesquería, \nse aprobó un Plan de Ordenamiento Pesquero \nmás formal para el calamar gigante (Resolución \nMinisterial N° 155-94-PE) que entró en vigor en \n1994 (Guevara-Carrasco et al. 2018) que, entre otras \nmedidas, incluía un sistema de cuotas por buque \ny tipo de pesca, limitación de las áreas de pesca y \ndisposiciones para estimular el desarrollo de una \npesquería artesanal local de calamar gigante. Este \nPlan de Ordenamiento se ha ido modificando en",
+              "citations": [
+                {
+                  "chunk_id": "6e3e9ef60c70b26e1002d509",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 57,
+                  "quote": "357\nA medida que se fue desarrollando esta pesquería, \nse aprobó un Plan de Ordenamiento Pesquero \nmás formal para el calamar gigante (Resolución \nMinisterial N° 155-94-PE) que entró en vigor en \n1994 (Guevara-Carrasco et al. 2018) que, entre otras \nmedidas, incluía un sistema de cuotas por buque \ny tipo de pesca, limitación de las áreas de pesca y \ndisposiciones para estimular el desarrollo de una \npesquería artesanal local de calamar gigante. Este \nPlan de Ordenamiento se ha ido modificando en",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q08",
+              "question_type": "adversarial",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "Bol Inst Mar Perú / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n350\npara el calamar gigante, se trata de cubrir áreas más \namplias en sentido longitudinal a fin de abarcar tanto las \náreas costeras como áreas más alejadas de la costa. Pero \nello se traduce en cruceros más largos y la investigación \nrápidamente se topa con una limitación determinante \ndictada por las restricciones presupuestarias.\nUna ventaja del uso de la hidroacústica para la \nevaluación del calamar gigante es que se pue",
+              "citations": [
+                {
+                  "chunk_id": "683ffd7a9366ee7e5b549e16",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 50,
+                  "quote": "Bol Inst Mar Perú / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n350\npara el calamar gigante, se trata de cubrir áreas más \namplias en sentido longitudinal a fin de abarcar tanto las \náreas costeras como áreas más alejadas de la costa. Pero \nello se traduce en cruceros más largos y la investigación \nrápidamente se topa con una limitación determinante \ndictada por las restricciones presupuestarias.\nUna ventaja del uso de la hidroacústica para la \nevaluación del calamar gigante es que se pue",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q09",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": true,
+              "answer": "Bol Inst Mar Perú / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n302\nBIOLOGÍA, ESTRUCTURA POBLACIONAL Y PESQUERÍA DE POTA \nO CALAMAR GIGANTE (Dosidicus gigas) EN EL PERÚ\nBIOLOGY, POPULATION STRUCTURE AND FISHERY OF JUMBO \nFLYING SQUID (Dosidicus gigas) IN PERU\nJorge Csirke1 Juan Argüelles1 Ana Alegre1 Patricia Ayón1\nMarilú Bouchon1 Gladis Castillo1 Ramiro Castillo1 Rosario Cisneros1\nRenato Guevara-Carrasco1 Luis Lau1 Luis Mariátegui1 Carlos Salazar1\nRicardo Tafur1 Josymar Torrejón1 Carmen ",
+              "citations": [
+                {
+                  "chunk_id": "2d714fea6aca6b668cdb6c9a",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 2,
+                  "quote": "Bol Inst Mar Perú / Vol 33 / No 2/ Julio-Diciembre 2018\nISSN 0458-7766\n302\nBIOLOGÍA, ESTRUCTURA POBLACIONAL Y PESQUERÍA DE POTA \nO CALAMAR GIGANTE (Dosidicus gigas) EN EL PERÚ\nBIOLOGY, POPULATION STRUCTURE AND FISHERY OF JUMBO \nFLYING SQUID (Dosidicus gigas) IN PERU\nJorge Csirke1 Juan Argüelles1 Ana Alegre1 Patricia Ayón1\nMarilú Bouchon1 Gladis Castillo1 Ramiro Castillo1 Rosario Cisneros1\nRenato Guevara-Carrasco1 Luis Lau1 Luis Mariátegui1 Carlos Salazar1\nRicardo Tafur1 Josymar Torrejón1 Carmen",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q10",
+              "question_type": "ambigua",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "ográfica de cada especie ha sido basada en el Catálogo comentado de los peces marinos del \nPerú (2001) de Chirichigno y colaboradores, y en los Volúmenes II y III de la Guía FAO para \nIdentificación de Especies (Vertebrados) para los Fines de la Pesca del Pacífico Centro-Oriental (1995) \nde Fischer y colaboradores.\nSe usarán los siguientes íconos para ilustrar las características que resaltamos en esta guía:\nEspecies similares\nDistribucion\nPeRIOdo de desove\nTallas\nPesca y UtilizacIOn\nBioloGIA y ",
+              "citations": [
+                {
+                  "chunk_id": "2af80a4183d073ef7eeda6e0",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 5,
+                  "quote": "ográfica de cada especie ha sido basada en el Catálogo comentado de los peces marinos del \nPerú (2001) de Chirichigno y colaboradores, y en los Volúmenes II y III de la Guía FAO para \nIdentificación de Especies (Vertebrados) para los Fines de la Pesca del Pacífico Centro-Oriental (1995) \nde Fischer y colaboradores.\nSe usarán los siguientes íconos para ilustrar las características que resaltamos en esta guía:\nEspecies similares\nDistribucion\nPeRIOdo de desove\nTallas\nPesca y UtilizacIOn\nBioloGIA y",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q11",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+              "citations": [
+                {
+                  "chunk_id": "0d541eedc49319e60bc2628d",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 49,
+                  "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q12",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": true,
+              "answer": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+              "citations": [
+                {
+                  "chunk_id": "0d541eedc49319e60bc2628d",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 49,
+                  "quote": "Gadiformes\n49\nMerluccius gayi peruanus\nfamilia: MERLUCCIIDAE\nMerluza peruana\nMerluza peruana\nCuerpo alargado, relativamente comprimido, el dorso de color azul plateado \n(iridiscente) y el resto del cuerpo color plateado. Cabeza, boca y ojos grandes, con \ncresta en forma de ‘v’ abierta hacia adelante. El margen posterior de la aleta caudal \nusualmente cóncavo. \nDemersal, asociada a la columna de agua \ny a la plataforma continental, sobre fondos \nde arenisca consolidada, arcillosos no \nfangosos, p",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q13",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": true,
+              "answer": "359\n1. INTRODUCCIÓN\nLa concha de abanico Argopecten \npurpuratus (Lamarck, 1819) se distribuye desde Paita (Perú) hasta \nCoquimbo (Chile) y se encuentra \nen el infralitoral areno-pedregoso y \nalgoso (Álamo y Valdivieso 1987). \nEn el Perú esta especie es localizada principalmente en importantes concentraciones desde la bahía \nIndependencia hasta la bahía de \nSechura. Su capacidad de soportar \naumentos de temperatura y aprovecharlos para un desarrollo más \nrápido y una mayor producción, \nha conllev",
+              "citations": [
+                {
+                  "chunk_id": "8598a9654447089ee82de5ff",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 2,
+                  "quote": "359\n1. INTRODUCCIÓN\nLa concha de abanico Argopecten \npurpuratus (Lamarck, 1819) se distribuye desde Paita (Perú) hasta \nCoquimbo (Chile) y se encuentra \nen el infralitoral areno-pedregoso y \nalgoso (Álamo y Valdivieso 1987). \nEn el Perú esta especie es localizada principalmente en importantes concentraciones desde la bahía \nIndependencia hasta la bahía de \nSechura. Su capacidad de soportar \naumentos de temperatura y aprovecharlos para un desarrollo más \nrápido y una mayor producción, \nha conllev",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q14",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+              "citations": [
+                {
+                  "chunk_id": "d26dbc6f0c4b7c004f55629f",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 6,
+                  "quote": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q15",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+              "citations": [
+                {
+                  "chunk_id": "d26dbc6f0c4b7c004f55629f",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 6,
+                  "quote": "us, 2007) \nel nivel de precisión aceptable esta alrededor entre 20 \ny 50%.\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q16",
+              "question_type": "contestable",
+              "sin_respaldo": false,
+              "expected_citation": true,
+              "citation_exact": false,
+              "answer": "369\nANEX O 8 \nFORMATO DE MUESTREO BIOLÓGICO\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+              "citations": [
+                {
+                  "chunk_id": "66933e17f6a3653c64c9e9c3",
+                  "doc_id": "IMARPE-CONCHA-PROTOCOLO-2011",
+                  "page_number": 12,
+                  "quote": "369\nANEX O 8 \nFORMATO DE MUESTREO BIOLÓGICO\nArgüelles, Aguilar, Alfaro, et al. \nProtocolo para la evaluación de concha de abanico",
+                  "source": "https://hdl.handle.net/20.500.12958/2171",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q17",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "Peterson A T, Phillips S J, Richardson K S, ScachettiPereira R, Schapire R E, Soberón J, Williams S, Wisz \nM S, Zimmermann N E. 2006. Novel methods improve \nprediction of species’ distributions from occurrence data. \nEcography (Cop.). 29, 129–151. doi:10.1111/j.2006.09067590.04596.x\nEspino M. 2013. El jurel Trachurus murphyi y las variables \nambientales de macroescala. En: Csirke J., R. GuevaraCarrasco & M. Espino (Eds.). Ecología, pesquería y \nconservación del jurel (Trachurus murphyi) en el Pe",
+              "citations": [
+                {
+                  "chunk_id": "3ce1f921c20ba3749fd628a6",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 61,
+                  "quote": "Peterson A T, Phillips S J, Richardson K S, ScachettiPereira R, Schapire R E, Soberón J, Williams S, Wisz \nM S, Zimmermann N E. 2006. Novel methods improve \nprediction of species’ distributions from occurrence data. \nEcography (Cop.). 29, 129–151. doi:10.1111/j.2006.09067590.04596.x\nEspino M. 2013. El jurel Trachurus murphyi y las variables \nambientales de macroescala. En: Csirke J., R. GuevaraCarrasco & M. Espino (Eds.). Ecología, pesquería y \nconservación del jurel (Trachurus murphyi) en el Pe",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q18",
+              "question_type": "sin_respaldo",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+              "citations": [
+                {
+                  "chunk_id": "0d533e9f25bf54a189ea34cf",
+                  "doc_id": "IMARPE-GUIA-PECES-ARRASTRE-2018",
+                  "page_number": 1,
+                  "quote": "para el reconocimiento de\nguia ilustrada\nguia ilustrada\npeces\ncapturados \nen la\npesqueria de arrastre",
+                  "source": "https://hdl.handle.net/20.500.12958/3256",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q19",
+              "question_type": "vigencia",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "estos grupos \nfenotípicos se asemejan y parecen tener cierta sincronía \ncon los cambios de régimen a escala decadal observados \nen otras especies del sistema norte de la Corriente \nde Perú, como la anchoveta y el jurel. La naturaleza \ny mecanismos de ocurrencia de estas fluctuaciones \nmerecen ser investigadas más en profundidad.\nEstudios recientes realizados por Imarpe sugieren que \nel comportamiento, patrón de distribución, abundancia local y total, el tamaño corporal y el tiempo y tamaño o la ",
+              "citations": [
+                {
+                  "chunk_id": "d4ee9eede1e5bea11127eeab",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 58,
+                  "quote": "estos grupos \nfenotípicos se asemejan y parecen tener cierta sincronía \ncon los cambios de régimen a escala decadal observados \nen otras especies del sistema norte de la Corriente \nde Perú, como la anchoveta y el jurel. La naturaleza \ny mecanismos de ocurrencia de estas fluctuaciones \nmerecen ser investigadas más en profundidad.\nEstudios recientes realizados por Imarpe sugieren que \nel comportamiento, patrón de distribución, abundancia local y total, el tamaño corporal y el tiempo y tamaño o la",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            },
+            {
+              "question_id": "Q20",
+              "question_type": "vigencia",
+              "sin_respaldo": false,
+              "expected_citation": false,
+              "citation_exact": null,
+              "answer": "2018. \nLineamientos para la adecuación y desarrollo de una flota \nperuana especializada en la captura del calamar gigante \no pota Dosidicus gigas. Bol Inst Mar Perú. 33(2): 266-284.\nSánchez G, Tomano S, Yamashiro C, Fujita R, Wakabayashi \nT, Sakai M, Umino T. 2016. Population genetics \nof the jumbo squid Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the northern Humboldt Current \nsystem based on mitochondrial and microsatellite DNA \nmarkers. Fisheries Research. 175: 1-9. (http://dx.doi.\norg/",
+              "citations": [
+                {
+                  "chunk_id": "b29b38fa71359eeedd3f37ed",
+                  "doc_id": "IMARPE-POTA-BIOLOGIA-2018",
+                  "page_number": 63,
+                  "quote": "2018. \nLineamientos para la adecuación y desarrollo de una flota \nperuana especializada en la captura del calamar gigante \no pota Dosidicus gigas. Bol Inst Mar Perú. 33(2): 266-284.\nSánchez G, Tomano S, Yamashiro C, Fujita R, Wakabayashi \nT, Sakai M, Umino T. 2016. Population genetics \nof the jumbo squid Dosidicus gigas (Cephalopoda: \nOmmastrephidae) in the northern Humboldt Current \nsystem based on mitochondrial and microsatellite DNA \nmarkers. Fisheries Research. 175: 1-9. (http://dx.doi.\norg/",
+                  "source": "https://hdl.handle.net/20.500.12958/3239",
+                  "validity": ""
+                }
+              ]
+            }
+          ],
+          "warning": "La localizacion documental no demuestra que las afirmaciones esten entailment ni mide fidelidad semantica; requiere revision humana."
+        },
+        "method": "BM25/dense top-1 extractivo; no es respuesta generada por LLM",
+        "warning": "La exactitud mide coincidencia exacta de documento y página. No mide fidelidad semántica, entailment ni calidad de redacción; revisar manualmente una muestra."
+      }
+    }
+  }
+}

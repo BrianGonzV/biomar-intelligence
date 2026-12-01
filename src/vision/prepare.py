@@ -36,6 +36,9 @@ def preparar(
         "authorized_for_modeling": int(auditoria.autorizada_para_modelado.sum())
         if len(auditoria)
         else 0,
+        "exact_duplicates_excluded": int(metadata.duplicate_of.notna().sum())
+        if len(metadata)
+        else 0,
         "duplicate_pairs_for_review": len(duplicados),
         "dataset_status": "empty" if metadata.empty else "audited",
     }
@@ -52,7 +55,7 @@ def preparar(
     )
     if not aptas.empty:
         try:
-            split = crear_split_grupal(aptas)
+            split = crear_split_grupal(aptas, duplicate_pairs=duplicados)
             split.to_csv(RAIZ / "data/splits/vision_split.csv", index=False)
             conteo["split"] = split.split.value_counts().to_dict()
             (salida / "resumen_dataset.json").write_text(
@@ -65,6 +68,15 @@ def preparar(
                 json.dumps(conteo, ensure_ascii=False, indent=2) + "\n",
                 encoding="utf-8",
             )
+    else:
+        conteo["split_blocked"] = (
+            "No hay imágenes autorizadas para modelado; completar anotación "
+            "especializada y revisión de derechos."
+        )
+        (salida / "resumen_dataset.json").write_text(
+            json.dumps(conteo, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     return conteo
 
 

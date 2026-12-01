@@ -92,6 +92,18 @@ def crear_modelo(arquitectura: str, num_clases: int):
     return modelo
 
 
+def _decidir_salida(
+    principal: str, confianza: float, umbral: float | None
+) -> tuple[str | None, str]:
+    if umbral is not None and not 0 <= float(umbral) <= 1:
+        raise ValueError("El umbral de rechazo debe estar entre 0 y 1.")
+    if principal.upper() == "NO_IDENTIFICABLE" or umbral is None:
+        return None, "no_identificable"
+    if confianza < float(umbral):
+        return None, "no_identificable"
+    return principal, "ok"
+
+
 @lru_cache(maxsize=2)
 def _cargar_modelo(ruta_str: str, mtime_ns: int):
     import torch
@@ -118,6 +130,8 @@ def identificar_especie(
     generado por entrenamiento con architecture, classes, state_dict, temperature,
     model_id y threshold. Sin artefacto devuelve `modelo_no_cargado`.
     """
+    if threshold is not None and not 0 <= threshold <= 1:
+        raise ValueError("threshold debe estar entre 0 y 1.")
     ruta = Path(model_path)
     model_id = None
     try:
@@ -170,19 +184,16 @@ def identificar_especie(
         confianza = float(probs[int(indices[0])])
         umbral_modelo = metadatos.get("threshold")
         umbral = threshold if threshold is not None else umbral_modelo
-        if principal == "NO_IDENTIFICABLE":
-            estado = "noevaluable"
-            especie = None
-        elif umbral is not None and confianza < float(umbral):
-            estado = "fuerade_catalogo"
-            especie = None
-        else:
-            estado, especie = "ok", principal
+        especie, estado = _decidir_salida(principal, confianza, umbral)
         visual = None
         avisos = []
-        if estado == "fuerade_catalogo":
+        if estado == "no_identificable" and umbral is None:
             avisos.append(
-                "Rechazo por confianza bajo umbral; el umbral no acredita detección OOD."
+                "Sin umbral de rechazo calibrado; se abstiene de identificar la especie."
+            )
+        elif estado == "no_identificable":
+            avisos.append(
+                "Rechazo por confianza bajo umbral; esto no acredita detección OOD."
             )
         if metadatos.get("temperature") is None:
             avisos.append(

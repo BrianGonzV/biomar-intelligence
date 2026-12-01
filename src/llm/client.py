@@ -5,11 +5,17 @@ from __future__ import annotations
 import os
 
 
+class LLMUnavailableError(RuntimeError):
+    """El proveedor LLM no está configurado o no puede atender la solicitud."""
+
+
 def create_chat_model():
     provider = os.getenv("BIOMAR_LLM_PROVIDER", "").strip().lower()
     model = os.getenv("BIOMAR_LLM_MODEL", "").strip()
     if not provider or not model:
-        raise RuntimeError("Configura BIOMAR_LLM_PROVIDER y BIOMAR_LLM_MODEL.")
+        raise LLMUnavailableError(
+            "Configura BIOMAR_LLM_PROVIDER y BIOMAR_LLM_MODEL."
+        )
     temperature = float(os.getenv("BIOMAR_LLM_TEMPERATURE", "0"))
     try:
         if provider == "openai":
@@ -23,7 +29,7 @@ def create_chat_model():
 
             return ChatOllama(model=model, temperature=temperature, num_predict=1024)
     except ImportError as exc:
-        raise RuntimeError(
+        raise LLMUnavailableError(
             f"Instala el adaptador opcional del proveedor {provider}."
         ) from exc
     raise ValueError("Proveedor no admitido. Opciones: openai, ollama.")

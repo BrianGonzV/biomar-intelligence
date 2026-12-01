@@ -41,5 +41,6 @@ def test_xml_obliga_capturar_campos_y_no_crea_nuevas_clases():
         "pota",
         "concha_de_abanico",
         "merluza",
+        "jurel",
         "no_identificable",
     }

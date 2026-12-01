@@ -48,6 +48,10 @@ def vision(filtros, datos, corte):
         return
     if resultado.estado == "noevaluable":
         st.warning("Imagen no evaluable con la entrada recibida.")
+    elif resultado.estado == "no_identificable":
+        st.warning(
+            "No se identifica una especie con suficiente confianza; revisa la imagen con una persona experta."
+        )
     elif resultado.estado == "fuerade_catalogo":
         st.warning(
             "La entrada fue rechazada por el umbral configurado; no se confirma una especie."

@@ -1,6 +1,6 @@
-version: 1
+version: 2
 estado: borrador_pendiente_especialista
-origen_propuesta: "Especies piloto del módulo tabular: src.ml.features.ESPECIES_OBJETIVO"
+origen_propuesta: "Seleccion confirmada por el usuario para el piloto visual; la lista del modelo tabular sigue pendiente de ampliacion y reentrenamiento."
 clases:
   - id: pota
     nombre_tabular: POTA
@@ -17,6 +17,11 @@ clases:
     nombre_cientifico: null
     rasgos_distintivos: []
     estado: pendiente_validacion
+  - id: jurel
+    nombre_tabular: JUREL
+    nombre_cientifico: null
+    rasgos_distintivos: []
+    estado: pendiente_validacion
 rechazo:
   id: no_identificable
   estado: pendiente_validacion
@@ -30,4 +35,4 @@ rechazo:
     - multiples_especies
     - fuera_del_catalogo
   umbral_confianza: null
-  representacion_en_modelo: pendiente
+  representacion_en_modelo: estado_de_rechazo_no_clase

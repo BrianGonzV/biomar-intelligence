@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import uuid
 from pathlib import Path
 
@@ -26,8 +27,8 @@ def _filtros_chat(filtros):
 
 
 def asistente(_filtros=None, _datos=None, _corte=None):
+    from src.rag.local import crear_retriever_local
     from src.rag.memory import SessionMemory
-    from src.rag.retriever import HybridRetriever
     from src.rag.safety import (
         consulta_en_dominio,
         detectar_inyeccion,
@@ -62,7 +63,7 @@ def asistente(_filtros=None, _datos=None, _corte=None):
     if not question:
         return
     if detectar_inyeccion(question):
-        st.warning("Se rechazó la instrucción por intentar alterar las reglas del asistente.")
+        st.warning("La consulta fue bloqueada por el control de instrucciones.")
         return
     if not consulta_en_dominio(question):
         st.info(
@@ -79,24 +80,51 @@ def asistente(_filtros=None, _datos=None, _corte=None):
         st.warning("El corpus no esta indexado; consulta el manual RAG.")
         return
     history = memory.get(session_id)
-    retriever = HybridRetriever(chunks)
-    result = retriever.search(question, filters=filtros_documentales)
+    demo_mode = os.getenv("BIOMAR_DEMO_MODE", "").strip().lower() in {
+        "1",
+        "true",
+        "yes",
+    }
+    dense_enabled = (
+        not demo_mode
+        and os.getenv("BIOMAR_RAG_DENSE", "").strip().lower() in {"1", "true", "yes"}
+    )
+    retriever, retrieval_warning, _dense_only = crear_retriever_local(
+        chunks, dense=dense_enabled
+    )
+    if retrieval_warning:
+        st.warning(retrieval_warning)
+    result = retriever.search(question)
+    if result.get("dense_warning"):
+        st.warning(result["dense_warning"])
     if result["sin_respaldo"]:
-        st.info("No se encontro evidencia documental suficiente para responder.")
+        if result.get("reason") == "umbral_no_calibrado":
+            st.info(
+                "No se genera respuesta: el umbral de relevancia espera calibración "
+                "y aprobación humana."
+            )
+        else:
+            st.info("No se encontro evidencia documental suficiente para responder.")
+        candidates = result.get("candidates", [])
+        if candidates:
+            st.warning("Pasajes candidatos para revisión; no son respaldo aprobado.")
+            for doc in candidates:
+                with st.expander(
+                    f"{doc.get('document_title')} - p. {doc.get('page_number')} - {doc.get('doc_id')}"
+                ):
+                    st.write(doc.get("content", ""))
+                    st.caption(doc.get("source", ""))
         memory.add(session_id, question, "Sin respaldo documental")
         return
-    if st.session_state.get("modo_demo_offline", False):
-        st.info(
-            "Demo offline: se muestran pasajes locales sin generar una respuesta "
-            "ni contactar un proveedor LLM."
-        )
+    if demo_mode:
+        st.info("Modo demostración sin conexión: solo se muestran pasajes recuperados.")
         for doc in result["results"]:
             with st.expander(
                 f"{doc.get('document_title')} - p. {doc.get('page_number')} - {doc.get('doc_id')}"
             ):
                 st.write(doc.get("content", ""))
                 st.caption(doc.get("source", ""))
-        memory.add(session_id, question, "Pasajes locales; respuesta no generada.")
+        memory.add(session_id, question, "Pasajes mostrados en modo sin conexión")
         return
     try:
         from src.llm.client import create_chat_model

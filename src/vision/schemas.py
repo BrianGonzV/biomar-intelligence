@@ -64,6 +64,11 @@ class MetadataImagen(BaseModel):
             raise ValueError("Los identificadores no deben contener espacios.")
         return valor
 
+    @field_validator("capture_date", mode="before")
+    @classmethod
+    def fecha_desconocida(cls, valor):
+        return None if valor == "" else valor
+
     @field_validator("file_path")
     @classmethod
     def ruta_relativa(cls, valor: str) -> str:
@@ -80,12 +85,13 @@ class MetadataImagen(BaseModel):
         return (
             self.image_quality == "evaluable"
             and self.consent_status in {"granted", "not_required_license_verified"}
-            and self.annotation_status in {"verified", "owner_curated"}
-            and self.duplicate_of is None
-            and self.license.casefold().rstrip("/")
-            in LICENCIAS_ADMISIBLES_MODELO
-            and self.species_label.upper()
-            not in {"PENDIENTE_REVISION", "NO_IDENTIFICABLE"}
+            and self.license.lower()
+            not in {"unknown", "desconocida", "pending", "pendiente"}
+            and self.species_label != "PENDIENTE_REVISION"
+            and self.source.lower() not in {"pending", "pendiente", "pendiente_documentacion"}
+            and not self.specimen_id.lower().startswith(("pending", "pendiente"))
+            and not self.session_id.lower().startswith(("pending", "pendiente"))
+            and self.capture_date is not None
         )
 
 

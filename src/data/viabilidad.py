@@ -5,6 +5,8 @@ Escribe docs/tabla_viabilidad_*.csv
 """
 from __future__ import annotations
 
+from itertools import pairwise
+
 import pandas as pd
 
 MINIMO_MESES = 36
@@ -16,7 +18,7 @@ def racha_maxima(periodos) -> int:
     if not p:
         return 0
     mejor = actual = 1
-    for a, b in zip(p, p[1:]):
+    for a, b in pairwise(p):
         actual = actual + 1 if (b - a).n == 1 else 1
         mejor = max(mejor, actual)
     return mejor
@@ -29,7 +31,9 @@ def tabla_viabilidad(df: pd.DataFrame, claves: list[str], minimo: int = MINIMO_M
     """
     base = df.dropna(subset=["toneladas"])
     serie = base.groupby(claves + ["anio", "mes"], as_index=False)["toneladas"].sum()
-    serie["periodo"] = pd.to_datetime(dict(year=serie["anio"], month=serie["mes"], day=1)).dt.to_period("M")
+    serie["periodo"] = pd.to_datetime(
+        {"year": serie["anio"], "month": serie["mes"], "day": 1}
+    ).dt.to_period("M")
     filas = []
     for clave, g in serie.groupby(claves):
         clave = clave if isinstance(clave, tuple) else (clave,)

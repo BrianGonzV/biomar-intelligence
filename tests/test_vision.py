@@ -19,8 +19,8 @@ from src.vision.dataset import (
     cargar_metadata,
     inspeccionar_imagen,
 )
-from src.vision.import_dwc import crear_metadata_candidata
-from src.vision.inference import MAX_BYTES, _decidir_salida, identificar_especie
+from src.vision.inference import MAX_BYTES, identificar_especie
+from src.vision.prepare import crear_plantilla_metadata
 from src.vision.schemas import MetadataImagen
 
 
@@ -158,6 +158,23 @@ def test_importa_darwin_core_sin_inferir_datos_faltantes(tmp_path):
     assert row.capture_date is None
     assert row.annotation_status == "pending"
     assert not row.autorizada_para_modelado
+
+
+def test_generated_metadata_template_never_authorizes_unverified_images(tmp_path):
+    images = tmp_path / "images"
+    (images / "jurel").mkdir(parents=True)
+    (images / "otra_especie").mkdir()
+    _png(images / "jurel" / "j1.png")
+    _png(images / "otra_especie" / "x1.png")
+    template = crear_plantilla_metadata(images, tmp_path / "metadata_template.csv")
+    metadata = cargar_metadata(template)
+
+    assert metadata.species_label.tolist() == ["JUREL", "PENDIENTE_REVISION"]
+    assert metadata.capture_date.isna().all()
+    assert not metadata.apply(
+        lambda row: MetadataImagen.model_validate(row.to_dict()).autorizada_para_modelado,
+        axis=1,
+    ).any()
 
 
 def test_inspecciona_imagen_y_hashes_sin_modificar(tmp_path):

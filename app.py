@@ -81,6 +81,7 @@ vistas = {
     "Agente integrado": agente,
     "Visión": vision,
     "Laboratorio CV": laboratorio_vision,
+    "Agente multimodal": agente,
     "Asistente": asistente,
     "Límites y ética": limites_etica,
 }
